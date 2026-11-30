@@ -1,0 +1,22 @@
+{
+  "schema": "fp065.battle-cli-grammar/v1",
+  "endpoint": {
+    "loopback": {"required": ["rpc", "genesis"], "optional": ["upgrade-authority"]},
+    "devnet": {"required": ["cluster", "upgrade-authority"], "optional": []}
+  },
+  "switches": ["progress"],
+  "commands": {
+    "check": {"required": ["journal", "births"], "optional": [], "endpoint": false},
+    "create": {"required": ["mint", "keypair", "state", "battle-id", "journal", "births", "entry-amount", "min-players", "join-deadline", "rules-hash"], "optional": ["cu-price", "progress", "max-wall-s"], "endpoint": true},
+    "run": {"required": ["mint", "keypair", "state", "battle-id", "journal", "births"], "optional": ["cu-price", "progress", "max-wall-s"], "endpoint": true},
+    "join": {"required": ["mint", "keypair", "state", "battle-id", "keeper", "tickets"], "optional": ["cu-price", "progress", "max-wall-s"], "endpoint": true},
+    "top-up": {"required": ["mint", "keypair", "state", "battle-id", "keeper", "to"], "optional": ["cu-price", "progress", "max-wall-s"], "endpoint": true},
+    "pick": {"required": ["mint", "keypair", "state", "battle-id", "keeper", "round", "outcome"], "optional": ["cu-price", "progress", "max-wall-s"], "endpoint": true},
+    "claim": {"required": ["mint", "keypair", "state", "battle-id", "keeper"], "optional": ["cu-price", "progress", "max-wall-s"], "endpoint": true},
+    "refund": {"required": ["mint", "keypair", "state", "battle-id", "keeper"], "optional": ["cu-price", "progress", "max-wall-s"], "endpoint": true},
+    "init-config": {"required": ["mint", "keypair", "state", "admin", "keeper", "upgrade-authority-keypair"], "optional": ["cu-price", "progress", "max-wall-s"], "endpoint": true},
+    "set-config": {"required": ["mint", "keypair", "state", "new-admin", "new-keeper"], "optional": ["cu-price", "progress", "max-wall-s", "new-admin-keypair"], "endpoint": true},
+    "cancel": {"required": ["mint", "keypair", "state", "battle-id", "keeper", "reason"], "optional": ["cu-price", "progress", "max-wall-s"], "endpoint": true},
+    "withdraw-fee": {"required": ["mint", "keypair", "state", "battle-id"], "optional": ["cu-price", "progress", "max-wall-s"], "endpoint": true}
+  }
+}

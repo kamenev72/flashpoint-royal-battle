@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Simulated lifecycle browser acceptance</title>
+<body><p id="ready">Loading simulated lifecycle fixture</p><p>Evidence: simulated/browser. Actual source, SBF and devnet n=0. Authentication is simulated.</p><div id="app"></div>
+<script type="module">
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
+import {getCompiledTransactionMessageDecoder} from '@solana/kit';
+import {decodeBase64} from '@flashpoint/client';
+import {App} from '../../src/app.tsx';
+import {createIndexedDbJournal} from '../../src/wallet/indexeddb-journal.ts';
+import {fixture} from './demo-lifecycle.ts';
+import '../../src/styles/app.css';
+
+const db=new URL(location.href).searchParams.get('db');
+if(!db)throw Error('A test-owned database name is required');
+const storageKey='fp005-simulated-public-transport:'+db;
+const root=createRoot(document.querySelector('#app'));
+const queries=new QueryClient({defaultOptions:{queries:{retry:false}}});
+const journal=await createIndexedDbJournal({name:db});
+let f=null,context=0,release=null,pending=null,outcome=null;
+const json=value=>JSON.stringify(value,(_key,item)=>typeof item==='bigint'?String(item):item);
+function render(){
+ const session=f.auth.state();
+ const demo={controller:f.controller,canOperate:session.status==='authenticated'&&session.session.wallet===f.profile.roles.admin,contextKey:++context,unavailableReason:'Нужна свежая simulated auth оператора'};
+ root.render(React.createElement(QueryClientProvider,{client:queries},React.createElement(App,{endpoint:null,demo})));
+}
+function remember(){
+ // Public mock-transport state only, separate from auth and the real journal.
+ // No key, bearer, auth signature or wallet capability crosses this boundary.
+ sessionStorage.setItem(storageKey,json(f.publicBindings()));
+}
+async function initialize(kind='pause',options={}){
+ f=await fixture(kind,{...options,journal});remember();render();await new Promise(requestAnimationFrame);return f.publicBindings();
+}
+async function attach(bindings){
+ f=await fixture(bindings.kind,{journal,publicBindings:bindings,wallet:'refusing'});remember();render();await new Promise(requestAnimationFrame);
+}
+async function selected(){await f.select();return f.prepare();}
+function submit(){return f.controller.submit(f.controller.read().review);}
+window.lifecycleFixture={
+ initialize,attach,prepare:selected,review:()=>f.controller.read().review,
+ bindings:()=>f.publicBindings(),records:()=>journal.list(),submit,
+ async track(id){return f.controller.track(id??(await journal.list())[0].id);},
+ async resend(id){return f.controller.resend(id??(await journal.list())[0].id);},
+ async freshAuth(){await f.auth.login();render();},
+ async logout(){await f.logout();render();},
+ expire(){f.setTime(1700003600n);render();},
+ sourceChanged(){f.setRun({...f.run,cursor:'5',context_slot:'102',projection_digest:'a'.repeat(64)});},
+ contextChanged(){f.setProfile(null);},
+ finalAttemptRefusal(reason){f.setSubmitRefusal(reason);},
+ defer(boundary){const wait=new Promise(resolve=>release=resolve);if(boundary==='commit')f.waitCommit(wait);else if(boundary==='wallet')f.waitSign(wait);else f.waitReserve(wait);},
+ release(){release?.();release=null;},
+ startSubmit(){outcome=null;pending=submit().then(record=>{outcome={ok:true,record};},error=>{outcome={ok:false,error:error.message};});},
+ finish(){return pending;},outcome:()=>outcome,
+ nativeObservation(){f.setNativeStatus({transport:'FinalizedSuccess',accounts_satisfied:true,observation_context_slot:'150'});},
+ async finalizedReceipt(mode='exact'){
+  const record=(await journal.list())[0],packet=JSON.parse(record.packet);
+  const message=getCompiledTransactionMessageDecoder().decode(decodeBase64(packet.messageBase64));
+  const wire=mode==='wrong-wire'?packet.wireBase64.slice(0,-8)+'AAAAAAAA':packet.wireBase64;
+  f.setChain({commitment:'finalized',slot:'109',error:null},mode==='missing'?null:{slot:109,blockTime:null,transaction:[wire,'base64'],version:'legacy',meta:{err:null,fee:5000,preBalances:message.staticAccounts.map(()=>1),postBalances:message.staticAccounts.map(()=>1),logMessages:null,rewards:null}});
+ },
+ counters(){return {prompts:f.signs,events:[...f.events],prepares:f.calls.filter(call=>call.url.endsWith('/prepare')).length,reviewedMessageSha256:f.debRequests[0]?.messageSha256,posts:f.calls.filter(call=>call.url.endsWith('/submit')).map(call=>structuredClone(call.body)),unauthenticatedReads:f.calls.filter(call=>call.method==='GET'&&call.authorization===null).length,chainReads:[...f.reads],simulatedTransportExecutions:f.transportExecutions};},
+ async safeView(){return json({controller:f.controller.read(),bindings:f.publicBindings(),records:await journal.list(),storage:sessionStorage.getItem(storageKey)});},
+};
+const saved=sessionStorage.getItem(storageKey);
+if(saved){const bindings=JSON.parse(saved);f=await fixture(bindings.kind,{journal,publicBindings:bindings,wallet:'absent',anonymous:true});render();}
+document.querySelector('#ready').textContent='Simulated lifecycle browser fixture ready';
+</script></body></html>

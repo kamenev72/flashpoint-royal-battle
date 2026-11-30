@@ -1,0 +1,33 @@
+/* DS3.5 MODEL settlement results (operator 2026-10-14 round 3).
+   Scoped to MODEL-only classes; production results markup and its app.css/ds33-tabs.css rules are untouched. */
+
+/* #1 stacks ON TOP of #2/#3: explicit z-order plus a slight inward overlap so the stacking reads. */
+.ds35-results-podium {isolation:isolate;align-items:center;}
+.ds35-results-podium .result-card {position:relative;z-index:1;display:flex;flex-direction:column;gap:var(--ds-space-2);}
+.ds35-results-podium .result-card[data-rank="1"] {z-index:3;transform:translateY(calc(var(--ds-space-2) * -1)) scale(1.04);}
+.ds35-results-podium .result-card[data-rank="2"] {z-index:2;margin-inline-end:calc(var(--ds-space-6) * -1);}
+.ds35-results-podium .result-card[data-rank="3"] {z-index:1;margin-inline-start:calc(var(--ds-space-6) * -1);}
+.ds35-results-podium[data-count="1"] .result-card[data-rank="1"] {grid-column:2;}
+.ds35-results-podium .result-rank {margin-block-end:var(--ds-space-1);}
+.ds35-results-podium .analytics-wallet a {font:italic 700 var(--ds-fs-h3)/var(--ds-lh-display) var(--ds-font-display);color:var(--ds-text);}
+
+.ds35-result-hero {display:flex;flex-direction:column;gap:var(--ds-space-1);margin:var(--ds-space-2) 0 0;}
+.ds35-result-kicker {font:500 var(--ds-fs-micro)/1.2 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);text-transform:uppercase;color:var(--ds-text-3);}
+.ds35-result-hero>strong {font:italic 800 var(--ds-fs-display)/var(--ds-lh-tight) var(--ds-font-display);white-space:nowrap;}
+.ds35-result-profit {margin:0;font:italic 800 var(--ds-fs-h2)/var(--ds-lh-display) var(--ds-font-display);white-space:normal;}
+.ds35-result-flow {margin:0;font:500 var(--ds-fs-label)/var(--ds-lh-body) var(--ds-font-mono);color:var(--ds-text-2);overflow-wrap:anywhere;}
+
+.ds35-results-table td.num {white-space:nowrap;font-variant-numeric:tabular-nums;}
+.ds35-results-losers {margin:var(--ds-space-2) 0 0;font:500 var(--ds-fs-micro)/1.4 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);text-transform:uppercase;color:var(--ds-text-3);}
+
+@media (max-width:768px) {
+  .results-podium.ds35-results-podium {grid-template-columns:minmax(0,1fr);padding:0;}
+  .ds35-results-podium .result-card[data-rank] {grid-column:1;grid-row:auto;margin-inline:0;transform:none;}
+  .ds35-result-hero>strong {font-size:var(--ds-fs-h1, var(--ds-fs-display));}
+}
+@media (max-width:45rem) {
+  .ds35-results-table td.num {white-space:normal;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .ds35-results-podium .result-card[data-rank="1"] {transform:none;}
+}

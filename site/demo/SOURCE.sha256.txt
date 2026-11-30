@@ -1,0 +1,7 @@
+# site/build-demo.sh output; source = git tree ids at build time (dirty = uncommitted changes)
+source apps/web 4d99c6dfc4efd23b060ad3cd1a6a77d4ebd85b7e
+source clients/ts a89c828867c974d2c85e967ab2c97911ae390a29
+source package-lock.json 03c5bff2b37ef7de6593d29a7b3a964e53e0a343
+6f6936db12eec1c433f2dc8d09a483ecd8736d9a3a5b398d00a5fb66a6369306  demo/app.html
+ea96b6e344a2628d10c7c26ba4bc7f3c53d8874607880ac0681411578841c514  assets/fp039-match-Dz6EiFwS.css
+7186edbe7f39080479de7095f2dfe5cb53a6b0caadcd91cf4895c8601c32028f  assets/fp039-match-srFYn6EM.js

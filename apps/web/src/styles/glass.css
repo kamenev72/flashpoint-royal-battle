@@ -1,0 +1,4 @@
+/* Legacy floating-layer classes now use the same matte DS3 surfaces. */
+.glass { background:var(--ds-panel); color:var(--ds-text); border:var(--ds-border-1) solid var(--ds-divider); -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; }
+.glass-cta { background:var(--ds-lava); color:var(--ds-ink); box-shadow:none; }
+.glass .text-secondary { color:var(--ds-text-2); }

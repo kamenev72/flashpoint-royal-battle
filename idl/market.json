@@ -1,0 +1,4724 @@
+{
+  "address": "2Z8hfCkiDfxSsJ4Zw2Z19MBUNM7kPJcP4L35xfjbppWU",
+  "metadata": {
+    "name": "flashpoint_market",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "bonus_batch",
+      "discriminator": [
+        59,
+        164,
+        126,
+        5,
+        223,
+        183,
+        198,
+        170
+      ],
+      "accounts": [
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pass",
+          "docs": [
+            "cranker's BonusPass; validated in `bonus_batch`."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  111,
+                  110,
+                  117,
+                  115,
+                  95,
+                  112,
+                  97,
+                  115,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "cranker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "cranker",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "lam",
+          "type": "u128"
+        },
+        {
+          "name": "expected_count",
+          "type": "u64"
+        },
+        {
+          "name": "records",
+          "type": {
+            "vec": {
+              "defined": {
+                "name": "BuyRecord"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "bonus_fallback",
+      "discriminator": [
+        91,
+        92,
+        191,
+        132,
+        117,
+        149,
+        232,
+        211
+      ],
+      "accounts": [
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "buy",
+      "discriminator": [
+        102,
+        6,
+        61,
+        18,
+        1,
+        218,
+        235,
+        234
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "buyer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "buyer",
+          "signer": true
+        },
+        {
+          "name": "buyer_token",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "referral_accrual",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "outcome",
+          "type": "u8"
+        },
+        {
+          "name": "gross",
+          "type": "u64"
+        },
+        {
+          "name": "min_shares",
+          "type": "u128"
+        },
+        {
+          "name": "expected_epoch",
+          "type": "u32"
+        },
+        {
+          "name": "client_intent_id",
+          "type": {
+            "array": [
+              "u8",
+              16
+            ]
+          }
+        },
+        {
+          "name": "referrer",
+          "type": {
+            "option": "pubkey"
+          }
+        }
+      ]
+    },
+    {
+      "name": "claim_referral",
+      "discriminator": [
+        219,
+        247,
+        18,
+        148,
+        63,
+        247,
+        112,
+        198
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "referrer_ledger",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  100,
+                  103,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "referrer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "referrer",
+          "signer": true
+        },
+        {
+          "name": "referral_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  102,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipient",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "close_bonus_pass",
+      "discriminator": [
+        249,
+        140,
+        237,
+        9,
+        186,
+        215,
+        9,
+        200
+      ],
+      "accounts": [
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          },
+          "relations": [
+            "pass"
+          ]
+        },
+        {
+          "name": "pass",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  111,
+                  110,
+                  117,
+                  115,
+                  95,
+                  112,
+                  97,
+                  115,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "cranker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "cranker",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "pass"
+          ]
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_claim_cursor",
+      "discriminator": [
+        204,
+        41,
+        87,
+        164,
+        240,
+        134,
+        170,
+        96
+      ],
+      "accounts": [
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          },
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          },
+          "relations": [
+            "claim_cursor"
+          ]
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "position",
+            "claim_cursor"
+          ]
+        },
+        {
+          "name": "claim_cursor",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  97,
+                  105,
+                  109,
+                  95,
+                  99,
+                  117,
+                  114,
+                  115,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "position"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_market",
+      "discriminator": [
+        103,
+        226,
+        97,
+        235,
+        200,
+        188,
+        251,
+        254
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "creator",
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "active_slot",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "docs": [
+            "and initialized by InitializeAccount3 before it can hold funds."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "CreateMarketArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "enable_late_bonus",
+      "discriminator": [
+        224,
+        48,
+        103,
+        187,
+        127,
+        222,
+        121,
+        49
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "creator",
+          "signer": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "extend_admission",
+      "discriminator": [
+        46,
+        20,
+        128,
+        61,
+        45,
+        168,
+        238,
+        60
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pauser",
+          "signer": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "new_deadline_slot",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "feed_claim_cursor",
+      "discriminator": [
+        108,
+        232,
+        29,
+        120,
+        137,
+        15,
+        151,
+        32
+      ],
+      "accounts": [
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          },
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "claim_cursor",
+          "docs": [
+            "position's ClaimCursor; validated in `feed_claim_cursor`."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  97,
+                  105,
+                  109,
+                  95,
+                  99,
+                  117,
+                  114,
+                  115,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "position"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_count",
+          "type": "u32"
+        },
+        {
+          "name": "records",
+          "type": {
+            "vec": {
+              "defined": {
+                "name": "BuyRecord"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "init_config",
+      "discriminator": [
+        23,
+        235,
+        115,
+        232,
+        168,
+        96,
+        1,
+        231
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "referral_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  102,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "upgrade_authority",
+          "signer": true
+        },
+        {
+          "name": "program_data"
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "treasury_destination"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "authorities",
+          "type": {
+            "defined": {
+              "name": "InitAuthorities"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "open_position",
+      "discriminator": [
+        135,
+        128,
+        47,
+        77,
+        15,
+        152,
+        240,
+        49
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "market",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority"
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "open_referral_accrual",
+      "discriminator": [
+        85,
+        42,
+        69,
+        54,
+        15,
+        157,
+        218,
+        207
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "market",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "referrer"
+        },
+        {
+          "name": "referral_accrual",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  102
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "referrer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "open_referrer_ledger",
+      "discriminator": [
+        153,
+        45,
+        111,
+        165,
+        242,
+        20,
+        99,
+        162
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "referrer"
+        },
+        {
+          "name": "referrer_ledger",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  100,
+                  103,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "referrer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "pause",
+      "discriminator": [
+        211,
+        22,
+        221,
+        251,
+        74,
+        121,
+        193,
+        47
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pauser",
+          "signer": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "probe_program_data",
+      "discriminator": [
+        168,
+        87,
+        98,
+        231,
+        19,
+        209,
+        13,
+        245
+      ],
+      "accounts": [
+        {
+          "name": "program",
+          "address": "2Z8hfCkiDfxSsJ4Zw2Z19MBUNM7kPJcP4L35xfjbppWU"
+        },
+        {
+          "name": "program_data"
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "resolve",
+      "discriminator": [
+        246,
+        150,
+        236,
+        206,
+        108,
+        63,
+        58,
+        10
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          },
+          "relations": [
+            "active_slot"
+          ]
+        },
+        {
+          "name": "active_slot",
+          "writable": true
+        },
+        {
+          "name": "rent_refund_to",
+          "writable": true,
+          "relations": [
+            "active_slot"
+          ]
+        },
+        {
+          "name": "resolver",
+          "signer": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_lifecycle_seq",
+          "type": "u64"
+        },
+        {
+          "name": "outcome",
+          "type": "u8"
+        },
+        {
+          "name": "resolution_ref",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "resume",
+      "discriminator": [
+        1,
+        166,
+        51,
+        170,
+        127,
+        32,
+        141,
+        206
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pauser",
+          "signer": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_lifecycle_seq",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "set_authorities",
+      "discriminator": [
+        124,
+        254,
+        44,
+        240,
+        197,
+        70,
+        190,
+        107
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "new_admin"
+        },
+        {
+          "name": "treasury_destination"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "SetAuthoritiesArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "settle_bonus",
+      "discriminator": [
+        216,
+        133,
+        147,
+        47,
+        245,
+        66,
+        155,
+        92
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          },
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          },
+          "relations": [
+            "claim_cursor"
+          ]
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "position",
+            "claim_cursor"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "claim_cursor",
+          "writable": true,
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  97,
+                  105,
+                  109,
+                  95,
+                  99,
+                  117,
+                  114,
+                  115,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "position"
+              }
+            ]
+          }
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "records",
+          "type": {
+            "vec": {
+              "defined": {
+                "name": "BuyRecord"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "settle_bonus_valve",
+      "discriminator": [
+        3,
+        192,
+        170,
+        178,
+        78,
+        30,
+        82,
+        77
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          },
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "settle_position",
+      "discriminator": [
+        33,
+        156,
+        74,
+        218,
+        215,
+        42,
+        112,
+        175
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          },
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "smoke",
+      "discriminator": [
+        116,
+        15,
+        135,
+        172,
+        38,
+        155,
+        14,
+        178
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "sweep_referral",
+      "discriminator": [
+        162,
+        183,
+        118,
+        16,
+        186,
+        239,
+        120,
+        78
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "referrer"
+        },
+        {
+          "name": "referral_accrual",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  102
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "referrer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "referrer_ledger",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  100,
+                  103,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "referrer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "referral_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  102,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "void",
+      "discriminator": [
+        55,
+        130,
+        74,
+        24,
+        235,
+        14,
+        16,
+        3
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          },
+          "relations": [
+            "active_slot"
+          ]
+        },
+        {
+          "name": "active_slot",
+          "writable": true
+        },
+        {
+          "name": "rent_refund_to",
+          "writable": true,
+          "relations": [
+            "active_slot"
+          ]
+        },
+        {
+          "name": "resolver",
+          "signer": true
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_lifecycle_seq",
+          "type": "u64"
+        },
+        {
+          "name": "reason",
+          "type": "u8"
+        },
+        {
+          "name": "resolution_ref",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdraw_treasury",
+      "discriminator": [
+        40,
+        63,
+        122,
+        158,
+        144,
+        216,
+        83,
+        96
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.market_id",
+                "account": "Market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ActiveSlot",
+      "discriminator": [
+        41,
+        17,
+        144,
+        211,
+        97,
+        35,
+        86,
+        207
+      ]
+    },
+    {
+      "name": "BonusPass",
+      "discriminator": [
+        253,
+        206,
+        197,
+        72,
+        239,
+        154,
+        28,
+        160
+      ]
+    },
+    {
+      "name": "ClaimCursor",
+      "discriminator": [
+        157,
+        52,
+        103,
+        190,
+        141,
+        13,
+        115,
+        82
+      ]
+    },
+    {
+      "name": "Config",
+      "discriminator": [
+        155,
+        12,
+        170,
+        224,
+        30,
+        250,
+        204,
+        130
+      ]
+    },
+    {
+      "name": "Market",
+      "discriminator": [
+        219,
+        190,
+        213,
+        55,
+        0,
+        227,
+        198,
+        154
+      ]
+    },
+    {
+      "name": "Position",
+      "discriminator": [
+        170,
+        188,
+        143,
+        228,
+        122,
+        64,
+        247,
+        208
+      ]
+    },
+    {
+      "name": "ReferralAccrual",
+      "discriminator": [
+        35,
+        246,
+        25,
+        66,
+        174,
+        160,
+        48,
+        39
+      ]
+    },
+    {
+      "name": "ReferrerLedger",
+      "discriminator": [
+        13,
+        108,
+        228,
+        107,
+        84,
+        43,
+        9,
+        159
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AdmissionExtended",
+      "discriminator": [
+        250,
+        137,
+        73,
+        192,
+        143,
+        76,
+        24,
+        122
+      ]
+    },
+    {
+      "name": "BonusBatchApplied",
+      "discriminator": [
+        137,
+        123,
+        86,
+        250,
+        67,
+        106,
+        168,
+        244
+      ]
+    },
+    {
+      "name": "BonusFallback",
+      "discriminator": [
+        37,
+        44,
+        50,
+        96,
+        158,
+        60,
+        183,
+        149
+      ]
+    },
+    {
+      "name": "BonusPassClosed",
+      "discriminator": [
+        143,
+        233,
+        255,
+        143,
+        56,
+        184,
+        82,
+        107
+      ]
+    },
+    {
+      "name": "Bought",
+      "discriminator": [
+        193,
+        56,
+        215,
+        24,
+        156,
+        76,
+        42,
+        104
+      ]
+    },
+    {
+      "name": "ClaimCursorClosed",
+      "discriminator": [
+        165,
+        255,
+        123,
+        218,
+        177,
+        15,
+        15,
+        92
+      ]
+    },
+    {
+      "name": "ClaimCursorFed",
+      "discriminator": [
+        119,
+        178,
+        3,
+        211,
+        231,
+        195,
+        241,
+        143
+      ]
+    },
+    {
+      "name": "ConfigChanged",
+      "discriminator": [
+        147,
+        25,
+        86,
+        98,
+        98,
+        77,
+        78,
+        192
+      ]
+    },
+    {
+      "name": "LateBonusEnabled",
+      "discriminator": [
+        113,
+        90,
+        243,
+        241,
+        131,
+        191,
+        19,
+        3
+      ]
+    },
+    {
+      "name": "MarketCreated",
+      "discriminator": [
+        88,
+        184,
+        130,
+        231,
+        226,
+        84,
+        6,
+        58
+      ]
+    },
+    {
+      "name": "Paused",
+      "discriminator": [
+        172,
+        248,
+        5,
+        253,
+        49,
+        255,
+        255,
+        232
+      ]
+    },
+    {
+      "name": "ReferralClaimed",
+      "discriminator": [
+        195,
+        109,
+        77,
+        196,
+        134,
+        226,
+        78,
+        108
+      ]
+    },
+    {
+      "name": "ReferralSwept",
+      "discriminator": [
+        228,
+        104,
+        215,
+        222,
+        92,
+        109,
+        103,
+        48
+      ]
+    },
+    {
+      "name": "Resolved",
+      "discriminator": [
+        148,
+        46,
+        187,
+        66,
+        35,
+        1,
+        255,
+        147
+      ]
+    },
+    {
+      "name": "Resumed",
+      "discriminator": [
+        81,
+        131,
+        117,
+        230,
+        240,
+        120,
+        120,
+        14
+      ]
+    },
+    {
+      "name": "Settled",
+      "discriminator": [
+        232,
+        210,
+        40,
+        17,
+        142,
+        124,
+        145,
+        238
+      ]
+    },
+    {
+      "name": "TreasuryWithdrawn",
+      "discriminator": [
+        143,
+        181,
+        157,
+        169,
+        87,
+        155,
+        170,
+        46
+      ]
+    },
+    {
+      "name": "Voided",
+      "discriminator": [
+        32,
+        48,
+        163,
+        95,
+        71,
+        91,
+        86,
+        179
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "ForeignProgramData",
+      "msg": "ProgramData does not belong to this program"
+    },
+    {
+      "code": 6001,
+      "name": "WrongUpgradeAuthority",
+      "msg": "Signer is not the upgrade authority"
+    },
+    {
+      "code": 6100,
+      "name": "InvalidUsdcDecimals",
+      "msg": "USDC mint must have six decimals"
+    },
+    {
+      "code": 6101,
+      "name": "InvalidTreasuryMint",
+      "msg": "Treasury token account has the wrong mint"
+    },
+    {
+      "code": 6102,
+      "name": "TreasuryIsReferralVault",
+      "msg": "ReferralVault cannot be the treasury destination"
+    },
+    {
+      "code": 6103,
+      "name": "UnauthorizedAdmin",
+      "msg": "Only the current admin may change Config"
+    },
+    {
+      "code": 6104,
+      "name": "NewAdminMismatch",
+      "msg": "New admin account differs from the requested authority"
+    },
+    {
+      "code": 6105,
+      "name": "NewAdminSignatureRequired",
+      "msg": "New admin must sign an admin rotation"
+    },
+    {
+      "code": 6106,
+      "name": "SequenceOverflow",
+      "msg": "Config sequence overflow"
+    },
+    {
+      "code": 6107,
+      "name": "InvalidConfigVersion",
+      "msg": "Config account version is unsupported"
+    },
+    {
+      "code": 6200,
+      "name": "UnauthorizedCreator",
+      "msg": "Only the configured creator may create a market"
+    },
+    {
+      "code": 6201,
+      "name": "WrongMint",
+      "msg": "The mint differs from the configured classic SPL mint"
+    },
+    {
+      "code": 6202,
+      "name": "KOutOfRange",
+      "msg": "Outcome count must be between two and eight"
+    },
+    {
+      "code": 6203,
+      "name": "DeadlineExpired",
+      "msg": "Admission deadline must be in the future"
+    },
+    {
+      "code": 6204,
+      "name": "CreateInvalidConfigVersion",
+      "msg": "Unsupported configuration version"
+    },
+    {
+      "code": 6300,
+      "name": "InvalidOwner",
+      "msg": "Open target has a foreign owner"
+    },
+    {
+      "code": 6301,
+      "name": "InvalidVacantAccount",
+      "msg": "System-owned open target has data"
+    },
+    {
+      "code": 6302,
+      "name": "InvalidExistingAccount",
+      "msg": "Existing open target does not match its account contract"
+    },
+    {
+      "code": 6303,
+      "name": "InvalidMarket",
+      "msg": "Market version or stored bump does not match its canonical PDA"
+    },
+    {
+      "code": 6400,
+      "name": "NotOpen",
+      "msg": "Market is not open"
+    },
+    {
+      "code": 6401,
+      "name": "AdmissionExpired",
+      "msg": "Admission deadline has passed"
+    },
+    {
+      "code": 6402,
+      "name": "StaleEpoch",
+      "msg": "Stale admission epoch"
+    },
+    {
+      "code": 6403,
+      "name": "InvalidOutcome",
+      "msg": "Outcome is outside the market"
+    },
+    {
+      "code": 6404,
+      "name": "Slippage",
+      "msg": "Quoted shares are below minimum"
+    },
+    {
+      "code": 6405,
+      "name": "ZeroNet",
+      "msg": "Net amount must be positive"
+    },
+    {
+      "code": 6406,
+      "name": "SelfReferral",
+      "msg": "Buyer cannot refer self"
+    },
+    {
+      "code": 6407,
+      "name": "ReferralPresence",
+      "msg": "Referrer and referral account presence differ"
+    },
+    {
+      "code": 6408,
+      "name": "InvalidReferral",
+      "msg": "Referral account does not match the pair"
+    },
+    {
+      "code": 6409,
+      "name": "Overflow",
+      "msg": "Checked arithmetic overflow"
+    },
+    {
+      "code": 6410,
+      "name": "InvalidAccount",
+      "msg": "Invalid account binding"
+    },
+    {
+      "code": 6411,
+      "name": "QuoteRejected",
+      "msg": "Quote rejected the supplied market state or amount"
+    },
+    {
+      "code": 6412,
+      "name": "QuoteRange",
+      "msg": "Frozen quote reached its checked numeric range"
+    },
+    {
+      "code": 6500,
+      "name": "InvalidStatus",
+      "msg": "Market status does not permit this transition"
+    },
+    {
+      "code": 6501,
+      "name": "StaleLifecycleSeq",
+      "msg": "Expected lifecycle sequence is stale"
+    },
+    {
+      "code": 6502,
+      "name": "InvalidDeadline",
+      "msg": "New admission deadline is not strictly future and monotonic"
+    },
+    {
+      "code": 6503,
+      "name": "LifecycleDeadlineExpired",
+      "msg": "Open market deadline has expired; pause before extending"
+    },
+    {
+      "code": 6504,
+      "name": "InvalidVoidReason",
+      "msg": "VOID reason must be one of 2, 3, or 4"
+    },
+    {
+      "code": 6505,
+      "name": "CounterOverflow",
+      "msg": "Lifecycle or event counter overflow"
+    },
+    {
+      "code": 6506,
+      "name": "UnauthorizedPauser",
+      "msg": "Signer is not the pauser authority"
+    },
+    {
+      "code": 6507,
+      "name": "UnauthorizedResolver",
+      "msg": "Signer is not the resolver authority"
+    },
+    {
+      "code": 6508,
+      "name": "InvalidVersion",
+      "msg": "Account version is unsupported"
+    },
+    {
+      "code": 6509,
+      "name": "InvalidResolveOutcome",
+      "msg": "Resolved outcome is outside the market"
+    },
+    {
+      "code": 6600,
+      "name": "NotVoid",
+      "msg": "Market is not VOID"
+    },
+    {
+      "code": 6601,
+      "name": "AlreadySettled",
+      "msg": "Position is already settled"
+    },
+    {
+      "code": 6602,
+      "name": "SettlementCounterOverflow",
+      "msg": "Refund or event counter overflow"
+    },
+    {
+      "code": 6603,
+      "name": "InvalidDestinationOwner",
+      "msg": "Destination token owner is not position authority"
+    },
+    {
+      "code": 6604,
+      "name": "InvalidDestinationMint",
+      "msg": "Destination mint is not Config USDC"
+    },
+    {
+      "code": 6605,
+      "name": "SelfDestination",
+      "msg": "Vault cannot be the destination"
+    },
+    {
+      "code": 6606,
+      "name": "InvalidVaultMint",
+      "msg": "Vault mint is not Config USDC"
+    },
+    {
+      "code": 6607,
+      "name": "InvalidVaultAuthority",
+      "msg": "Vault authority is not Market"
+    },
+    {
+      "code": 6608,
+      "name": "SettlementInvalidVersion",
+      "msg": "Account version is unsupported"
+    },
+    {
+      "code": 6609,
+      "name": "NotResolved",
+      "msg": "Market is not RESOLVED"
+    },
+    {
+      "code": 6610,
+      "name": "ClaimRejected",
+      "msg": "Frozen winner supply or position shares are invalid"
+    },
+    {
+      "code": 6611,
+      "name": "ClaimExceedsReserve",
+      "msg": "Claim would exceed the frozen reserve"
+    },
+    {
+      "code": 6612,
+      "name": "ClaimExceedsCashback",
+      "msg": "Claim would exceed accrued cashback"
+    },
+    {
+      "code": 6700,
+      "name": "TreasuryNotResolved",
+      "msg": "Treasury withdrawal requires a resolved market"
+    },
+    {
+      "code": 6701,
+      "name": "UnauthorizedTreasuryAdmin",
+      "msg": "Signer is not the current Config admin"
+    },
+    {
+      "code": 6702,
+      "name": "ExceedsAvailable",
+      "msg": "Withdrawal exceeds the fee remaining after accrued liabilities"
+    },
+    {
+      "code": 6703,
+      "name": "TreasuryCounterOverflow",
+      "msg": "Treasury arithmetic or event counter overflow"
+    },
+    {
+      "code": 6704,
+      "name": "InvalidTreasuryDestination",
+      "msg": "Destination is not the current Config treasury token account"
+    },
+    {
+      "code": 6705,
+      "name": "TreasuryInvalidVaultMint",
+      "msg": "Market vault mint is not Config USDC"
+    },
+    {
+      "code": 6706,
+      "name": "TreasuryInvalidVaultAuthority",
+      "msg": "Market vault authority is not Market"
+    },
+    {
+      "code": 6707,
+      "name": "TreasuryInvalidVersion",
+      "msg": "Account version is unsupported"
+    },
+    {
+      "code": 6708,
+      "name": "TreasurySelfDestination",
+      "msg": "Market vault cannot receive its own withdrawal"
+    },
+    {
+      "code": 6800,
+      "name": "ReferralNotResolved",
+      "msg": "Referral sweep requires a resolved market"
+    },
+    {
+      "code": 6801,
+      "name": "ReferralAlreadySwept",
+      "msg": "Referral accrual was already swept"
+    },
+    {
+      "code": 6802,
+      "name": "ReferralInvalidAccrual",
+      "msg": "Referral accrual does not match market and referrer"
+    },
+    {
+      "code": 6803,
+      "name": "ReferralInvalidLedger",
+      "msg": "Referrer ledger does not match referrer"
+    },
+    {
+      "code": 6804,
+      "name": "ReferralInvalidVersion",
+      "msg": "Referral account version is unsupported"
+    },
+    {
+      "code": 6805,
+      "name": "ReferralCounterOverflow",
+      "msg": "Referral arithmetic or event counter overflow"
+    },
+    {
+      "code": 6806,
+      "name": "ReferralInvalidVaultMint",
+      "msg": "Market vault mint is not Config USDC"
+    },
+    {
+      "code": 6807,
+      "name": "ReferralInvalidVaultAuthority",
+      "msg": "Market vault authority is not Market"
+    },
+    {
+      "code": 6808,
+      "name": "ReferralInvalidReferralVault",
+      "msg": "ReferralVault does not match Config"
+    },
+    {
+      "code": 6809,
+      "name": "ReferralInvalidReferralVaultMint",
+      "msg": "ReferralVault mint is not Config USDC"
+    },
+    {
+      "code": 6810,
+      "name": "ReferralInvalidReferralVaultAuthority",
+      "msg": "ReferralVault authority is not Config"
+    },
+    {
+      "code": 6811,
+      "name": "ReferralSelfDestination",
+      "msg": "Market vault cannot receive its own referral sweep"
+    },
+    {
+      "code": 6812,
+      "name": "ReferralExceedsAccrued",
+      "msg": "Referral sweep exceeds market accrued referrals"
+    },
+    {
+      "code": 6813,
+      "name": "ReferralInvalidBump",
+      "msg": "Referral account bump is not canonical"
+    },
+    {
+      "code": 6900,
+      "name": "ClaimBelowMinimum",
+      "msg": "Referral claim amount is below 10 USDC"
+    },
+    {
+      "code": 6901,
+      "name": "ClaimExceedsBalance",
+      "msg": "Referral claim exceeds the referrer's unpaid balance"
+    },
+    {
+      "code": 6902,
+      "name": "ClaimCounterOverflow",
+      "msg": "Referral claim arithmetic or event counter overflow"
+    },
+    {
+      "code": 6903,
+      "name": "ClaimInvalidRecipientMint",
+      "msg": "Referral recipient mint is not Config USDC"
+    },
+    {
+      "code": 6904,
+      "name": "ClaimRecipientIsReferralVault",
+      "msg": "ReferralVault cannot receive its own claim"
+    },
+    {
+      "code": 6905,
+      "name": "ClaimInvalidVersion",
+      "msg": "Account version is unsupported"
+    },
+    {
+      "code": 6906,
+      "name": "ClaimInvalidLedger",
+      "msg": "Referrer ledger does not belong to signer"
+    },
+    {
+      "code": 6907,
+      "name": "ClaimInvalidReferralVault",
+      "msg": "ReferralVault differs from Config"
+    },
+    {
+      "code": 6908,
+      "name": "ClaimInvalidVaultMint",
+      "msg": "ReferralVault mint is not Config USDC"
+    },
+    {
+      "code": 6909,
+      "name": "ClaimInvalidVaultAuthority",
+      "msg": "ReferralVault authority is not Config"
+    },
+    {
+      "code": 7000,
+      "name": "BonusNotEnabled",
+      "msg": "Market does not use the late-buyer bonus"
+    },
+    {
+      "code": 7001,
+      "name": "BonusAlreadyEnabled",
+      "msg": "Market already uses the late-buyer bonus"
+    },
+    {
+      "code": 7002,
+      "name": "BonusHasBuys",
+      "msg": "The late-buyer bonus can only be enabled before the first buy"
+    },
+    {
+      "code": 7003,
+      "name": "BonusInvalidLayout",
+      "msg": "Late-buyer bonus fields are malformed"
+    },
+    {
+      "code": 7004,
+      "name": "BonusNotFinal",
+      "msg": "Bonus scalars are not final yet"
+    },
+    {
+      "code": 7005,
+      "name": "BonusAlreadyFinal",
+      "msg": "Bonus scalars are already final"
+    },
+    {
+      "code": 7006,
+      "name": "BonusRecordsRequired",
+      "msg": "A winning position of a bonus market claims with its records"
+    },
+    {
+      "code": 7007,
+      "name": "BonusTooEarly",
+      "msg": "The deadline for this bonus path has not passed"
+    },
+    {
+      "code": 7008,
+      "name": "BonusPassMismatch",
+      "msg": "Pass or cursor differs from the expected level, count or owner"
+    },
+    {
+      "code": 7009,
+      "name": "BonusTooManyRecords",
+      "msg": "More records than counted buys"
+    },
+    {
+      "code": 7010,
+      "name": "BonusChainMismatch",
+      "msg": "Records do not match the stored chain"
+    },
+    {
+      "code": 7011,
+      "name": "BonusInvalidRecord",
+      "msg": "Record names more shares than the winning supply"
+    },
+    {
+      "code": 7012,
+      "name": "BonusLamTooHigh",
+      "msg": "Bonuses at this level exceed the pot"
+    },
+    {
+      "code": 7013,
+      "name": "BonusLamNotTight",
+      "msg": "A higher level would still fit the pot"
+    },
+    {
+      "code": 7014,
+      "name": "BonusOverflow",
+      "msg": "Bonus arithmetic or event counter overflow"
+    }
+  ],
+  "types": [
+    {
+      "name": "ActiveSlot",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "rent_refund_to",
+            "type": "pubkey"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "AdmissionExtended",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BonusBatchApplied",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "pass",
+            "type": "pubkey"
+          },
+          {
+            "name": "cranker",
+            "type": "pubkey"
+          },
+          {
+            "name": "lam",
+            "type": "u128"
+          },
+          {
+            "name": "count",
+            "type": "u64"
+          },
+          {
+            "name": "finalized",
+            "type": "bool"
+          },
+          {
+            "name": "tau",
+            "type": "u128"
+          },
+          {
+            "name": "k",
+            "type": "u128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BonusFallback",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "BonusPass",
+      "docs": [
+        "One crank pass over a resolved rule-1 market's buy records (FP-064). Only its",
+        "cranker feeds or closes it; an abandoned or refused pass blocks nobody."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "cranker",
+            "type": "pubkey"
+          },
+          {
+            "name": "lam",
+            "type": "u128"
+          },
+          {
+            "name": "chain",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "count",
+            "type": "u64"
+          },
+          {
+            "name": "profit",
+            "type": "u128"
+          },
+          {
+            "name": "need",
+            "type": "u128"
+          },
+          {
+            "name": "give",
+            "type": "u128"
+          },
+          {
+            "name": "give_hi",
+            "type": "u128"
+          },
+          {
+            "name": "give_max",
+            "type": "u128"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "BonusPassClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "pass",
+            "type": "pubkey"
+          },
+          {
+            "name": "cranker",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bought",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "outcome",
+            "type": "u8"
+          },
+          {
+            "name": "gross",
+            "type": "u64"
+          },
+          {
+            "name": "fee",
+            "type": "u64"
+          },
+          {
+            "name": "net",
+            "type": "u64"
+          },
+          {
+            "name": "shares",
+            "type": "u128"
+          },
+          {
+            "name": "cashback",
+            "type": "u64"
+          },
+          {
+            "name": "referrer",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "referral_amount",
+            "type": "u64"
+          },
+          {
+            "name": "epoch",
+            "type": "u32"
+          },
+          {
+            "name": "client_intent_id",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          },
+          {
+            "name": "post_r",
+            "type": "u64"
+          },
+          {
+            "name": "post_s",
+            "type": "u128"
+          },
+          {
+            "name": "post_p",
+            "type": "u128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BuyRecord",
+      "docs": [
+        "One buy as the chains commit to it: 29 bytes, little endian, which is also",
+        "its Borsh encoding in instruction data."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "outcome",
+            "type": "u8"
+          },
+          {
+            "name": "since",
+            "docs": [
+              "Open seconds since the market opened, pauses excluded."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "shares",
+            "type": "u128"
+          },
+          {
+            "name": "gross",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ClaimCursor",
+      "docs": [
+        "A rule-1 claim whose records do not fit one transaction (FP-064). Only the",
+        "position authority feeds, uses or closes it."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "chain",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "count",
+            "type": "u32"
+          },
+          {
+            "name": "adjustment",
+            "type": "i128"
+          },
+          {
+            "name": "winning_shares",
+            "type": "u128"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ClaimCursorClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "cursor",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ClaimCursorFed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "cursor",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "count",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Config",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "resolver_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "pauser_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury_destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "referral_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "referral_vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          },
+          {
+            "name": "kora_payment_destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_network_fee_micro",
+            "type": "u64"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ConfigChanged",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "GlobalEnvelope"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreateMarketArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "source_id",
+            "type": "u8"
+          },
+          {
+            "name": "fixture_id",
+            "type": "u64"
+          },
+          {
+            "name": "template_id",
+            "type": "u16"
+          },
+          {
+            "name": "template_version",
+            "type": "u16"
+          },
+          {
+            "name": "question_key",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "birth_ref",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "terms_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "k",
+            "type": "u8"
+          },
+          {
+            "name": "admission_deadline_slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GlobalEnvelope",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "schema_version",
+            "type": "u8"
+          },
+          {
+            "name": "subject",
+            "type": "pubkey"
+          },
+          {
+            "name": "subject_seq",
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "unix_ts",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitAuthorities",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "resolver_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "pauser_authority",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LateBonusEnabled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "rule",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Market",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "market_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "type": "u8"
+          },
+          {
+            "name": "epoch",
+            "type": "u32"
+          },
+          {
+            "name": "lifecycle_seq",
+            "type": "u64"
+          },
+          {
+            "name": "event_seq",
+            "type": "u64"
+          },
+          {
+            "name": "k",
+            "type": "u8"
+          },
+          {
+            "name": "alpha_q64",
+            "type": "u128"
+          },
+          {
+            "name": "outcomes",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "Outcome"
+                  }
+                },
+                8
+              ]
+            }
+          },
+          {
+            "name": "reserve_r",
+            "type": "u64"
+          },
+          {
+            "name": "fee_locked",
+            "type": "u64"
+          },
+          {
+            "name": "total_gross",
+            "type": "u64"
+          },
+          {
+            "name": "cashback_accrued",
+            "type": "u64"
+          },
+          {
+            "name": "referral_accrued",
+            "type": "u64"
+          },
+          {
+            "name": "referral_swept",
+            "type": "u64"
+          },
+          {
+            "name": "treasury_withdrawn",
+            "type": "u64"
+          },
+          {
+            "name": "paid_winnings",
+            "type": "u64"
+          },
+          {
+            "name": "paid_cashback",
+            "type": "u64"
+          },
+          {
+            "name": "paid_refunds",
+            "type": "u64"
+          },
+          {
+            "name": "buy_count",
+            "type": "u64"
+          },
+          {
+            "name": "r_final",
+            "type": "u64"
+          },
+          {
+            "name": "s_winner",
+            "type": "u128"
+          },
+          {
+            "name": "winning_outcome",
+            "type": "u8"
+          },
+          {
+            "name": "void_reason",
+            "type": "u8"
+          },
+          {
+            "name": "source_id",
+            "type": "u8"
+          },
+          {
+            "name": "fixture_id",
+            "type": "u64"
+          },
+          {
+            "name": "template_id",
+            "type": "u16"
+          },
+          {
+            "name": "template_version",
+            "type": "u16"
+          },
+          {
+            "name": "question_key",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "birth_ref",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "terms_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "resolution_ref",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "admission_deadline_slot",
+            "type": "u64"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarketCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "market_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "source_id",
+            "type": "u8"
+          },
+          {
+            "name": "fixture_id",
+            "type": "u64"
+          },
+          {
+            "name": "k",
+            "type": "u8"
+          },
+          {
+            "name": "template_id",
+            "type": "u16"
+          },
+          {
+            "name": "template_version",
+            "type": "u16"
+          },
+          {
+            "name": "question_key",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "birth_ref",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "terms_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "admission_deadline_slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarketEnvelope",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "schema_version",
+            "type": "u8"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "event_seq",
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "unix_ts",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Outcome",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "r",
+            "type": "u64"
+          },
+          {
+            "name": "s",
+            "type": "u128"
+          },
+          {
+            "name": "p",
+            "type": "u128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Paused",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Position",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "rent_refund_to",
+            "type": "pubkey"
+          },
+          {
+            "name": "shares",
+            "type": {
+              "array": [
+                "u128",
+                8
+              ]
+            }
+          },
+          {
+            "name": "gross_paid",
+            "type": "u64"
+          },
+          {
+            "name": "cashback_accrued",
+            "type": "u64"
+          },
+          {
+            "name": "buy_count",
+            "type": "u32"
+          },
+          {
+            "name": "settled",
+            "type": "bool"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReferralAccrual",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "referrer",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "swept",
+            "type": "bool"
+          },
+          {
+            "name": "rent_refund_to",
+            "type": "pubkey"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReferralClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "GlobalEnvelope"
+              }
+            }
+          },
+          {
+            "name": "referrer",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReferralSwept",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "referrer",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReferrerLedger",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "referrer",
+            "type": "pubkey"
+          },
+          {
+            "name": "balance",
+            "type": "u64"
+          },
+          {
+            "name": "claimed_total",
+            "type": "u64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          },
+          {
+            "name": "rent_refund_to",
+            "type": "pubkey"
+          },
+          {
+            "name": "auto_policy",
+            "type": {
+              "array": [
+                "u8",
+                96
+              ]
+            }
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Resolved",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "outcome",
+            "type": "u8"
+          },
+          {
+            "name": "r_final",
+            "type": "u64"
+          },
+          {
+            "name": "s_winner",
+            "type": "u128"
+          },
+          {
+            "name": "resolution_ref",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Resumed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "new_epoch",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetAuthoritiesArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "resolver_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "pauser_authority",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Settled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "kind",
+            "type": {
+              "defined": {
+                "name": "SettlementKind"
+              }
+            }
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "winnings",
+            "type": "u64"
+          },
+          {
+            "name": "cashback",
+            "type": "u64"
+          },
+          {
+            "name": "refund",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SettlementKind",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Win"
+          },
+          {
+            "name": "CashbackOnly"
+          },
+          {
+            "name": "Refund"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TreasuryWithdrawn",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Voided",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "envelope",
+            "type": {
+              "defined": {
+                "name": "MarketEnvelope"
+              }
+            }
+          },
+          {
+            "name": "reason",
+            "type": "u8"
+          },
+          {
+            "name": "resolution_ref",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

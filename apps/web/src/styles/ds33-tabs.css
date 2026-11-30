@@ -1,0 +1,251 @@
+/* DS3.3 tabs — owned by the FP-029 tabs worker; tokens/rem only. */
+
+/* ── Tabs primitive (DS3.3 Tabs: mono label, lava 3px underline on a 1px divider) ── */
+.ui-tabs-list {display:flex;flex-wrap:nowrap;gap:1.75rem;padding:0;margin:0;overflow-x:auto;scrollbar-width:none;background:transparent;border:0;border-radius:var(--ds-radius-0);}
+.ui-tabs-list::-webkit-scrollbar {display:none;}
+.ui-tabs-trigger {position:relative;flex:none;display:inline-flex;align-items:center;gap:var(--ds-space-2);min-width:var(--ds-target);min-height:var(--ds-target-cta);padding:0;border:0;border-radius:var(--ds-radius-0);background:transparent;box-shadow:none;color:var(--ds-text-2);font:600 var(--ds-fs-label)/1.2 var(--ds-font-mono);letter-spacing:var(--ds-track-label);text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:color .12s;}
+.ui-tabs-trigger::after {content:"";position:absolute;inset-inline:0;inset-block-end:0;height:3px;background:transparent;}
+.ui-tabs-trigger:hover:not(:disabled) {color:var(--ds-text);background:transparent;border:0;}
+.ui-tabs-trigger:hover:not(:disabled):not([data-state=active])::after {background:var(--ds-divider);}
+.ui-tabs-trigger:active:not(:disabled) {color:var(--ds-text);}
+.ui-tabs-trigger:active:not(:disabled):not([data-state=active])::after {background:var(--ds-control-border);}
+.ui-tabs-trigger[data-state=active] {color:var(--ds-text);background:transparent;border:0;box-shadow:none;}
+.ui-tabs-trigger[data-state=active]::after {background:var(--ds-lava);}
+.ui-tabs-trigger:focus-visible {outline:3px solid var(--ds-focus);outline-offset:-3px;box-shadow:none;}
+.ui-tabs-trigger:disabled {color:var(--ds-text-disabled);background:transparent;cursor:not-allowed;}
+.ui-tabs-count {font:500 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);color:var(--ds-text-3);}
+.ui-tabs-content {padding-block-start:0;min-width:0;}
+.ui-tabs-content:focus-visible {outline:3px solid var(--ds-focus);outline-offset:3px;}
+
+/* ── Market data block on ds-canvas: spacing + top divider, no panel ── */
+.market-data,.market-data .market-result {background:transparent;border:0;border-radius:var(--ds-radius-0);box-shadow:none;padding:0;overflow-wrap:normal;}
+/* Section divider + spacing above the tabs belong to the layout wrapper (.market-area-tabs). */
+/* Tab strip owns the full-width divider; holder tools always take their own row under it, so they can never overlap a tab. */
+.market-data-bar {display:block;border:0;margin:0 0 var(--ds-space-1);}
+.market-data .ui-tabs-list {gap:1.75rem;border:0;border-block-end:var(--ds-border-1) solid var(--ds-divider);background:transparent;flex-wrap:nowrap;}
+.market-data .ui-tabs-trigger {min-height:var(--ds-target-cta);padding:0;border:0;background:transparent;}
+@media (max-width:47.999rem) {.market-data .ui-tabs-list {flex-wrap:wrap;column-gap:var(--ds-space-3);row-gap:0;}}
+.market-data .ui-tabs-trigger:hover:not(:disabled) {background:transparent;}
+.market-data .ui-tabs-trigger[data-state=active] {background:transparent;border:0;}
+.market-data .ui-tabs-content {padding-block-start:0;}
+
+/* Holder tools: one visible curve price for the selected outcome + compact outcome radio group */
+.market-holder-tools {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--ds-space-2) var(--ds-space-4);min-width:0;margin-block:var(--ds-space-3) 0;}
+.market-holder-price {margin:0;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:var(--ds-space-2);min-width:0;font:500 var(--ds-fs-mono)/1.3 var(--ds-font-mono);font-variant-numeric:tabular-nums;color:var(--ds-text);}
+.market-holder-price-label {font:600 var(--ds-fs-micro)/1.2 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-2);}
+/* Holder outcome: compact segmented radio group (existing ToggleGroup) */
+.market-holder-outcomes {display:inline-flex;flex-wrap:wrap;gap:0;min-width:0;max-width:100%;padding:0;margin:0;border:0;}
+.market-data .market-holder-outcomes .ui-toggle-item {display:inline-flex;align-items:center;gap:var(--ds-space-2);min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word;text-align:start;min-height:var(--ds-target);padding:0 var(--ds-space-3);margin:0;border:var(--ds-border-1) solid var(--ds-divider);border-radius:var(--ds-radius-0);background:transparent;color:var(--ds-text-2);font:italic 700 var(--ds-fs-body-sm)/1 var(--ds-font-display);text-transform:uppercase;letter-spacing:var(--ds-track-display);box-shadow:none;cursor:pointer;transition:background .12s,border-color .12s,color .12s;}
+.market-data .market-holder-outcomes .ui-toggle-item+.ui-toggle-item {margin-inline-start:calc(var(--ds-border-1) * -1);}
+.market-data .market-holder-outcomes .ui-choice-check {display:none;}
+.market-data .market-holder-outcomes .ui-outcome-marker {color:var(--outcome-color,var(--ds-text-2));font-size:var(--ds-fs-micro);}
+.market-data .market-holder-outcomes .ui-toggle-item:hover:not(:disabled) {background:var(--ds-raised-hover);color:var(--ds-text);border-color:var(--ds-control-border);}
+.market-data .market-holder-outcomes .ui-toggle-item:active:not(:disabled) {background:var(--ds-raised);transform:translateY(1px);}
+.market-data .market-holder-outcomes .ui-toggle-item[data-state=checked] {position:relative;z-index:1;color:var(--ds-text);border-color:var(--outcome-color,var(--ds-control-border));background:color-mix(in srgb,var(--outcome-color,var(--ds-text)) var(--ds-outcome-tint),transparent);}
+.market-data .market-holder-outcomes .ui-toggle-item:focus-visible {position:relative;z-index:2;outline:3px solid var(--ds-focus);outline-offset:2px;}
+.market-data .market-holder-outcomes .ui-toggle-item:disabled {color:var(--ds-text-disabled);border-color:var(--ds-divider);cursor:not-allowed;}
+
+/* ── Data tables (DataTable): no header fill, 52px rows, top dividers, numbers right ── */
+/* position:relative keeps visually-hidden (absolute) cell text inside the scroller instead of widening the page. */
+.dt-wrap {position:relative;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;}
+.dt {width:100%;min-width:40rem;border-collapse:collapse;border-spacing:0;font:400 var(--ds-fs-body)/1.25 var(--ds-font-body);font-variant-numeric:tabular-nums;color:var(--ds-text);}
+.dt th {padding:var(--ds-space-3) var(--ds-space-3);background:transparent;border:0;border-block-end:var(--ds-border-2) solid var(--ds-divider);font:600 var(--ds-fs-micro)/1.2 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-2);text-align:start;white-space:nowrap;vertical-align:middle;}
+.dt td {height:3.25rem;padding:0 var(--ds-space-3);border:0;border-block-start:var(--ds-border-1) solid var(--ds-divider);text-align:start;white-space:nowrap;vertical-align:middle;min-width:0;}
+.dt tbody tr:first-child td {border-block-start:0;}
+.dt :is(th,td):first-child {padding-inline-start:var(--ds-space-1);}
+.dt :is(th,td):last-child {padding-inline-end:var(--ds-space-1);}
+.dt :is(th,td).num {text-align:end;}
+.dt tbody tr {transition:background .12s;}
+.dt tbody tr:hover {background:var(--ds-raised);}
+.dt tbody tr.is-you {background:color-mix(in srgb,var(--ds-lava) 7%,var(--ds-panel));}
+.dt .dt-rank {width:2.25rem;font:500 var(--ds-fs-mono)/1 var(--ds-font-mono);color:var(--ds-text-3);}
+.dt th.dt-rank {font:600 var(--ds-fs-micro)/1.2 var(--ds-font-mono);color:var(--ds-text-2);}
+.dt-holders .dt-who {width:32%;}
+.dt-holders .dt-oc {width:20%;}
+.dt-positions .dt-who {width:30%;}
+.dt-results .dt-who {width:30%;}
+.dt .dt-est {color:var(--ds-text-3);}
+.dt .dt-unit {color:var(--ds-text-2);}
+.dt .dt-held {display:none;}
+.dt .dt-reason {display:block;max-width:14rem;margin-inline-start:auto;font:500 var(--ds-fs-micro)/1.3 var(--ds-font-mono);color:var(--ds-text-2);white-space:normal;}
+.dt-act .dt-reason {margin-inline-start:0;}
+.dt .dt-muted {color:var(--ds-text-2);}
+.dt-activity .dt-time {width:6.5rem;font:500 var(--ds-fs-mono)/1 var(--ds-font-mono);color:var(--ds-text-2);}
+.dt-activity th.dt-time {font:600 var(--ds-fs-micro)/1.2 var(--ds-font-mono);}
+.dt-activity .dt-avatar {display:none;}
+.dt-activity .analytics-wallet a[data-nickname=true] {font-size:var(--ds-fs-body);}
+.dt-foot {margin:var(--ds-space-3) 0 0;font:400 var(--ds-fs-micro)/1.4 var(--ds-font-body);color:var(--ds-text-3);max-width:60rem;}
+.market-as-of {margin-block:var(--ds-space-2);font:500 var(--ds-fs-micro)/1.4 var(--ds-font-mono);color:var(--ds-warning);}
+.market-as-of p {margin:0;}
+.market-data .data-state {margin:0;padding:var(--ds-space-5) var(--ds-space-1);border-block-end:var(--ds-border-1) solid var(--ds-divider);}
+
+/* Outcome marker + label (marker in canonical outcome colour/shape) */
+.dt-outcome {display:inline-flex;align-items:center;gap:.45rem;font:italic 700 1.0625rem/1 var(--ds-font-display);text-transform:uppercase;white-space:nowrap;color:var(--ds-text);}
+.dt-mk {display:inline-block;flex:none;width:.75rem;height:.75rem;background:var(--outcome-color,var(--ds-text-2));}
+[data-outcome-role=yes]>.dt-mk,[data-outcome-role=a]>.dt-mk {border-radius:var(--ds-radius-pill);}
+[data-outcome-role=no]>.dt-mk,[data-outcome-role=b]>.dt-mk {border-radius:1px;}
+[data-outcome-role=c]>.dt-mk {clip-path:polygon(50% 0,100% 100%,0 100%);}
+[data-outcome-role=d]>.dt-mk {transform:rotate(45deg) scale(.85);border-radius:1px;}
+.dt-outcome .dt-action {font-size:.9375rem;}
+.dt th .dt-outcome {font-size:.875rem;color:var(--ds-text-2);letter-spacing:0;}
+.dt th .dt-unit {color:inherit;}
+.dt-act .dt-outcome {font-size:.9375rem;}
+
+/* Trader cell (WalletProfile in a row): avatar initial, nick or …suffix, You tag, copy */
+.market-data .analytics-wallet,.market-result .analytics-wallet {display:flex;align-items:center;gap:.6rem;min-width:0;max-width:none;}
+.dt-avatar {display:inline-flex;align-items:center;justify-content:center;flex:none;width:2rem;height:2rem;border-radius:var(--ds-radius-pill);background:var(--ds-raised-hover);border:var(--ds-border-1) solid var(--ds-divider);font:italic 800 .95rem/1 var(--ds-font-display);color:var(--ds-text-strong-2);}
+.market-data .analytics-wallet a,.market-result .analytics-wallet a {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 var(--ds-fs-mono)/1.2 var(--ds-font-mono);color:var(--ds-text-2);text-decoration:none;}
+.market-data .analytics-wallet a,.market-result .analytics-wallet a {display:inline-flex;align-items:center;min-inline-size:var(--ds-target);min-block-size:var(--ds-target);}
+.market-data .dt-act a[href] {display:inline-flex;align-items:center;min-inline-size:var(--ds-target);min-block-size:var(--ds-target);}
+.market-data .analytics-wallet a[data-nickname=true],.market-result .analytics-wallet a[data-nickname=true] {font:italic 700 1.125rem/1.1 var(--ds-font-display);color:var(--ds-text);}
+.market-data .analytics-wallet a:hover,.market-result .analytics-wallet a:hover {color:var(--ds-text);text-decoration:underline;text-underline-offset:3px;}
+.dt-you {flex:none;padding:1px 5px;background:var(--ds-lava);color:var(--ds-ink);font:600 var(--ds-fs-micro)/1.3 var(--ds-font-mono);letter-spacing:.1em;}
+.market-data .analytics-wallet .dt-copy,.market-result .analytics-wallet .dt-copy {display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--ds-target);height:var(--ds-target);min-width:var(--ds-target);min-height:var(--ds-target);margin:0;padding:0;border:0;border-radius:var(--ds-radius-0);background:transparent;color:var(--ds-text-3);cursor:pointer;transition:color .12s,background .12s,opacity .12s;}
+.market-data .analytics-wallet .dt-copy:hover,.market-result .analytics-wallet .dt-copy:hover {color:var(--ds-text);background:var(--ds-raised-hover);border:0;}
+.market-data .analytics-wallet .dt-copy:active,.market-result .analytics-wallet .dt-copy:active {background:var(--ds-raised);transform:translateY(1px);}
+.market-data .analytics-wallet .dt-copy:focus-visible,.market-result .analytics-wallet .dt-copy:focus-visible {outline:3px solid var(--ds-focus);outline-offset:-3px;opacity:1;}
+@media (hover:hover) {
+  .dt .dt-copy,.dt-list .dt-copy {opacity:0;}
+  .dt tr:hover .dt-copy,.dt tr:focus-within .dt-copy,.dt-list li:hover .dt-copy,.dt-list li:focus-within .dt-copy {opacity:1;}
+}
+.dt-copy-status {flex:none;font:500 var(--ds-fs-micro)/1.3 var(--ds-font-mono);color:var(--ds-text-2);white-space:normal;}
+.dt-copy-status code {user-select:all;overflow-wrap:anywhere;color:var(--ds-text);}
+
+/* ── Comments: DS3.3 shell, honest unavailable, no posting ── */
+.market-comments {padding:0;}
+.market-comments p.market-comments-state {margin:0;padding:var(--ds-space-4) var(--ds-space-5);border-block-end:var(--ds-border-1) solid var(--ds-divider);font:400 var(--ds-fs-body)/var(--ds-lh-body) var(--ds-font-body);color:var(--ds-text-strong-2);}
+.market-comments-composer {display:flex;align-items:center;gap:var(--ds-space-3);padding:var(--ds-space-4) var(--ds-space-5);border-block-end:var(--ds-border-1) solid var(--ds-divider);}
+.market-comments-field {flex:1;min-width:0;min-height:var(--ds-target);display:flex;align-items:center;padding:0 .9rem;border:var(--ds-border-2) solid var(--ds-divider);border-radius:var(--ds-radius-1);color:var(--ds-text-disabled);font:400 var(--ds-fs-body-sm)/1.2 var(--ds-font-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.market-comments-post {display:inline-flex;align-items:center;justify-content:center;min-height:var(--ds-target);padding:0 var(--ds-space-4);border:var(--ds-border-2) solid var(--ds-divider);color:var(--ds-text-disabled);font:600 var(--ds-fs-label)/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;}
+
+/* ── Results (resolved / void) on the same table system ── */
+.market-data .market-result {margin-block-start:var(--ds-space-8);padding-block-start:var(--ds-space-5);border-block-start:var(--ds-border-1) solid var(--ds-divider);}
+.market-result h2 {margin:0 0 var(--ds-space-2);font:italic 800 var(--ds-fs-h2)/var(--ds-lh-display) var(--ds-font-display);letter-spacing:var(--ds-track-display);text-transform:uppercase;}
+.market-result-head {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--ds-space-2) var(--ds-space-4);margin-block:var(--ds-space-6) var(--ds-space-2);}
+.market-result-head h2 {margin:0;}
+.market-result-threshold,.market-result-note {margin:0;font:500 var(--ds-fs-micro)/1.4 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);text-transform:uppercase;color:var(--ds-text-2);}
+.market-result-winner {margin:0;font:600 var(--ds-fs-mono)/var(--ds-lh-body) var(--ds-font-mono);color:var(--ds-text);}
+.dt-results .dt-main {font-weight:600;}
+.market-result-void {border-inline-start:0;}
+.dt-list {list-style:none;margin:var(--ds-space-3) 0 0;padding:0;border-block-end:var(--ds-border-1) solid var(--ds-divider);}
+.dt-list li {display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-4);min-height:3.25rem;padding:0 var(--ds-space-1);border-block-start:var(--ds-border-1) solid var(--ds-divider);font-variant-numeric:tabular-nums;}
+.dt-list li.is-you {background:color-mix(in srgb,var(--ds-lava) 7%,var(--ds-panel));}
+.dt-refund {flex:none;font-weight:600;}
+
+/* ── Mobile ≤720px ("mobile polish v1"): tabs without counters, two-line rows ── */
+@media (max-width:720px) {
+  .market-data-bar {margin:0;}
+  .market-data .ui-tabs-list {gap:1rem;scroll-padding-inline:var(--ds-space-4);}
+  .market-data .ui-tabs-trigger {flex:none;min-height:var(--ds-target);font-size:var(--ds-fs-micro);letter-spacing:.06em;}
+  .market-data .ui-tabs-count {display:none;}
+  .market-holder-tools {display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:var(--ds-space-2);margin-block:var(--ds-space-3) var(--ds-space-1);}
+  .market-holder-outcomes {display:flex;}
+  .market-data .market-holder-outcomes .ui-toggle-item {flex:0 1 auto;min-width:5.5rem;justify-content:center;}
+  .dt {min-width:0;}
+  .dt-wrap {overflow:visible;}
+  .dt :is(thead,tbody) {display:block;}
+  .dt :is(th,td) {display:none;height:auto;padding:0;border:0;}
+  .dt tbody tr:last-child td {border:0;}
+  /* Header: only Trader … main value */
+  .dt thead tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.6rem;align-items:center;padding:.35rem var(--ds-space-1) .45rem;border-block-end:var(--ds-border-1) solid var(--ds-divider);}
+  .dt th {min-width:0;font-size:var(--ds-fs-micro);white-space:normal;overflow-wrap:break-word;}
+  .dt th:is(.dt-who,.dt-main) {width:auto;}
+  .dt th:is(.dt-who,.dt-main) {display:block;}
+  /* Body rows (fp.css "mobile polish v1"): line 1 name · value, line 2 details · change; line 2 wraps instead of squeezing a cell */
+  .dt tbody tr {display:flex;flex-wrap:wrap;align-items:center;column-gap:.6rem;row-gap:.2rem;padding:.55rem var(--ds-space-1);border-block-start:var(--ds-border-1) solid var(--ds-divider);}
+  .dt tbody tr:first-child {border-block-start:0;}
+  .dt tbody tr::after {content:"";order:3;flex-basis:100%;height:0;}
+  .dt:is(.dt-holders,.dt-positions,.dt-results) tbody tr::before {content:"";order:4;flex:none;width:2rem;}
+  .dt td {white-space:normal;overflow-wrap:break-word;font-size:.8125rem;}
+  .dt td:is(.dt-oc,.dt-who,.dt-rank,.dt-time) {width:auto;}
+  .dt td.dt-who {display:block;order:1;flex:1 1 0;min-width:0;font-size:var(--ds-fs-body);}
+  .dt td.dt-main {display:block;order:2;margin-inline-start:auto;font-size:var(--ds-fs-body);font-weight:600;white-space:nowrap;}
+  .dt td:is(.dt-oc,.dt-sh,.dt-held,.dt-time,.dt-act,.dt-sub) {display:block;order:5;min-width:0;}
+  .dt td.dt-chg {display:block;order:7;margin-inline-start:auto;white-space:nowrap;}
+  .dt td.dt-sh {white-space:nowrap;text-align:start;color:var(--ds-text-2);}
+  .dt td.dt-sh[data-unit]::after {content:" " attr(data-unit);color:var(--ds-text-3);}
+  .dt-holders .dt-oc .dt-outcome {font-size:.875rem;}
+  .dt-positions td.dt-held {flex:0 1 auto;color:var(--ds-text-2);}
+  .dt-activity td.dt-time {width:auto;}
+  .dt-activity td.dt-act .dt-outcome {font-size:.875rem;flex-wrap:wrap;white-space:normal;row-gap:.2rem;}
+  .dt-activity td.dt-sh {order:7;margin-inline-start:auto;}
+  .dt-results td.dt-sub {color:var(--ds-text-2);white-space:nowrap;}
+  .dt-results td:is(.dt-sub,.dt-chg)::before {content:attr(data-label) " ";color:var(--ds-text-3);font:500 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);text-transform:uppercase;}
+  .results-podium {gap:var(--ds-space-4);margin-block:var(--ds-space-6);}
+  .results-podium .result-card {padding:var(--ds-space-3) var(--ds-space-4);}
+  .results-podium .result-rank {margin-block-end:var(--ds-space-2);font-size:var(--ds-fs-h2);}
+  .results-podium .result-multiple {margin-block:var(--ds-space-2);}
+  .results-podium .result-card-values>dd:first-of-type {font-size:var(--ds-fs-h2);}
+  .dt .dt-reason {margin-inline-start:0;}
+  .market-data .analytics-wallet a[data-nickname=true],.market-result .analytics-wallet a[data-nickname=true] {font-size:1rem;}
+  .market-data .analytics-wallet,.market-result .analytics-wallet {flex-wrap:wrap;row-gap:0;}
+  .market-data .analytics-wallet a,.market-result .analytics-wallet a {flex:0 1 auto;min-width:var(--ds-target);white-space:normal;overflow:visible;overflow-wrap:break-word;}
+  .dt-copy-status {flex-basis:100%;}
+  .market-comments p.market-comments-state,.market-comments-composer {padding-inline:var(--ds-space-1);}
+}
+/* ≤360px: tabs fit the width at 100% text (label-only compact style); larger text scrolls inside the list. */
+@media (max-width:360px) {
+  .market-data .ui-tabs-list {gap:.625rem;}
+  .market-data .ui-tabs-trigger {letter-spacing:.02em;}
+}
+
+/* Podium build: rise without the 1.5× scale (never widens the page or covers the header mid-animation) and a short
+   podium-specific stagger (~156ms instead of 520ms), #3 → #2 → #1; whole build ≈ 0.7s. Reduced motion keeps app.css `animation:none`. */
+@keyframes ds33-tabs-podium-rise {from{opacity:0;translate:0 calc(var(--ds-rise-distance) * -1);}to{opacity:1;translate:0;}}
+@media (prefers-reduced-motion:no-preference) {
+  .results-podium .result-card {animation-name:ds33-tabs-podium-rise;}
+  .results-podium .result-card[data-rank="2"] {animation-delay:calc(var(--ds-stagger) * .3);}
+  .results-podium .result-card[data-rank="1"] {animation-delay:calc(var(--ds-stagger) * .6);}
+}
+/* Coordinator 05:35: resolved results table must not widen the page at 320 with 200% text. */
+@media (max-width:45rem) { .dt-results {table-layout:fixed;max-width:100%;} .dt-results td.dt-sub {white-space:normal;overflow-wrap:anywhere;} .dt-results :is(td,th) {min-width:0;overflow-wrap:anywhere;} }
+/* FP-039 MODEL compact lists (rendered only with MarketActivity compact): ~32px rows, 10 rows first, two columns on wide desktops. */
+.dt-split {display:flex;flex-direction:column;gap:0;min-width:0;}
+.dt-split .dt {min-width:0;font-size:var(--ds-fs-body-sm);}
+@media (min-width:721px) {
+ .dt-split .dt th {padding-block:var(--ds-space-2);}
+ .dt-split .dt td {height:var(--ds-target);padding-inline:var(--ds-space-2);}
+ .dt-split .dt .dt-avatar {width:1.25rem;height:1.25rem;font-size:var(--ds-fs-micro);}
+}
+.dt-split .dt-holders .dt-oc {display:none;}
+.dt-more {display:block;margin:var(--ds-space-2) auto 0;min-height:var(--ds-target);padding:0 var(--ds-space-3);background:transparent;border:var(--ds-border-1) solid var(--ds-control-border);border-radius:var(--ds-radius-1);color:var(--ds-text-2);font:600 var(--ds-fs-label)/1 var(--ds-font-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;}
+.dt-more:hover {color:var(--ds-text);border-color:var(--ds-text-2);}
+.dt-more:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+/* operator 2026-10-14 round 2: two columns only when the list host itself fits them (container query), otherwise one column. */
+.dt-split-host {container-type:inline-size;min-width:0;}
+@container (min-width:54rem) {
+ .dt-split[data-columns="2"] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ds-space-4);align-items:start;}
+}
+@container (max-width:53.999rem) {
+ .dt-split[data-columns="2"]>.dt-wrap+.dt-wrap thead {display:none;}
+}
+/* MODEL compact tables: no horizontal scroller; "Show all N" becomes a vertical list capped at ~400px. */
+.dt-split-host .dt-wrap {overflow:visible;}
+.dt-split[data-expanded=true] {max-height:25rem;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;}
+.dt-compact .num {font-family:var(--ds-font-mono);font-variant-numeric:tabular-nums;}
+.market-model-note {margin:0 auto 0 0;font:600 var(--ds-fs-micro)/1.2 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-3);}
+.market-data-tools {display:flex;margin-block:var(--ds-space-3) 0;}
+.dt-foot.dt-foot-model {margin-block-start:var(--ds-space-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.market-data .dt-compact .analytics-wallet a[data-nickname] {font:500 var(--ds-fs-mono)/1.2 var(--ds-font-mono);color:var(--ds-text);}
+@media (min-width:721px) {
+ /* Table = grid with the per-view template (--dt-cols); each row is a subgrid, so numeric `auto` columns align and Trader is minmax(5.5rem,1fr). */
+ .dt-split .dt.dt-compact {display:grid;grid-template-columns:var(--dt-cols);width:100%;min-width:0;}
+ .dt-compact :is(thead,tbody) {display:contents;}
+ .dt-compact tr {display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;}
+ /* .dt.dt-compact beats the table-era widths (.dt .dt-rank, .dt-holders .dt-who, .dt-activity .dt-time): tracks own the widths. */
+ .dt.dt-compact :is(th,td) {display:block;width:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+ .dt-split .dt.dt-compact td {position:relative;height:auto;min-height:var(--ds-target);line-height:var(--ds-target);}
+ .dt.dt-compact :is(th,td).dt-held {display:none;}
+ .dt-compact td.dt-who {container-type:inline-size;}
+ .dt-compact .analytics-wallet {gap:.4rem;height:100%;padding-inline-end:var(--ds-target);}
+ .market-data .dt-compact .analytics-wallet .dt-copy {position:absolute;inset-inline-end:0;inset-block-start:50%;translate:0 -50%;width:var(--ds-target);height:var(--ds-target);min-width:var(--ds-target);min-height:var(--ds-target);margin:0;background:var(--ds-raised);}
+ .dt-compact .dt-outcome {font-size:.875rem;}
+ .dt-activity.dt-compact .dt-avatar {display:inline-flex;}
+ .dt-split[data-expanded=true] .dt-compact thead tr {position:sticky;top:0;z-index:1;background:var(--ds-canvas);}
+}
+/* A compact Trader column may be only 5.5rem wide. If it cannot hold two 44px actions plus a gap, stack them and let the row grow. */
+@container (max-width:6rem) {
+ .dt-compact .analytics-wallet {height:auto;flex-wrap:wrap;gap:0;padding-inline-end:0;}
+ .dt-compact .analytics-wallet a {flex:0 0 100%;max-width:100%;}
+ .market-data .dt-compact .analytics-wallet .dt-copy {position:static;translate:none;}
+}

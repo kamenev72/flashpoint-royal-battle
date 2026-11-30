@@ -1,0 +1,460 @@
+/* DS3.3 ticket — owned by the FP-029 ticket worker; tokens/rem only. Geometry follows prototype/fp.css (.tkt, .ob2, .amt, .qsum, .tset, .yourpos). */
+
+/* ── Ticket surface ── */
+.trade-panel.ds33-ticket {display:flex;flex-direction:column;gap:1.1rem;padding:1.25rem;background:var(--ds-panel);border:var(--ds-border-2) solid var(--ds-divider);border-radius:var(--ds-radius-0);color:var(--ds-text);overflow-wrap:anywhere;}
+.ds33-ticket>fieldset {display:flex;flex-direction:column;gap:1.1rem;}
+.ds33-ticket p {margin:0;}
+
+/* Header: BUY + settings icon */
+.ds33-ticket .trade-heading {display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-2);margin:-.35rem -.5rem -.25rem 0;}
+.ds33-ticket .trade-heading h2 {margin:0;font:italic 700 1.5rem/1.05 var(--ds-font-display);text-transform:uppercase;letter-spacing:0;color:var(--ds-text);}
+.ds33-ticket .trade-heading+p {margin-top:0;}
+.ds33-ticket .ticket-settings-trigger {color:var(--ds-text-2);}
+.ds33-ticket .ticket-settings-trigger:hover:not([aria-disabled=true]) {color:var(--ds-text);}
+
+/* Outcome buttons in a row (binary 2 columns, multi 3) */
+.ds33-ticket .ticket-outcomes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ds-space-2);}
+.ds33-ticket .ticket-outcomes[data-count="3"] {grid-template-columns:repeat(3,minmax(0,1fr));}
+.ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role] {display:grid;position:relative;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"mk name" "price price";align-items:center;column-gap:.45rem;row-gap:.3rem;min-width:0;min-height:3.75rem;padding:.6rem .75rem;background:var(--ds-raised);border:var(--ds-border-2) solid var(--ds-divider);border-radius:var(--ds-radius-1);color:var(--ds-text);text-align:start;cursor:pointer;transition:border-color var(--ds-dur-hover) var(--ds-ease-out),background var(--ds-dur-hover) var(--ds-ease-out);}
+/* States (OutcomeButton README): default raised · hover raised-hover + control border · pressed outcome tint + 1px shift · selected outcome border + tint · focus-visible ring · disabled dimmed. */
+.ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role] {outline:var(--ds-border-2) solid transparent;outline-offset:var(--ds-border-1);}
+.ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role]:hover:not(:disabled) {background:var(--ds-raised-hover);border-color:var(--ds-control-border);}
+.ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role]:active:not(:disabled) {transform:translateY(var(--ds-border-1));background:color-mix(in srgb,var(--outcome-color) 8%,var(--ds-raised-hover));border-color:var(--outcome-color);}
+.ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role][data-state=checked] {border-color:var(--outcome-color);background:color-mix(in srgb,var(--outcome-color) 14%,var(--ds-panel));color:var(--ds-text);}
+.ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role][data-state=checked]:hover:not(:disabled) {background:color-mix(in srgb,var(--outcome-color) 22%,var(--ds-panel));border-color:var(--outcome-color);}
+.ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role][data-state=checked]:active:not(:disabled) {background:color-mix(in srgb,var(--outcome-color) 28%,var(--ds-panel));}
+.ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role]:focus-visible {outline-color:var(--ds-focus);box-shadow:var(--ds-shadow-focus);}
+.ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role]:disabled {cursor:not-allowed;opacity:.55;background:var(--ds-raised);border-color:var(--ds-divider);color:var(--ds-text);}
+.ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role][data-state=checked]:disabled {border-color:var(--outcome-color);}
+.ds33-ticket .ticket-outcomes .ui-outcome-label {display:contents;}
+.ds33-ticket .ticket-outcomes .ui-outcome-marker {grid-area:mk;display:inline-block;width:.75rem;height:.75rem;font-size:0;line-height:0;background:var(--outcome-color);border-radius:var(--ds-radius-pill);}
+.ds33-ticket .ticket-outcomes [data-outcome-role=no] .ui-outcome-marker,.ds33-ticket .ticket-outcomes [data-outcome-role=b] .ui-outcome-marker {border-radius:var(--ds-border-1);}
+.ds33-ticket .ticket-outcomes [data-outcome-role=c] .ui-outcome-marker {border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);}
+.ds33-ticket .ticket-outcomes [data-outcome-role=d] .ui-outcome-marker {border-radius:var(--ds-border-1);transform:rotate(45deg) scale(.85);}
+.ds33-ticket .ticket-outcome-name {grid-area:name;min-width:0;font:italic 700 1.125rem/1 var(--ds-font-display);text-transform:uppercase;overflow-wrap:break-word;}
+.ds33-ticket .ticket-outcomes[data-count="3"] .ui-toggle-item[data-outcome-role] {padding:.55rem .6rem;column-gap:.35rem;}
+.ds33-ticket .ticket-outcomes[data-count="3"] .ticket-outcome-name {font-size:1rem;overflow-wrap:normal;}
+.ds33-ticket .ticket-outcome-price {grid-area:price;font:600 .9375rem/1.2 var(--ds-font-mono);font-style:normal;font-variant-numeric:tabular-nums;text-transform:none;color:var(--ds-text-2);}
+.ds33-ticket .ui-toggle-item[data-state=checked] .ticket-outcome-price {color:var(--ds-text);}
+
+/* Amount */
+.ds33-ticket .ticket-amount {display:flex;flex-direction:column;gap:var(--ds-space-2);}
+.ds33-ticket .ticket-amount-head {display:flex;justify-content:space-between;align-items:baseline;gap:var(--ds-space-3);}
+.ds33-ticket .ticket-amount-head label {margin:0;font:500 .9375rem/1.3 var(--ds-font-body);letter-spacing:0;text-transform:none;color:var(--ds-text-2);}
+.ds33-ticket .trade-amount-input {display:flex;align-items:center;gap:var(--ds-space-2);padding:.35rem .9rem;background:var(--ds-raised);border:var(--ds-border-2) solid var(--ds-control-border);border-radius:var(--ds-radius-1);}
+.ds33-ticket .trade-amount-input:focus-within {box-shadow:var(--ds-shadow-focus);}
+.ds33-ticket .trade-amount-input input {flex:1;width:auto;min-width:0;margin:0;padding:0;border:0;outline:none;background:transparent;box-shadow:none;color:var(--ds-text);font:italic 800 2.5rem/1.1 var(--ds-font-display);font-variant-numeric:tabular-nums;}
+.ds33-ticket .trade-amount-input input::placeholder {color:var(--ds-text-3);}
+.ds33-ticket .trade-amount-input input:disabled {color:var(--ds-text-disabled);}
+.ds33-ticket .trade-amount-input>.ticket-amount-unit {flex:none;font:600 .8125rem/1 var(--ds-font-mono);font-style:normal;letter-spacing:.1em;color:var(--ds-text-2);}
+.ds33-ticket .trade-amount-chips .ui-chip {min-width:0;min-height:var(--ds-target);padding:0 .5rem;background:var(--ds-raised);border:var(--ds-border-2) solid var(--ds-control-border);border-radius:var(--ds-radius-1);font:600 .875rem/1 var(--ds-font-mono);color:var(--ds-text);}
+.ds33-ticket .trade-amount-chips .ui-chip:hover:not(:disabled) {background:var(--ds-raised-hover);}
+.ds33-ticket .trade-amount-chips .ui-chip:active:not(:disabled) {border-color:var(--ds-lava);background:var(--ds-raised);}
+.ds33-ticket .trade-amount-chips .ui-chip:focus-visible {outline:var(--ds-border-2) solid transparent;box-shadow:var(--ds-shadow-focus);}
+.ds33-ticket .trade-amount-chips .ui-chip:disabled {color:var(--ds-text-disabled);border-color:var(--ds-divider);cursor:not-allowed;}
+
+/* Quote rows: Shares / Avg price (verified quote only, never animated) */
+.ds33-ticket .ticket-quote {display:flex;flex-direction:column;gap:.45rem;margin:0;}
+.ds33-ticket .ticket-quote>div {display:flex;justify-content:space-between;align-items:baseline;gap:var(--ds-space-4);font-size:.9375rem;color:var(--ds-text-2);}
+.ds33-ticket .ticket-quote dt {font:500 .9375rem/1.3 var(--ds-font-body);}
+.ds33-ticket .ticket-quote dd {margin:0;font:600 .9375rem/1.3 var(--ds-font-body);font-variant-numeric:tabular-nums;color:var(--ds-text);text-align:end;}
+
+/* Exact money summary of the verified quote (kept visible before one-click signing) + DS3.3 payout estimate above the CTA */
+.ds33-ticket>fieldset {flex:1 1 auto;}
+.ds33-ticket .trade-summary {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem var(--ds-space-3);margin:auto 0 0;padding:.75rem 0 0;border-top:var(--ds-border-1) solid var(--ds-divider);font:500 .8125rem/1.35 var(--ds-font-body);color:var(--ds-text-3);}
+.ds33-ticket .trade-summary>dd {margin:0;text-align:end;color:var(--ds-text-2);font-variant-numeric:tabular-nums;}
+.ds33-ticket .ticket-payout {grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-start;gap:var(--ds-space-3);}
+.ds33-ticket .trade-summary .ticket-payout {margin-top:.5rem;}
+.ds33-ticket .ticket-payout--empty {margin-top:auto;padding-top:.75rem;border-top:var(--ds-border-1) solid var(--ds-divider);}
+.ds33-ticket .ticket-payout-label {flex:1 1 5rem;display:flex;flex-direction:column;gap:.2rem;min-width:0;margin:0;padding-top:.6rem;font:500 .9375rem/1.3 var(--ds-font-body);color:var(--ds-text-2);}
+.ds33-ticket .ticket-payout-label small {font-size:.75rem;color:var(--ds-text-3);}
+.ds33-ticket .ticket-payout-figure {flex:0 1 auto;margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;column-gap:.35rem;row-gap:.2rem;margin:0;text-align:end;}
+.ds33-ticket .ticket-payout-figure>small {font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.08em;color:var(--ds-text-2);}
+.ds33-ticket .ticket-payout-value {font:italic 800 2rem/1.05 var(--ds-font-display);font-variant-numeric:tabular-nums;color:var(--ds-text-3);white-space:nowrap;}
+.ds33-ticket .ticket-payout-value[data-tone=positive] {color:var(--ds-positive);}
+.ds33-ticket .ticket-payout-sub {flex-basis:100%;font:500 .8125rem/1.3 var(--ds-font-body);font-variant-numeric:tabular-nums;color:var(--ds-text-3);}
+.ds33-ticket .ticket-payout-sub.change-positive {color:var(--ds-positive);}
+.ds33-ticket .ticket-payout-sub.change-negative {color:var(--ds-negative);}
+
+/* CTA, reason line, buy-only note (note is earlier in reading order, shown under the CTA) */
+.ds33-ticket .ticket-action {display:flex;flex-direction:column;gap:.75rem;}
+.ds33-ticket .ticket-action>.ui-button--primary {order:1;}
+.ds33-ticket .ticket-action>.trade-feedback {order:2;}
+.ds33-ticket .ticket-action>.ticket-retained {order:1;display:flex;flex-direction:column;gap:.75rem;}
+.ds33-ticket .ticket-action>.ticket-note {order:3;}
+.ds33-ticket .ui-button.ui-button--primary.trade-buy-action {width:calc(100% - var(--ds-space-4));min-height:3.25rem;margin-inline:var(--ds-space-2);padding:0 1.5rem;font:italic 800 1.5rem/1 var(--ds-font-display);letter-spacing:.02em;text-transform:uppercase;}
+.ds33-ticket .ui-button.ui-button--primary.trade-buy-action>.ui-button-label {white-space:normal;text-align:center;}
+.ds33-ticket .ui-button.ui-button--primary.trade-buy-action:disabled {background:var(--ds-raised);border-color:var(--ds-raised);color:var(--ds-text-disabled);}
+.ds33-ticket .ticket-note.buy-only {margin:0;font:400 .8125rem/1.4 var(--ds-font-body);color:var(--ds-text-3);text-align:center;}
+.ds33-ticket .trade-feedback:empty {display:none;}
+.ds33-ticket .trade-feedback p {position:relative;margin:0;padding:0 0 0 1.25rem;border:0;border-radius:0;background:transparent;font:400 .9375rem/1.35 var(--ds-font-body);color:var(--ds-text-strong-2);}
+.ds33-ticket .trade-feedback p::before {content:"";position:absolute;left:.25rem;top:.45rem;width:.5rem;height:.5rem;border-radius:var(--ds-radius-pill);background:var(--ds-warning);}
+.ds33-ticket .trade-feedback p[data-tone=error]::before {background:var(--ds-negative);}
+.ds33-ticket .trade-feedback p[data-tone=success] {min-width:0;overflow-wrap:break-word;}
+.ds33-ticket .trade-feedback p[data-tone=success]::before {background:var(--ds-positive);}
+
+/* Secondary: Transaction details + terms footer */
+.ds33-ticket>details.ticket-details {margin:-.35rem 0 0;border-top:var(--ds-border-1) solid var(--ds-divider);font-size:.8125rem;color:var(--ds-text-2);}
+.ds33-ticket>details.ticket-details>summary {display:flex;align-items:center;min-height:var(--ds-target);cursor:pointer;font:600 var(--ds-fs-micro)/1.3 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-2);}
+.ds33-ticket>details.ticket-details>summary:hover {color:var(--ds-text);}
+.ds33-ticket>details.ticket-details>summary:focus-visible {outline:var(--ds-border-2) solid transparent;box-shadow:var(--ds-shadow-focus);}
+.ds33-ticket>details.ticket-details[open] {display:flex;flex-direction:column;gap:.5rem;padding-bottom:.25rem;}
+.ds33-ticket>details.ticket-details dl {display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;margin:0;}
+.ds33-ticket>details.ticket-details dd {margin:0;color:var(--ds-text);}
+.ds33-ticket>.ticket-footer {margin:-.75rem 0 0;font:400 var(--ds-fs-micro)/1.4 var(--ds-font-body);color:var(--ds-text-3);}
+.ds33-ticket>.ticket-footer a {display:inline-flex;align-items:center;min-inline-size:var(--ds-target);min-block-size:var(--ds-target);color:var(--ds-text-2);}
+
+/* ── Trade settings: overlay over the ticket (ds-raised) ── */
+.ui-dialog-overlay:has(+ .trade-settings--anchored) {background:transparent;}
+.ui-dialog.trade-settings {display:flex;flex-direction:column;padding:0;gap:0;background:var(--ds-raised);border:var(--ds-border-1) solid var(--ds-divider);border-radius:var(--ds-radius-0);box-shadow:var(--ds-shadow-card);color:var(--ds-text);overflow:auto;}
+.ui-dialog.trade-settings--anchored {margin:0;}
+.trade-settings .trade-settings-head {display:flex;justify-content:space-between;align-items:center;gap:var(--ds-space-2);padding:.5rem .5rem .5rem 1.1rem;border-bottom:var(--ds-border-1) solid var(--ds-divider);}
+.trade-settings .trade-settings-head .ui-dialog-title {margin:0;font:600 1.0625rem/1.3 var(--ds-font-body);text-transform:none;letter-spacing:0;}
+.trade-settings .trade-settings-body {display:flex;flex-direction:column;}
+.trade-settings .trade-settings-row {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;padding:.85rem 1.1rem;border-bottom:var(--ds-border-1) solid var(--ds-divider);font-size:.9375rem;}
+.trade-settings .trade-settings-value {font:600 .9375rem/1.3 var(--ds-font-mono);font-variant-numeric:tabular-nums;}
+.trade-settings .trade-settings-segment {display:inline-flex;border:var(--ds-border-1) solid var(--ds-control-border);}
+.trade-settings .ui-button.trade-settings-preset {min-width:var(--ds-target);min-height:var(--ds-target);padding:0 .8rem;border:0;border-radius:0;background:transparent;font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.1em;color:var(--ds-text-2);}
+.trade-settings .ui-button.trade-settings-preset:hover:not([aria-disabled=true]) {background:var(--ds-raised-hover);color:var(--ds-text);}
+.trade-settings .ui-button.trade-settings-preset[aria-pressed=true] {background:var(--ds-text);color:var(--ds-ink);}
+.trade-settings .ui-button.trade-settings-preset:focus-visible {outline:var(--ds-border-2) solid transparent;box-shadow:var(--ds-shadow-focus);position:relative;z-index:1;}
+.trade-settings .ui-button.trade-settings-preset:disabled {background:transparent;color:var(--ds-text-disabled);}
+.trade-settings .ui-button.trade-settings-preset[aria-pressed=true]:disabled {background:var(--ds-control-border);color:var(--ds-ink);}
+.trade-settings .trade-settings-custom {flex-basis:100%;display:flex;justify-content:space-between;align-items:center;gap:.75rem;}
+.trade-settings .trade-settings-custom label {margin:0;font:400 .8125rem/1.3 var(--ds-font-body);color:var(--ds-text-3);}
+.trade-settings .trade-settings-input,.trade-settings .trade-settings-quick-field {display:flex;align-items:center;gap:.2rem;width:4.4rem;min-height:var(--ds-target);padding:.35rem .4rem;background:var(--ds-panel);border:var(--ds-border-1) solid var(--ds-divider);}
+.trade-settings .trade-settings-input {width:6rem;}
+.trade-settings .trade-settings-input:focus-within,.trade-settings .trade-settings-quick-field:focus-within {box-shadow:var(--ds-shadow-focus);}
+.trade-settings .trade-settings-input input,.trade-settings .trade-settings-quick-field input {width:100%;min-width:0;min-height:var(--ds-target);margin:0;padding:0;border:0;outline:none;background:none;box-shadow:none;color:var(--ds-text);font:500 .875rem/1.6 var(--ds-font-mono);text-align:end;}
+.trade-settings .trade-settings-input input {min-width:var(--ds-target);}
+.trade-settings .trade-settings-input small,.trade-settings .trade-settings-quick-field small {flex:none;white-space:nowrap;font:500 var(--ds-fs-micro)/1 var(--ds-font-mono);color:var(--ds-text-3);}
+.trade-settings [aria-invalid=true] {color:var(--ds-negative);}
+.trade-settings .trade-settings-error {flex-basis:100%;margin:0;font-size:.8125rem;color:var(--ds-negative);}
+.trade-settings .trade-settings-quick {display:flex;flex-wrap:wrap;gap:.35rem;}
+.trade-settings .trade-settings-fee {flex-direction:column;align-items:flex-start;gap:.3rem;}
+.trade-settings .trade-settings-fee p {margin:0;font-size:.875rem;line-height:1.45;color:var(--ds-text-3);}
+.trade-settings .trade-settings-foot {display:flex;justify-content:space-between;align-items:center;gap:var(--ds-space-3);margin-top:auto;padding:.85rem 1.1rem;}
+.trade-settings .trade-settings-foot .ui-button--quiet {padding:0 .25rem;font:600 var(--ds-fs-label)/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-2);}
+.trade-settings .trade-settings-foot .ui-button--secondary {padding:0 1rem;background:transparent;border:var(--ds-border-2) solid var(--ds-control-border);border-radius:0;font:600 var(--ds-fs-label)/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text);}
+.trade-settings .trade-settings-foot .ui-button--secondary:hover {background:var(--ds-raised-hover);}
+
+/* ── Your position card: rows like the ticket + live payout (DS3.4) ── */
+.your-position {position:relative;display:flex;flex-direction:column;gap:.85rem;margin:0;padding:1rem 1.25rem;background:var(--ds-panel);border:var(--ds-border-1) solid var(--ds-divider);color:var(--ds-text);}
+.your-position-head {display:flex;justify-content:space-between;align-items:center;gap:var(--ds-space-3);}
+.your-position-head h2 {margin:0;font:500 .9375rem/1.3 var(--ds-font-body);text-transform:none;letter-spacing:0;color:var(--ds-text-2);}
+.your-position-partial {margin:0;font:500 .75rem/1.3 var(--ds-font-body);color:var(--ds-warning);}
+/* FP-060 step 5: settled result from the keeper row (ROI only for RESOLVED; VOID excluded from ROI). */
+.your-position-settled {display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .5rem;margin:0;font:500 .8125rem/1.3 var(--ds-font-body);font-variant-numeric:tabular-nums;color:var(--ds-text);}
+.your-position-settled b {font-weight:700;}
+.your-position-settled[data-result=won] b {color:var(--ds-positive);}
+.your-position-settled[data-result=lost] b {color:var(--ds-negative);}
+.your-position-settled[data-result=unavailable] {color:var(--ds-text-2);}
+.your-position-settled .change-positive {color:var(--ds-positive);}
+.your-position-settled .change-negative {color:var(--ds-negative);}
+.your-position-settled small {flex-basis:100%;font-size:.75rem;color:var(--ds-text-2);}
+.your-position-chip {display:inline-flex;align-items:center;gap:.45rem;font:italic 700 1rem/1 var(--ds-font-display);text-transform:uppercase;white-space:nowrap;color:var(--ds-text);}
+.your-position-marker {display:inline-block;width:.75rem;height:.75rem;font-size:0;background:var(--outcome-color);border-radius:var(--ds-radius-pill);}
+[data-outcome-role=no]>.your-position-marker,[data-outcome-role=b]>.your-position-marker {border-radius:var(--ds-border-1);}
+[data-outcome-role=c]>.your-position-marker {border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);}
+[data-outcome-role=d]>.your-position-marker {border-radius:var(--ds-border-1);transform:rotate(45deg) scale(.85);}
+.your-position-grid {display:flex;flex-direction:column;gap:.45rem;margin:0;}
+.your-position-grid>div {display:flex;justify-content:space-between;align-items:baseline;gap:var(--ds-space-4);font-size:.9375rem;color:var(--ds-text-2);}
+/* Values never inherit label styling (v25): ds-text, same size/weight as the ticket's Shares/Avg price. */
+.your-position-grid>div>dd {font:600 .9375rem/1.3 var(--ds-font-body);font-variant-numeric:tabular-nums;color:var(--ds-text);}
+.your-position-grid dd {margin:0;font:600 .9375rem/1.3 var(--ds-font-body);font-variant-numeric:tabular-nums;color:var(--ds-text);white-space:nowrap;text-align:end;}
+.your-position-change {margin-left:.35rem;font:500 .8125rem/1.3 var(--ds-font-body);font-style:normal;}
+.your-position-change.change-positive {color:var(--ds-positive);}
+.your-position-change.change-negative {color:var(--ds-negative);}
+.your-position-change.change-neutral {color:var(--ds-text-2);}
+.your-position-pay {position:relative;display:flex;flex-direction:column;gap:.4rem;padding-top:.85rem;border-top:var(--ds-border-1) solid var(--ds-divider);}
+.your-position-pay-head {display:flex;justify-content:space-between;align-items:center;gap:var(--ds-space-3);font:500 .9375rem/1.3 var(--ds-font-body);letter-spacing:0;color:var(--ds-text-2);}
+.your-position-live {display:inline-flex;align-items:center;gap:.35rem;font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-3);}
+.your-position-live i {width:.375rem;height:.375rem;border-radius:var(--ds-radius-pill);background:var(--ds-positive);animation:yp-pulse 1.6s ease-in-out infinite;}
+@keyframes yp-pulse {0%,100% {opacity:.4;} 50% {opacity:1;}}
+.your-position-pay-figure {position:relative;display:flex;align-items:baseline;gap:.4rem;margin:0;cursor:help;}
+.your-position-pay-figure b {display:inline-block;transform-origin:left 70%;font:italic 800 2.25rem/.95 var(--ds-font-display);font-variant-numeric:tabular-nums;color:var(--ds-positive);white-space:nowrap;}
+.your-position-pay-figure>i {font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);font-style:normal;letter-spacing:.08em;color:var(--ds-text-2);}
+.your-position-pay-sub {display:flex;justify-content:space-between;gap:.75rem;margin:0;font:500 .8125rem/1.3 var(--ds-font-body);font-variant-numeric:tabular-nums;}
+.your-position-pay-sub .change-positive {color:var(--ds-positive);}
+.your-position-pay-sub .change-negative {color:var(--ds-negative);}
+/* Live tick tiers (DS3.4): t1 soft glow · t2 pop 1.07 + frame · t3 pop 1.13 + sparks · down instant, neutral chip · buy = own confirmed purchase. Parity alternates identical keyframes. */
+.your-position-pay-figure b.up-t1 {animation:yp-t1-a .45s ease-out;}
+[data-fx-seq="1"] .your-position-pay-figure b.up-t1 {animation-name:yp-t1-b;}
+.your-position-pay-figure b.up-t2 {animation:yp-t2-a .7s cubic-bezier(.3,1.6,.5,1);}
+[data-fx-seq="1"] .your-position-pay-figure b.up-t2 {animation-name:yp-t2-b;}
+.your-position-pay-figure b.up-t3 {animation:yp-t3-a 1s cubic-bezier(.3,1.6,.5,1);}
+[data-fx-seq="1"] .your-position-pay-figure b.up-t3 {animation-name:yp-t3-b;}
+.your-position-pay-figure b.up-buy {animation:yp-t2-a .9s cubic-bezier(.3,1.6,.5,1);}
+[data-fx-seq="1"] .your-position-pay-figure b.up-buy {animation-name:yp-t2-b;}
+@keyframes yp-t1-a {0% {text-shadow:0 0 0 transparent;} 40% {text-shadow:0 0 .9rem color-mix(in srgb,var(--ds-positive) 45%,transparent);} 100% {text-shadow:none;}}
+@keyframes yp-t1-b {0% {text-shadow:0 0 0 transparent;} 40% {text-shadow:0 0 .9rem color-mix(in srgb,var(--ds-positive) 45%,transparent);} 100% {text-shadow:none;}}
+@keyframes yp-t2-a {0% {transform:scale(1);} 30% {transform:scale(1.07);text-shadow:0 0 1.25rem color-mix(in srgb,var(--ds-positive) 60%,transparent);} 100% {transform:scale(1);text-shadow:none;}}
+@keyframes yp-t2-b {0% {transform:scale(1);} 30% {transform:scale(1.07);text-shadow:0 0 1.25rem color-mix(in srgb,var(--ds-positive) 60%,transparent);} 100% {transform:scale(1);text-shadow:none;}}
+@keyframes yp-t3-a {0% {transform:scale(1);} 25% {transform:scale(1.13);color:var(--ds-spark-core);text-shadow:0 0 1.75rem color-mix(in srgb,var(--ds-positive) 85%,transparent);} 100% {transform:scale(1);text-shadow:none;}}
+@keyframes yp-t3-b {0% {transform:scale(1);} 25% {transform:scale(1.13);color:var(--ds-spark-core);text-shadow:0 0 1.75rem color-mix(in srgb,var(--ds-positive) 85%,transparent);} 100% {transform:scale(1);text-shadow:none;}}
+.your-position:has(.your-position-pay:is([data-fx=t2],[data-fx=t3],[data-fx=buy])) {animation:yp-edge-a 1.2s ease-out;}
+.your-position:has(.your-position-pay[data-fx-seq="1"]:is([data-fx=t2],[data-fx=t3],[data-fx=buy])) {animation-name:yp-edge-b;}
+@keyframes yp-edge-a {0% {border-color:var(--ds-divider);} 20% {border-color:var(--ds-positive);box-shadow:0 0 0 var(--ds-border-1) var(--ds-positive),0 0 1.5rem color-mix(in srgb,var(--ds-positive) 18%,transparent);} 100% {border-color:var(--ds-divider);box-shadow:none;}}
+@keyframes yp-edge-b {0% {border-color:var(--ds-divider);} 20% {border-color:var(--ds-positive);box-shadow:0 0 0 var(--ds-border-1) var(--ds-positive),0 0 1.5rem color-mix(in srgb,var(--ds-positive) 18%,transparent);} 100% {border-color:var(--ds-divider);box-shadow:none;}}
+.your-position-chip-fx {position:absolute;right:0;top:.35rem;padding:.15rem .4rem;border-radius:var(--ds-radius-1);font:600 .75rem/1.2 var(--ds-font-mono);pointer-events:none;animation:yp-chip 1.6s ease-out both;}
+.your-position-chip-fx.up {color:var(--ds-ink);background:var(--ds-positive);}
+.your-position-chip-fx.dn {color:var(--ds-text-2);background:var(--ds-raised-hover);}
+.your-position-chip-fx.c-t1 {font-size:var(--ds-fs-micro);}
+.your-position-chip-fx.c-t3,.your-position-chip-fx.c-buy {font-size:.875rem;padding:.2rem .5rem;}
+.your-position-chip-fx.c-buy {animation-duration:2.4s;}
+@keyframes yp-chip {0% {opacity:0;transform:translateY(.5rem);} 15% {opacity:1;transform:none;} 75% {opacity:1;} 100% {opacity:0;transform:translateY(-.6rem);}}
+.your-position-sparks {position:absolute;left:4.5rem;top:45%;width:0;height:0;pointer-events:none;}
+.your-position-sparks i {position:absolute;width:.25rem;height:.25rem;margin:-.125rem;border-radius:var(--ds-radius-pill);background:var(--ds-spark-core);box-shadow:0 0 .5rem .0625rem var(--ds-positive);opacity:0;animation:yp-spark .8s var(--t) cubic-bezier(.15,.7,.3,1) both;}
+@keyframes yp-spark {0% {opacity:1;transform:translate(0,0) scale(1.2);} 70% {opacity:.9;} 100% {opacity:0;transform:translate(var(--x),var(--y)) scale(.3);}}
+
+.ds33-ticket .ticket-payout-value[data-tone=negative],.ds33-ticket .ticket-payout-value[data-tone=neutral] {color:var(--ds-text);}
+
+/* Purchase confirm: CONFIRMING… (loading) → ✓ BOUGHT on ds-positive with a 500 ms pop, 2 s. */
+.ds33-ticket .ui-button.ui-button--primary.ticket-confirming {width:calc(100% - var(--ds-space-4));min-height:3.25rem;margin-inline:var(--ds-space-2);font:italic 800 1.5rem/1 var(--ds-font-display);text-transform:uppercase;}
+.ds33-ticket .ui-button.ui-button--primary.ticket-confirming[aria-busy=true] {background:var(--ds-lava-pressed);border-color:var(--ds-lava-pressed);color:var(--ds-ink);cursor:progress;}
+.ds33-ticket .ui-button.ui-button--primary.trade-buy-action[data-done] {background:var(--ds-positive);border-color:var(--ds-positive);color:var(--ds-ink);animation:tk-done .5s cubic-bezier(.3,1.6,.5,1);}
+@keyframes tk-done {0% {transform:skewX(var(--ds-slant)) scale(.96);} 60% {transform:skewX(var(--ds-slant)) scale(1.03);} 100% {transform:skewX(var(--ds-slant));}}
+
+@media (prefers-reduced-motion:reduce) {
+ .ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role] {transition:none;}
+ .your-position-pay-figure b,.your-position,.your-position-live i,.ds33-ticket .ui-button.trade-buy-action[data-done] {animation:none !important;}
+ .your-position-chip-fx,.your-position-sparks {display:none;}
+}
+
+/* ── Mobile (≤720px): prototype "mobile polish v1" density ── */
+@media (max-width:720px) {
+ .trade-panel.ds33-ticket {padding:1rem;}
+ .ds33-ticket .ticket-outcome-name {font-size:1rem;}
+ .trade-settings .trade-settings-quick {gap:.25rem;}
+ .trade-settings .trade-settings-quick-field,.trade-settings .trade-settings-input {width:3.9rem;}
+ .your-position {padding:1rem;}
+}
+
+/* Narrow screens and 200% text: Your position rows, header and payout wrap instead of overflowing (0 page overflow at 320/390). */
+.your-position,.your-position-outcome,.your-position-grid,.your-position-grid>div>dd,.your-position-pay {min-width:0;}
+.your-position-head,.your-position-grid>div,.your-position-pay-head,.your-position-pay-figure,.your-position-pay-sub {flex-wrap:wrap;}
+.your-position-chip {white-space:normal;overflow-wrap:anywhere;}
+.your-position-grid>div>dd {white-space:normal;overflow-wrap:anywhere;margin-left:auto;}
+.your-position-pay-figure b {white-space:normal;overflow-wrap:anywhere;max-width:100%;}
+.ds33-ticket .ticket-payout,.ds33-ticket .ticket-quote>div {flex-wrap:wrap;min-width:0;}
+.ds33-ticket .ticket-payout-figure {display:grid;grid-template-columns:auto auto;justify-content:end;align-items:baseline;column-gap:.35rem;row-gap:.2rem;min-width:0;}
+.ds33-ticket .ticket-payout-figure>.ticket-payout-sub {grid-column:1/-1;text-align:end;}
+.ds33-ticket .ticket-payout-value {white-space:normal;overflow-wrap:anywhere;}
+
+
+/* ── Wave 3 critique (13.10): density, narrow screens, 200% text ── */
+.trade-panel.ds33-ticket {container:ds33-ticket / inline-size;}
+/* Outcome buttons ≤ ~60px: selected = outcome border + tint (as the holders toggles); unit stays in the description, not on screen. */
+.ds33-ticket .ticket-outcomes .ui-choice-check {display:none;}
+.ds33-ticket .ticket-outcome-price small {position:absolute;width:var(--ds-border-1);height:var(--ds-border-1);overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.ds33-ticket .ticket-outcome-price {white-space:nowrap;overflow-wrap:normal;}
+.ds33-ticket .ticket-outcome-name {overflow-wrap:break-word;word-break:normal;}
+@container (max-width:19rem) {.ds33-ticket .ticket-outcomes[data-count="3"] {grid-template-columns:minmax(0,1fr);}}
+@container (max-width:12rem) {.ds33-ticket .ticket-outcomes {grid-template-columns:minmax(0,1fr);}}
+.ds33-ticket .ticket-outcomes[data-count="3"] .ui-toggle-item[data-outcome-role] {min-height:3.75rem;}
+/* Slippage lives in the header as a micro chip next to the gear (DS3.3-DELTA #4); 44px target, pressed state. */
+.ds33-ticket .trade-heading>fieldset,.ds33-ticket .trade-heading {min-width:0;}
+.ds33-ticket .ui-button.ticket-slippage {width:auto;min-width:0;min-height:var(--ds-target);margin:0 0 0 auto;padding:0 .5rem;border:var(--ds-border-1) solid transparent;border-radius:var(--ds-radius-1);background:transparent;font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-3);white-space:nowrap;}
+.ds33-ticket .ui-button.ticket-slippage:hover:not([aria-disabled=true]) {background:var(--ds-raised-hover);border-color:var(--ds-divider);color:var(--ds-text);}
+.ds33-ticket .ui-button.ticket-slippage:active:not([aria-disabled=true]) {background:var(--ds-raised);border-color:var(--ds-control-border);transform:translateY(var(--ds-border-1));}
+.ds33-ticket .ui-button.ticket-slippage:focus-visible {outline:var(--ds-border-2) solid transparent;box-shadow:var(--ds-shadow-focus);}
+.ds33-ticket .ui-button.ticket-slippage:disabled {background:transparent;color:var(--ds-text-disabled);}
+.ds33-ticket .trade-heading h2 {margin-right:auto;}
+/* Quick amounts and CTA never break inside a number or a word; chips wrap to a second row when narrow. */
+.ds33-ticket .trade-amount-chips {display:grid;grid-template-columns:repeat(auto-fit,minmax(4.5rem,1fr));gap:var(--ds-space-2);margin:0;}
+.ds33-ticket .trade-amount-chips .ui-chip {white-space:nowrap;overflow-wrap:normal;}
+.ds33-ticket .ui-button.ui-button--primary.trade-buy-action>.ui-button-label,.ds33-ticket .ui-button.ui-button--primary.ticket-confirming>.ui-button-label {overflow-wrap:normal;word-break:normal;}
+/* Pure rem so 200% text doubles it; long labels wrap between words, never inside one. */
+.ds33-ticket .ui-button.ui-button--primary.trade-buy-action,.ds33-ticket .ui-button.ui-button--primary.ticket-confirming {font-size:1.5rem;}
+/* Amount: the value keeps room for "0.00"; the USDC suffix drops below when the field is too narrow. */
+.ds33-ticket .trade-amount-input {flex-wrap:wrap;}
+.ds33-ticket .trade-amount-input input {flex:1 1 4.5ch;min-width:4.5ch;}
+/* Your position rows: body text like the ticket rows (prototype .yp-rows). */
+.your-position-outcome {display:flex;flex-direction:column;gap:.6rem;}
+.your-position-outcome+.your-position-outcome {padding-top:.75rem;border-top:var(--ds-border-1) solid var(--ds-divider);}
+.your-position-grid>div>dt {font:500 .9375rem/1.3 var(--ds-font-body);letter-spacing:0;color:var(--ds-text-2);}
+.your-position-grid>div>dt>small {font-size:.75rem;color:var(--ds-text-3);}
+/* Desktop: secondary rows tighter so the ticket stays near the mock height. */
+@media (min-width:1024px) {
+ .ds33-ticket>details.ticket-details {border-top:0;margin-top:-.75rem;}
+ .ds33-ticket>details.ticket-details>summary {min-height:var(--ds-target);}
+}
+/* Mobile: Trade settings is a bottom sheet, fully on screen and scrollable; focus stays trapped by the dialog. */
+@media (max-width:720px) {
+ .ui-dialog.trade-settings {position:fixed;inset:auto .5rem .5rem;top:auto;left:.5rem;right:.5rem;width:auto;max-width:none;max-height:calc(100dvh - 1rem);transform:none;overflow:auto;overscroll-behavior:contain;}
+ .ui-dialog.trade-settings .trade-settings-foot {position:sticky;bottom:0;background:var(--ds-raised);border-top:var(--ds-border-1) solid var(--ds-divider);}
+}
+.ui-dialog.trade-settings--anchored {overflow:auto;}
+.ui-dialog.trade-settings--anchored .trade-settings-foot {position:sticky;bottom:0;background:var(--ds-raised);}
+
+/* DS3.5 MODEL time control (FP-039): production markup does not match these scopes. */
+.trade-panel.ds33-ticket[data-model-time] {position:static;}
+.ds33-ticket[data-model-time] .ticket-outcomes .ui-toggle-item[data-outcome-role] {grid-template-areas:"mk name" "price price" "mult mult";}
+.ds33-ticket[data-model-time] .ticket-outcome-multiple {grid-area:mult;font:500 var(--ds-fs-micro)/1.2 var(--ds-font-mono);font-variant-numeric:tabular-nums;color:var(--ds-text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ds33-ticket[data-model-time] .ticket-model-at {margin:0;font:600 var(--ds-fs-micro)/1.2 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);text-transform:uppercase;color:var(--ds-text-2);}
+.ds33-ticket[data-model-time] .ticket-model-at[data-dragging] {color:var(--ds-text-3);}
+.ds33-ticket[data-model-time] .trade-feedback:empty {display:block;}
+.ds33-ticket[data-model-time] .trade-feedback {min-height:1.27rem;}
+.ds33-ticket[data-model-time] .trade-summary[data-stale] {opacity:.6;}
+.your-position[data-model] {container-type:inline-size;gap:.375rem;padding:.625rem .75rem .25rem;}
+.your-position[data-model] .your-position-head {min-height:var(--ds-target);gap:.5rem;}
+.your-position[data-model] .your-position-head h2 {font-size:.8125rem;}
+.your-position[data-model] .your-position-chip {font-size:.875rem;}
+.your-position[data-model] .your-position-note,.your-position[data-model] .your-position-sync {margin:0;font:500 .75rem/1.2 var(--ds-font-body);color:var(--ds-text-2);}
+.your-position[data-model] .your-position-pay {gap:0;padding:0;border:0;}
+.your-position[data-model] .your-position-pay-head {font-size:var(--ds-fs-micro);line-height:.8125rem;}
+.your-position[data-model] .your-position-live {font-size:var(--ds-fs-micro);letter-spacing:0;}
+.your-position[data-model] .your-position-pay-figure {gap:.35rem;}
+.your-position[data-model] .your-position-pay-figure b {font-size:1.75rem;line-height:1;}
+.your-position[data-model] .your-position-pay-figure>i {font-size:var(--ds-fs-micro);letter-spacing:0;}
+.your-position[data-model] .your-position-pay-sub {gap:.35rem;font-size:var(--ds-fs-micro);line-height:.8125rem;}
+.your-position[data-model] .your-position-delta5 {white-space:nowrap;color:var(--ds-positive);}
+.your-position[data-model] .your-position-pay-head {margin:0;}
+/* Compact MODEL footer (operator 14.10 point 8): one holdings line and a small Reset link. */
+.your-position[data-model] .your-position-model-foot {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 .5rem;min-width:0;font:500 var(--ds-fs-micro)/1.2 var(--ds-font-body);font-variant-numeric:tabular-nums;color:var(--ds-text-2);}
+.your-position[data-model] .your-position-model-foot>span {min-width:0;overflow-wrap:anywhere;}
+.your-position[data-model] .ui-button.your-position-reset-link {min-height:var(--ds-target);padding-inline:.25rem;font:500 var(--ds-fs-micro)/1 var(--ds-font-body);color:var(--ds-text-3);text-decoration:underline;text-underline-offset:.15em;}
+.your-position[data-model] .your-position-reset {display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;min-height:var(--ds-target);flex-basis:100%;}
+.your-position[data-model] .your-position-reset p {flex-basis:100%;margin:0;font-size:.75rem;}
+/* Operator 2026-10-14 round 3: decided card — badge + MODEL tag, one 2-column result row (P&L + ROI | Share/side), payout line. */
+.your-position[data-model] .your-position-result {display:flex;flex-direction:column;gap:.25rem;min-width:0;}
+.your-position[data-model] .your-position-result p {margin:0;}
+.your-position[data-model] .your-position-result-head {display:flex;align-items:center;gap:.5rem;min-width:0;font:500 .75rem/1rem var(--ds-font-body);color:var(--ds-text-2);}
+.your-position[data-model] .your-position-result-when {margin-inline-start:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.your-position[data-model] .your-position-model-tag {padding:.0625rem .25rem;border-radius:var(--ds-radius-1);font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.06em;color:var(--ds-text-3);background:var(--ds-raised);}
+.your-position[data-model] .your-position-badge {padding:.125rem .375rem;border:var(--ds-border-1) solid currentColor;font:700 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;}
+.your-position[data-model] .your-position-result[data-result=won] .your-position-badge {color:var(--ds-positive);}
+.your-position[data-model] .your-position-result[data-result=lost] .your-position-badge {color:var(--ds-negative);}
+.your-position[data-model] .your-position-result[data-result=void] .your-position-badge {color:var(--ds-text-2);}
+.your-position[data-model] .your-position-result-row,.your-position[data-model] .your-position-pay-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.5rem;min-width:0;}
+.your-position[data-model] .your-position-result-figure {display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .5rem;min-width:0;cursor:help;}
+.your-position[data-model] .your-position-result-figure b {font:italic 800 1.75rem/1 var(--ds-font-display);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ds-text);}
+.your-position[data-model] .your-position-result-figure[data-tone=pos] b {color:var(--ds-positive);}
+.your-position[data-model] .your-position-result-figure[data-tone=neg] b {color:var(--ds-negative);}
+.your-position[data-model] .your-position-roi {font:700 1rem/1 var(--ds-font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ds-text-2);}
+.your-position[data-model] .your-position-roi[data-tone=pos] {color:var(--ds-positive);}
+.your-position[data-model] .your-position-roi[data-tone=neg] {color:var(--ds-negative);}
+.your-position[data-model] .your-position-result-row>.ds35-pnl-share {justify-self:end;}
+.your-position[data-model] .your-position-result-row>.your-position-chip {justify-self:end;font-size:.8125rem;}
+.your-position[data-model] .your-position-result-sub {font:500 .75rem/1rem var(--ds-font-body);font-variant-numeric:tabular-nums;color:var(--ds-text-2);}
+.your-position[data-model] .your-position-pay-head {display:flex;align-items:center;gap:.5rem;}
+.your-position[data-model] .your-position-pay-head>.your-position-chip {margin-inline-start:auto;font-size:.8125rem;}
+.your-position[data-model] .your-position-pay-row>.your-position-pay-sub {justify-self:end;font:700 .875rem/1.2 var(--ds-font-mono);white-space:nowrap;}
+.your-position[data-model] .your-position-delta5 {margin:0;font:500 var(--ds-fs-micro)/1.2 var(--ds-font-mono);}
+/* At large text sizes the payout subline needs the card width; an auto grid track otherwise widens a 320px page. */
+@container (max-width:14rem) {
+ .your-position[data-model] .your-position-pay-row {grid-template-columns:minmax(0,1fr);}
+ .your-position[data-model] .your-position-pay-row>.your-position-pay-sub {justify-self:start;min-width:0;white-space:normal;overflow-wrap:anywhere;}
+}
+@media (min-width:64rem) {
+ .your-position[data-model]:not(:has(details[open])) {min-height:0;}
+ .your-position[data-model] .your-position-pay-sub,.your-position[data-model] .your-position-pay-head {flex-wrap:nowrap;}
+}
+@media (prefers-reduced-motion:reduce) {
+ .your-position[data-model],.your-position[data-model] .your-position-pay-figure b {animation:none !important;}
+ .your-position[data-model] .your-position-chip-fx,.your-position[data-model] .your-position-sparks {display:none;}
+}
+
+/* ── Compact first screen (operator 13.10 ~04:25), desktop ≥1024 only ──
+   The ticket is its own scroll box (max height from the layout via --ds33-ticket-max, viewport fallback);
+   the CTA footer (CTA + one reason line + buy-only line) is sticky at its bottom, so the CTA is visible whenever the ticket is. */
+@media (min-width:1024px) {
+ .trade-panel.ds33-ticket {gap:.75rem;padding:1rem 1rem 0;max-height:var(--ds33-ticket-max,calc(100dvh - 5rem));overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;}
+ .ds33-ticket>fieldset {gap:.75rem;flex:0 0 auto;}
+ .ds33-ticket .trade-heading {margin:-.35rem -.5rem -.35rem 0;}
+ .ds33-ticket .trade-heading h2 {font-size:1.25rem;}
+ .ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role],.ds33-ticket .ticket-outcomes[data-count="3"] .ui-toggle-item[data-outcome-role] {min-height:3.25rem;padding:.45rem .7rem;row-gap:.2rem;}
+ .ds33-ticket .ticket-amount {gap:.4rem;}
+ .ds33-ticket .trade-amount-input {padding:.25rem .8rem;}
+ .ds33-ticket .trade-amount-input input {font-size:2rem;line-height:1.1;}
+ .ds33-ticket .ticket-quote {gap:.3rem;}
+ .ds33-ticket .trade-summary {gap:.2rem var(--ds-space-3);padding-top:.5rem;margin-top:0;}
+ .ds33-ticket .ticket-payout--empty {padding-top:.5rem;margin-top:0;}
+ .ds33-ticket .ticket-payout-label {padding-top:.35rem;}
+ .ds33-ticket .ticket-payout-value {font-size:1.75rem;}
+ .ds33-ticket .ticket-action {position:sticky;bottom:0;z-index:1;gap:.5rem;margin:0 -1rem;padding:.6rem 1rem .75rem;background:var(--ds-panel);border-top:var(--ds-border-1) solid var(--ds-divider);}
+ .ds33-ticket .ui-button.ui-button--primary.trade-buy-action,.ds33-ticket .ui-button.ui-button--primary.ticket-confirming {min-height:var(--ds-target-cta);}
+ .ds33-ticket .ticket-note.buy-only {font-size:.75rem;line-height:1.35;}
+ .ds33-ticket>details.ticket-details {margin-top:-.25rem;}
+ .ds33-ticket>.ticket-footer {margin:-.5rem 0 0;padding-bottom:.75rem;}
+}
+/* Header wraps at 200% text: the slippage chip drops under BUY instead of overflowing. */
+.ds33-ticket .trade-heading {flex-wrap:wrap;row-gap:0;}
+.ds33-ticket .ui-button.ticket-slippage {max-width:100%;}
+.ds33-ticket .ui-button.ticket-slippage>.ui-button-label {white-space:normal;overflow-wrap:normal;text-align:end;}
+/* Mobile (≤720): same order, trimmed vertical rhythm. */
+@media (max-width:720px) {
+ .trade-panel.ds33-ticket {gap:.85rem;}
+ .ds33-ticket>fieldset {gap:.85rem;}
+ .ds33-ticket .ticket-outcomes .ui-toggle-item[data-outcome-role],.ds33-ticket .ticket-outcomes[data-count="3"] .ui-toggle-item[data-outcome-role] {min-height:3.25rem;padding:.45rem .65rem;row-gap:.2rem;}
+ .ds33-ticket .trade-amount-input input {font-size:2.25rem;}
+ .ds33-ticket .ticket-quote {gap:.3rem;}
+ .ds33-ticket .ticket-payout--empty {padding-top:.6rem;}
+ .ds33-ticket .ticket-payout-value {font-size:1.75rem;}
+ .ds33-ticket .ticket-action {gap:.6rem;}
+ .ds33-ticket .ui-button.ui-button--primary.trade-buy-action {min-height:var(--ds-target-cta);}
+}
+/* Units on prices and values (money review): small, quiet, never wrapped away from the number. */
+.ds33-ticket .ticket-unit,.your-position-unit {font:500 var(--ds-fs-micro)/1 var(--ds-font-body);letter-spacing:.02em;color:var(--ds-text-3);white-space:nowrap;}
+
+/* MODEL first screen: preserve the complete quote above an in-flow CTA.
+   The product ticket keeps its existing scroll box and sticky footer. */
+@media (min-width:64rem) {
+ .market-screen[data-time-control] .trade-panel.ds33-ticket[data-model-time] {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ds-space-1) var(--ds-space-3);padding:var(--ds-space-3);max-height:none;overflow:visible;scrollbar-gutter:auto;}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time]>fieldset {grid-column:1/-1;gap:var(--ds-space-1);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-outcomes .ui-toggle-item[data-outcome-role] {min-height:var(--ds-target);padding:var(--ds-space-1) var(--ds-space-2);row-gap:.125rem;}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-outcome-name {font-size:var(--ds-fs-body);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-outcome-price {font-size:var(--ds-fs-label);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-amount {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--ds-space-1) var(--ds-space-2);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-amount-head {grid-column:1/-1;}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-amount-head label {font-size:var(--ds-fs-label);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .trade-amount-input {flex-wrap:nowrap;gap:var(--ds-space-1);padding:0 var(--ds-space-2);min-inline-size:0;}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .trade-amount-input input {flex:1 1 0;min-width:var(--ds-target);font-size:1.5rem;}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-amount-unit {font-size:var(--ds-fs-micro);letter-spacing:0;}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .trade-amount-chips {grid-template-columns:repeat(3,var(--ds-target));gap:var(--ds-space-1);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .trade-amount-chips .ui-chip {min-inline-size:var(--ds-target);padding-inline:var(--ds-space-1);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-quote {gap:var(--ds-space-1);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-quote dt,.market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-quote dd {font-size:var(--ds-fs-label);line-height:1.25;}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .trade-summary {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:var(--ds-space-1) var(--ds-space-2);padding-block-start:var(--ds-space-1);font-size:var(--ds-fs-micro);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .trade-summary .ticket-payout {margin-block-start:var(--ds-space-1);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-payout-label {padding-block-start:0;font-size:var(--ds-fs-label);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-payout--empty {padding-block-start:var(--ds-space-1);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-payout-value {font-size:1.5rem;}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .ticket-payout-sub {font-size:var(--ds-fs-micro);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time]>.ticket-action {grid-column:1/-1;position:static;bottom:auto;z-index:auto;gap:var(--ds-space-1);margin:0;padding:var(--ds-space-1) 0;}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time] .trade-buy-action {font-size:1.25rem;min-height:var(--ds-target-cta);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time]>details.ticket-details {min-inline-size:0;margin:0;}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time]>details.ticket-details>summary {min-height:var(--ds-target);letter-spacing:0;}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time]>.ticket-footer {align-self:center;margin:0;padding:0;}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time]:has(>details[open])>details.ticket-details,.market-screen[data-time-control] .ds33-ticket[data-model-time]:has(>details[open])>.ticket-footer {grid-column:1/-1;}
+}
+/* MODEL ticket declutter (operator 14.10 point 4): slightly tighter rhythm; the CTA keeps --ds-target-cta (≥44px). */
+.ds33-ticket[data-model-time] .ticket-payout-sub {font-size:var(--ds-fs-micro);color:var(--ds-text-3);}
+.ds33-ticket[data-model-time] .ticket-note.buy-only {font-size:var(--ds-fs-micro);color:var(--ds-text-3);}
+@media (min-width:64rem) {
+ .market-screen[data-time-control] .trade-panel.ds33-ticket[data-model-time] {padding:var(--ds-space-2) var(--ds-space-3);}
+ .market-screen[data-time-control] .ds33-ticket[data-model-time]>.ticket-action {padding:var(--ds-space-1) 0 0;}
+}
+/* Operator 2026-10-14 round 2 (4a): compact "Your buys" list — minute · side · paid · shares · paid÷shares, then the cost-weighted total. */
+.your-position[data-model] .your-position-buys {display:flex;flex-direction:column;gap:.125rem;min-width:0;max-inline-size:100%;margin:.375rem 0 0;padding-top:.375rem;border-top:var(--ds-border-1) solid var(--ds-divider);overflow-x:auto;overscroll-behavior-inline:contain;font:500 var(--ds-fs-micro)/1.25 var(--ds-font-mono);font-variant-numeric:tabular-nums;color:var(--ds-text-2);}
+.your-position[data-model] .your-position-buys p {margin:0;}
+.your-position[data-model] .your-position-buys-title {font:600 var(--ds-fs-micro)/1.2 var(--ds-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-text-3);}
+/* Operator 2026-10-14 round 3: real buys table — Min | Side | Paid ($) | Shares | Shares per $1, Total row, 13px mono numbers. */
+/* Operator 2026-10-14 round 4: 7 columns in a ~360px rail: 12px mono, tight padding, right-aligned numbers, no horizontal overflow. */
+.your-position[data-model] .your-position-buys-table {inline-size:100%;max-inline-size:100%;table-layout:auto;border-collapse:collapse;font:500 .75rem/1.3 var(--ds-font-mono);font-variant-numeric:tabular-nums;color:var(--ds-text);}
+.your-position[data-model] .your-position-buys-table th,.your-position[data-model] .your-position-buys-table td {padding:.125rem 0 .125rem .3125rem;text-align:start;white-space:nowrap;}
+.your-position[data-model] .your-position-buys-table :is(th,td):first-child {padding-inline-start:0;}
+.your-position[data-model] .your-position-buys-table thead th {font:600 var(--ds-fs-micro)/1.2 var(--ds-font-mono);letter-spacing:.02em;text-transform:uppercase;color:var(--ds-text-3);border-bottom:var(--ds-border-1) solid var(--ds-divider);}
+.your-position[data-model] .your-position-buys-table .num {text-align:end;}
+.your-position[data-model] .your-position-buys-table tbody tr[data-state=ghost] {color:var(--ds-text-3);}
+.your-position[data-model] .your-position-buy-side {color:var(--outcome-color,var(--ds-text));font-family:var(--ds-font-body);font-weight:700;}
+.your-position[data-model] .your-position-buy-ghost {text-align:end;font-style:italic;}
+.your-position[data-model] .your-position-buys-total>* {font-weight:700;border-top:var(--ds-border-1) solid var(--ds-divider);}
+.your-position[data-model] .your-position-buys-total th {font:700 .75rem/1.3 var(--ds-font-body);color:var(--ds-text);}
+.your-position[data-model] .your-position-buys-table td.your-position-buy-side {max-inline-size:4.5rem;overflow:hidden;text-overflow:ellipsis;}
+.your-position[data-model] .your-position-buys-table [data-tone=pos] {color:var(--ds-positive);}
+.your-position[data-model] .your-position-buys-table [data-tone=neg] {color:var(--ds-negative);}
+.your-position[data-model] .your-position-buys-overall .your-position-buy-side {color:var(--ds-text-2);}
+.your-position[data-model] .your-position-buys-avg {font:500 var(--ds-fs-micro)/1.3 var(--ds-font-mono);font-variant-numeric:tabular-nums;color:var(--ds-text-2);overflow-wrap:anywhere;}
+.your-position[data-model] .your-position-buys-ghosts {color:var(--ds-text-3);}
+.your-position[data-model] .your-position-model-foot>.your-position-reset-link {margin-left:auto;}

@@ -1,0 +1,38 @@
+[package]
+name = "flashpoint_battle"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "flashpoint_battle"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+# anchor-spl 1.1.2 idl-build needs token_interface (token_2022), as for the market.
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build", "anchor-spl/token_2022"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "=1.1.2"
+anchor-spl = { version = "=1.1.2", default-features = false, features = ["token"] }
+bytemuck = { version = "1.25.0", features = ["derive", "min_const_generics"] }
+# Tie-break hash uses the sol_sha256 syscall on chain (Anza, Apache-2.0).
+solana-sha256-hasher = "=3.1.0"
+
+[target.'cfg(not(target_os = "solana"))'.dependencies]
+solana-sha256-hasher = { version = "=3.1.0", features = ["sha2"] }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

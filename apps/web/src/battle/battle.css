@@ -1,0 +1,159 @@
+/* FP-066 Battle page: layout and battle-local compositions (Countdown, Lives) built from existing
+   DS3 tokens (styles/tokens.css) and primitives; no new tokens. Mobile first, one column below
+   1024px, main column + side column (ticket width) above. Text wraps with overflow-wrap:break-word,
+   which breaks a word only when it cannot fit and keeps min-content sizing, so flex and grid tracks
+   never collapse to one glyph at 320 px with 200% text; only hashes break anywhere. */
+.battle-shell {max-width:var(--ds-content-max);margin:0 auto;padding:0 var(--ds-space-4) var(--ds-space-12);min-width:0;overflow-wrap:break-word;}
+.battle-header {display:flex;align-items:center;flex-wrap:wrap;gap:var(--ds-space-3) var(--ds-space-4);padding-block:var(--ds-space-4);border-bottom:var(--ds-border-1) solid var(--ds-divider);}
+.battle-title {margin:0;font:italic 800 var(--ds-fs-h2)/var(--ds-lh-tight) var(--ds-font-display);letter-spacing:var(--ds-track-display);text-transform:uppercase;}
+.battle-header-tools {display:flex;align-items:center;justify-content:space-between;flex:1 1 100%;flex-wrap:wrap;gap:var(--ds-space-2) var(--ds-space-3);min-width:0;}
+.battle-wallet {margin:0;padding:var(--ds-space-2) var(--ds-space-3);border:var(--ds-border-1) solid var(--ds-divider);font:500 var(--ds-fs-label)/1.3 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);text-transform:uppercase;color:var(--ds-text-2);min-width:0;}
+.battle-wallet-address {color:var(--ds-text);text-transform:none;}
+.battle-model-badge {color:var(--ds-warning);border-color:var(--ds-warning);}
+.battle-model-label {margin:var(--ds-space-3) 0 0;font:500 var(--ds-fs-label)/1.3 var(--ds-font-mono);letter-spacing:var(--ds-track-label);text-transform:uppercase;color:var(--ds-warning);}
+.battle-main {padding-block:var(--ds-space-6);min-width:0;}
+.battle-main:focus {outline:none;}
+
+.battle-screen {display:grid;gap:var(--ds-space-4);min-width:0;}
+.battle-layout {display:grid;gap:var(--ds-space-4);min-width:0;align-items:start;}
+.battle-focus,.battle-side {display:grid;gap:var(--ds-space-4);min-width:0;container-type:inline-size;}
+.battle-headline {margin:0;font:italic 800 var(--ds-fs-h2)/var(--ds-lh-display) var(--ds-font-display);letter-spacing:var(--ds-track-display);text-transform:uppercase;}
+.battle-note {margin:0;color:var(--ds-text-2);font-size:var(--ds-fs-body-sm);}
+.battle-micro {margin:0;font:500 var(--ds-fs-micro)/1.3 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);color:var(--ds-text-3);text-transform:uppercase;}
+.battle-muted {color:var(--ds-text-2);}
+.battle-mono {font:500 var(--ds-fs-mono)/1.3 var(--ds-font-mono);}
+.battle-warning {margin:0;color:var(--ds-warning);font-size:var(--ds-fs-body-sm);}
+.battle-out {margin:0;padding:var(--ds-space-3) var(--ds-space-4);border:var(--ds-border-2) solid var(--ds-negative);color:var(--ds-negative);font:600 var(--ds-fs-label)/1.3 var(--ds-font-mono);letter-spacing:var(--ds-track-label);text-transform:uppercase;}
+.battle-done {display:flex;align-items:center;gap:var(--ds-space-2);margin:0;color:var(--ds-positive);font-weight:600;}
+.battle-done svg {flex:none;}
+
+/* Cards: matte panels with sharp corners (DS3 §2.5). */
+.battle-card {display:grid;gap:var(--ds-space-3);padding:var(--ds-space-4);background:var(--ds-panel);border:var(--ds-border-1) solid var(--ds-divider);border-radius:var(--ds-radius-0);min-width:0;}
+.battle-card-label {margin:0;font:500 var(--ds-fs-label)/1.3 var(--ds-font-mono);letter-spacing:var(--ds-track-label);text-transform:uppercase;color:var(--ds-text-2);}
+.battle-actions {display:grid;gap:var(--ds-space-2);min-width:0;}
+.battle-actions .ui-button--primary {width:calc(100% - var(--ds-space-4));}
+.battle-actions .ui-button--secondary {width:100%;}
+
+/* Stats bar. */
+.battle-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:var(--ds-space-2);margin:0;}
+.battle-stats > div {background:var(--ds-panel);border:var(--ds-border-1) solid var(--ds-divider);border-radius:var(--ds-radius-0);padding:var(--ds-space-3);min-width:0;}
+.battle-stats dt {font:500 var(--ds-fs-label)/1.3 var(--ds-font-mono);letter-spacing:var(--ds-track-label);text-transform:uppercase;color:var(--ds-text-2);}
+.battle-stats dd {margin:var(--ds-space-1) 0 0;font:600 var(--ds-fs-body)/1.3 var(--ds-font-body);font-variant-numeric:tabular-nums;}
+
+/* Match strip: static score as of event R (no Score change animation on a replayed journal).
+   A narrow strip (in em, so 200% text counts) stacks team / score / team. */
+.battle-match {position:relative;display:grid;gap:var(--ds-space-2);padding:var(--ds-space-4);background:var(--ds-band);border:var(--ds-border-1) solid var(--ds-divider);text-align:center;min-width:0;container-type:inline-size;}
+.battle-match-source {margin:0;font:500 var(--ds-fs-micro)/1.3 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);text-transform:uppercase;color:var(--ds-text-3);}
+.battle-score {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--ds-space-3);}
+.battle-team {font:italic 800 var(--ds-fs-h3)/var(--ds-lh-display) var(--ds-font-display);text-transform:uppercase;}
+.battle-team:first-child {text-align:end;}.battle-team:last-child {text-align:start;}
+@container (max-width:22em) {
+  .battle-score {grid-template-columns:minmax(0,1fr);gap:var(--ds-space-1);}
+  .battle-team:first-child,.battle-team:last-child {text-align:center;}
+}
+.battle-score-value {font:italic 800 var(--ds-fs-display)/var(--ds-lh-tight) var(--ds-font-display);color:var(--ds-lava);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.battle-match-period {display:flex;justify-content:center;flex-wrap:wrap;gap:var(--ds-space-1) var(--ds-space-3);margin:0;font:600 var(--ds-fs-label)/1.3 var(--ds-font-mono);letter-spacing:var(--ds-track-label);text-transform:uppercase;color:var(--ds-text-2);}
+.battle-match-review {color:var(--ds-warning);}
+
+/* Countdown (Q2 default composition): mono tabular digits, the label above, STALE as a word. */
+.battle-countdown {display:inline-grid;gap:var(--ds-space-1);justify-items:end;min-width:0;}
+.battle-countdown-label {font:500 var(--ds-fs-micro)/1.3 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);text-transform:uppercase;color:var(--ds-text-2);}
+.battle-countdown-value {font:600 var(--ds-fs-h3)/1 var(--ds-font-mono);font-variant-numeric:tabular-nums;color:var(--ds-text);}
+.battle-countdown[data-size=lg] .battle-countdown-value {font-size:var(--ds-fs-h2);}
+/* Urgency in the attention colour next to its label word; lava stays brand/CTA/live (DS3 §1.2). */
+.battle-countdown[data-urgent=true] .battle-countdown-value {color:var(--ds-warning);}
+.battle-countdown-value[data-stale=true] {color:var(--ds-warning);}
+.battle-lobby .battle-countdown {justify-items:start;}
+
+/* Lives (Q2 default composition): slanted pips; a lost life is an empty pip, OUT is a word. */
+.battle-lives {display:inline-flex;align-items:center;gap:var(--ds-space-2);vertical-align:middle;}
+.battle-life {display:inline-block;width:var(--ds-space-3);height:var(--ds-space-5);transform:skewX(var(--ds-slant));border:var(--ds-border-2) solid var(--ds-text);background:var(--ds-text);}
+.battle-life[data-on=false] {background:transparent;border-color:var(--ds-control-border);}
+.battle-lives-text {font:600 var(--ds-fs-label)/1 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);}
+.battle-lives[data-out=true] .battle-lives-text {color:var(--ds-negative);}
+
+/* Lobby. */
+.battle-lobby-facts,.battle-history-facts,.battle-verify-facts {display:grid;gap:var(--ds-space-2) var(--ds-space-4);margin:0;min-width:0;}
+.battle-lobby-facts {grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));}
+.battle-lobby-facts dt,.battle-history-facts dt,.battle-verify-facts dt {font:500 var(--ds-fs-label)/1.3 var(--ds-font-mono);letter-spacing:var(--ds-track-label);text-transform:uppercase;color:var(--ds-text-2);}
+.battle-lobby-facts dd,.battle-history-facts dd,.battle-verify-facts dd {margin:0;min-width:0;font-variant-numeric:tabular-nums;}
+.battle-lobby-entry {font:italic 800 var(--ds-fs-h2)/var(--ds-lh-display) var(--ds-font-display);}
+.battle-lobby-joined {display:flex;align-items:center;flex-wrap:wrap;gap:var(--ds-space-3);margin:0;font-weight:600;}
+
+/* Round cards. */
+.battle-rounds {display:grid;gap:var(--ds-space-4);min-width:0;}
+.battle-round {border-width:var(--ds-border-2);}
+.battle-round[data-state=round_open] {border-color:var(--ds-control-border);}
+.battle-round-head {display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--ds-space-2) var(--ds-space-4);}
+.battle-round-title {margin:0;font:italic 800 var(--ds-fs-h3)/var(--ds-lh-display) var(--ds-font-display);text-transform:uppercase;}
+.battle-round-title:focus {outline:none;}
+.battle-round-title:focus-visible {box-shadow:var(--ds-shadow-focus);}
+.battle-outcomes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:var(--ds-space-2);min-width:0;}
+/* The marker and check wrap around the label rather than squeezing it to a column of letters. */
+.battle-outcomes .ui-toggle-item {display:flex;align-items:center;flex-wrap:wrap;gap:var(--ds-space-2);width:100%;min-width:0;}
+.battle-outcomes .ui-outcome-label {min-width:0;}
+/* A locked pick keeps its outcome colour and check while the group is disabled (picks are final). */
+.battle-outcomes .ui-toggle-item[data-outcome-role][data-state=checked]:disabled {border-color:var(--outcome-color);color:var(--outcome-color);background:color-mix(in srgb,var(--outcome-color) var(--ds-outcome-tint),var(--ds-panel));}
+.battle-round-status {margin:0;font-size:var(--ds-fs-body-sm);color:var(--ds-text-2);}
+.battle-round-status:focus {outline:none;}
+.battle-round-status:focus-visible {box-shadow:var(--ds-shadow-focus);}
+.battle-round-status[data-blocked=closing],.battle-round-status[data-blocked=stale] {color:var(--ds-warning);}
+.battle-round-status[data-blocked=out] {color:var(--ds-negative);}
+.battle-round-status[data-blocked=picked] {color:var(--ds-text);}
+.battle-tally {margin:0;font:500 var(--ds-fs-mono)/1.3 var(--ds-font-mono);font-variant-numeric:tabular-nums;color:var(--ds-text-2);}
+
+/* History. */
+.battle-history-list {list-style:none;margin:0;padding:0;display:grid;min-width:0;}
+.battle-history-row {display:grid;gap:var(--ds-space-2);padding-block:var(--ds-space-3);border-top:var(--ds-border-1) solid var(--ds-divider);min-width:0;}
+.battle-history-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--ds-space-2);margin:0;}
+.battle-history-title {margin:0;font-weight:600;}
+.battle-history-facts {grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));font-size:var(--ds-fs-body-sm);}
+.battle-history-row[data-life-lost=true] .battle-history-facts div:nth-child(2) dd {color:var(--ds-negative);}
+.battle-history-halftime .battle-history-title {color:var(--ds-text-2);font:500 var(--ds-fs-label)/1.3 var(--ds-font-mono);letter-spacing:var(--ds-track-label);text-transform:uppercase;}
+.battle-reason {max-width:100%;}
+.battle-reason:not([data-reason='1']) {color:var(--ds-text-2);}
+
+/* Payout. */
+.battle-amount {display:grid;gap:var(--ds-space-1);min-width:0;}
+.battle-amount-value {margin:0;font:italic 800 var(--ds-fs-display)/var(--ds-lh-display) var(--ds-font-display);font-variant-numeric:tabular-nums;}
+.battle-payout[data-kind=final_claim] {border:var(--ds-border-2) solid var(--ds-lava);}
+
+/* Verify. */
+.battle-verify-facts > div {display:grid;gap:var(--ds-space-1);min-width:0;}
+.battle-verify-terms {display:block;margin-top:var(--ds-space-1);}
+.battle-hash {word-break:break-all;}
+.battle-check[data-ok=true] {color:var(--ds-positive);}
+.battle-check[data-ok=false] {color:var(--ds-negative);}
+
+/* Rules dialog and toasts reuse the DS3 dialog/toast surfaces. */
+.battle-rules-list {display:grid;gap:var(--ds-space-2);margin:var(--ds-space-4) 0;padding-inline-start:var(--ds-space-6);font-size:var(--ds-fs-body-sm);}
+.battle-toast-title {font-weight:600;}
+.battle-toast[data-status=failed] {border-color:var(--ds-negative);}
+.battle-toast-close {margin-inline-start:auto;background:transparent;border-color:transparent;color:var(--ds-text);}
+
+@media (min-width:768px) {
+  .battle-header-tools {flex:0 1 auto;margin-inline-start:auto;justify-content:flex-end;}
+}
+@media (min-width:1024px) {
+  .battle-shell {padding-inline:var(--ds-space-6);}
+  .battle-layout {grid-template-columns:minmax(0,1fr) var(--ds-ticket-w);gap:var(--ds-space-6);}
+  .battle-rounds {grid-template-columns:repeat(auto-fit,minmax(22rem,1fr));}
+}
+/* Last, so it wins over the card and outcome padding above. A very narrow column (in em, so only
+   a phone with large text, e.g. 320 px at 200%): tighter card, outcome and CTA padding from the
+   same space tokens, so whole words fit before a break. */
+@container (max-width:14em) {
+  .battle-card {padding:var(--ds-space-2);}
+  .battle-outcomes .ui-toggle-item {padding:var(--ds-space-2);}
+  .battle-actions .ui-button--primary {padding-inline:var(--ds-space-2);}
+}
+/* FP-066 step 4: the verify checks and the devnet battle list. */
+.battle-verify-checks {display:grid;gap:var(--ds-space-2);margin:0 0 var(--ds-space-3);padding:0;list-style:none;min-width:0;}
+.battle-verify-checks li {min-width:0;}
+.battle-verify-checks li:is([data-status=pending],[data-status=na]) .battle-check {color:var(--ds-text-2);}
+.battle-verify-accounts {display:grid;gap:var(--ds-space-1);}
+.battle-verify-account {display:block;min-width:0;}
+.battle-index {display:grid;gap:var(--ds-space-3);}
+.battle-index-list {display:grid;gap:var(--ds-space-3);margin:0;padding:0;list-style:none;}
+.battle-index-list li {min-width:0;}
+.battle-index-address {display:block;color:var(--ds-text-3);}

@@ -1,0 +1,48 @@
+/* DS3.5 Share P&L: trigger, dialog and scaled canvas preview. Tokens only (ds3-governance). */
+.ds35-pnl-share {
+ display:inline-flex;align-items:center;gap:var(--ds-space-2);min-height:var(--ds-target);padding:0 var(--ds-space-4);
+ font:600 var(--ds-fs-label)/1 var(--ds-font-mono);letter-spacing:var(--ds-track-label);text-transform:uppercase;
+ color:var(--ds-ink);background:var(--ds-positive);border:var(--ds-border-1) solid var(--ds-positive);border-radius:var(--ds-radius-0);
+ cursor:pointer;transform:skewX(var(--ds-slant));transition:filter var(--ds-dur-hover) var(--ds-ease-out),box-shadow var(--ds-dur-hover) var(--ds-ease-out);
+}
+/* Operator 2026-10-14 round 3: compact MODEL card trigger, ~36px tall, intrinsic width, lava. */
+.ds35-pnl-share[data-size=compact] {min-height:2.25rem;padding:0 var(--ds-space-3);font-size:var(--ds-fs-micro);color:var(--ds-ink);background:var(--ds-lava);border-color:var(--ds-lava);inline-size:auto;flex:none;white-space:nowrap;}
+.ds35-pnl-share > * , .ds35-pnl-share-icon {display:inline-block;transform:skewX(calc(var(--ds-slant) * -1));}
+.ds35-pnl-share:hover {filter:brightness(1.08);}
+.ds35-pnl-share:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+.ds35-pnl-share[data-tier=high] {background:var(--ds-lava);border-color:var(--ds-lava);}
+.ds35-pnl-share[data-tier=ultra] {background:linear-gradient(90deg,var(--ds-lava),var(--ds-star));border-color:var(--ds-star);box-shadow:0 0 1.5rem var(--ds-glow);}
+.ds35-pnl-overlay {position:fixed;inset:0;background:color-mix(in srgb,var(--ds-canvas) 82%,transparent);z-index:var(--ds-z-dialog);}
+.ds35-pnl-dialog {
+ position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:calc(var(--ds-z-dialog) + 1);
+ width:min(56rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;
+ display:grid;gap:var(--ds-space-4);padding:var(--ds-space-6);
+ background:var(--ds-panel);color:var(--ds-text);border:var(--ds-border-1) solid var(--ds-divider);border-radius:var(--ds-radius-0);
+ box-shadow:var(--ds-shadow-card);font-family:var(--ds-font-body);
+}
+.ds35-pnl-dialog[data-tier=high] {border-color:var(--ds-lava);}
+.ds35-pnl-dialog[data-tier=ultra] {border-color:var(--ds-star);box-shadow:var(--ds-shadow-card),0 0 3rem var(--ds-glow);}
+.ds35-pnl-dialog:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+.ds35-pnl-head {display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-4);}
+.ds35-pnl-title {margin:0;font:italic 800 var(--ds-fs-h2)/var(--ds-lh-display) var(--ds-font-display);text-transform:uppercase;letter-spacing:var(--ds-track-display);}
+.ds35-pnl-close {
+ min-width:var(--ds-target);min-height:var(--ds-target);display:grid;place-items:center;
+ font:600 var(--ds-fs-h3)/1 var(--ds-font-body);color:var(--ds-text-2);background:transparent;
+ border:var(--ds-border-1) solid var(--ds-control-border);border-radius:var(--ds-radius-1);cursor:pointer;
+}
+.ds35-pnl-close:hover {color:var(--ds-text);background:var(--ds-raised-hover);}
+.ds35-pnl-close:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+.ds35-pnl-note {margin:0;font:500 var(--ds-fs-micro)/var(--ds-lh-body) var(--ds-font-mono);color:var(--ds-text-3);letter-spacing:var(--ds-track-micro);text-transform:uppercase;}
+.ds35-pnl-frame {background:var(--ds-canvas);border:var(--ds-border-1) solid var(--ds-divider);line-height:0;}
+.ds35-pnl-canvas {display:block;width:100%;height:auto;aspect-ratio:16 / 9;}
+.ds35-pnl-actions {display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-space-3);}
+/* Operator 2026-10-14 round 4: light text on the lava Download PNG CTA (accepted lava CTA treatment). */
+.ds35-pnl-actions .ui-button.ui-button--primary {color:var(--ds-text);}
+.ds35-pnl-status {margin:0;min-height:1.5em;font:500 var(--ds-fs-label)/var(--ds-lh-body) var(--ds-font-mono);color:var(--ds-text-2);}
+@media (max-width:40rem) {
+ .ds35-pnl-dialog {padding:var(--ds-space-4);gap:var(--ds-space-3);}
+ .ds35-pnl-actions > .ui-button {flex:1 1 auto;}
+}
+@media (prefers-reduced-motion: reduce) {
+ .ds35-pnl-share {transition:none;}
+}

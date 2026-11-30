@@ -1,0 +1,15 @@
+{
+  "schema": "fp005-public-catalog-v1",
+  "items": [
+    {
+      "match_id": "england-argentina-2026",
+      "date": "2026-07-15",
+      "sides": [
+        "England",
+        "Argentina"
+      ],
+      "manifest": "reconstructions/england-argentina-2026.json",
+      "sha256": "1793590b8a8462841f37b8e55dadcb58aa58696f8d700c3f870a213b8d8b2c89"
+    }
+  ]
+}

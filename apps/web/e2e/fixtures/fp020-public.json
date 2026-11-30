@@ -1,0 +1,163 @@
+{
+  "cache": true,
+  "chain_status": "finalized_cache",
+  "context_slot": "42",
+  "cursor": {
+    "seq": "42"
+  },
+  "finalized_current": false,
+  "fixture_id": "9223372036854775808",
+  "freshness": "stale",
+  "history_class": "local_archive",
+  "markets": [
+    {
+      "market_id": "ecb5a86bed0683c69acebb42d078d7285dffbbc09a31187709aa1a5cd59a0714",
+      "question_key": "7a854f3b258d62565c6abc5c76cae09c4d25f3a12576052471233906f282fcf5",
+      "terms_hash": "f6e5784f7d881e322be7a687776aa2dfc4a59eba8a7dc482a25dc166f360b3f2",
+      "original_terms": {
+        "schema_version": 1,
+        "rule_version": 1,
+        "local_finality_policy_version": 1,
+        "source_id": 7,
+        "fixture_id": "9223372036854775808",
+        "template_id": 1,
+        "template_version": 1,
+        "question": {
+          "version": 1,
+          "side": 2,
+          "period": 2,
+          "predicate": 0,
+          "cutoff": 0
+        },
+        "k": 2,
+        "outcome_order": [
+          0,
+          1,
+          255
+        ],
+        "birth_ref": "6400000000000000000000000000000000000000000000000000000000000000",
+        "opening_seq": "6",
+        "opening_clock_ms": "3300000",
+        "original_action_id": "100",
+        "observed_birth_score": [
+          1,
+          0
+        ],
+        "canonical_hex": "01000100010007000000000000008001000100010002020000020001ff64000000000000000000000000000000000000000000000000000000000000000600000000000000a05a32000000000064000000000000000100000000000000"
+      },
+      "desired_status": "open",
+      "observed": {
+        "account_version": 1,
+        "admission_deadline_slot": "0",
+        "epoch": "0",
+        "event_seq": "42",
+        "lifecycle_seq": "42",
+        "outcome_shares_q64": [
+          "0",
+          "0"
+        ],
+        "paid_cashback_micro_usdc": "0",
+        "paid_refunds_micro_usdc": "0",
+        "paid_winnings_micro_usdc": "0",
+        "resolution_ref": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "open",
+        "void_reason": "none",
+        "winning_outcome": 0,
+        "winning_shares_q64": "0"
+      },
+      "pending_outcome": {
+        "kind": "unresolved"
+      },
+      "price_q64": null
+    },
+    {
+      "market_id": "a4058abc1789a0694e51aec1e6171fb594721c004967ecc516903a78361180ae",
+      "question_key": "8345b86559aedea7eedadc9a19d9d00a22afe899f8e4fb5d93516bca5a6f3dc5",
+      "terms_hash": "741329c0e4d68b3404c055d67b69944759ae2b26aa5d61411c208265f07ec70e",
+      "original_terms": {
+        "schema_version": 1,
+        "rule_version": 1,
+        "local_finality_policy_version": 1,
+        "source_id": 7,
+        "fixture_id": "9223372036854775808",
+        "template_id": 2,
+        "template_version": 1,
+        "question": {
+          "version": 1,
+          "side": 0,
+          "period": 2,
+          "predicate": 1,
+          "cutoff": 0
+        },
+        "k": 3,
+        "outcome_order": [
+          0,
+          1,
+          2
+        ],
+        "birth_ref": "6400000000000000000000000000000000000000000000000000000000000000",
+        "opening_seq": "6",
+        "opening_clock_ms": "3300000",
+        "original_action_id": "100",
+        "observed_birth_score": [
+          1,
+          0
+        ],
+        "canonical_hex": "010001000100070000000000000080020001000100000201000300010264000000000000000000000000000000000000000000000000000000000000000600000000000000a05a32000000000064000000000000000100000000000000"
+      },
+      "desired_status": "open",
+      "observed": {
+        "account_version": 1,
+        "admission_deadline_slot": "0",
+        "epoch": "0",
+        "event_seq": "42",
+        "lifecycle_seq": "42",
+        "outcome_shares_q64": [
+          "0",
+          "0",
+          "0"
+        ],
+        "paid_cashback_micro_usdc": "0",
+        "paid_refunds_micro_usdc": "0",
+        "paid_winnings_micro_usdc": "0",
+        "resolution_ref": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "open",
+        "void_reason": "none",
+        "winning_outcome": 0,
+        "winning_shares_q64": "0"
+      },
+      "pending_outcome": {
+        "kind": "unresolved"
+      },
+      "price_q64": null
+    }
+  ],
+  "match": {
+    "clock_ms": "3300000",
+    "healthy": true,
+    "period": "second_half",
+    "score": [
+      1,
+      0
+    ],
+    "timeline": [
+      {
+        "clock_ms": "3300000",
+        "confirmed": true,
+        "period": 2,
+        "side": 1,
+        "valid": true
+      }
+    ],
+    "var_active": false
+  },
+  "read_only": true,
+  "schema_version": 1,
+  "source": {
+    "error": null,
+    "healthy": true,
+    "reliability": "reliable"
+  },
+  "source_age_ms": null,
+  "source_id": 7
+}

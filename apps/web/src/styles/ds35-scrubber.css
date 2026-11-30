@@ -1,0 +1,133 @@
+/* DS3.5 replay time control: element-local position transforms, existing tokens only. */
+.ds35-scrub{container-type:inline-size;min-inline-size:0;user-select:none}
+.ds35-scrub-body{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:var(--ds-space-2)}
+/* Keep the 16px transport icons inside full-size hit areas. */
+.ds35-scrub-controls{display:flex;align-items:center;gap:.125rem;padding-block-start:3.5rem}
+.ds35-scrub-play{position:relative;display:inline-flex;flex:none}
+.ds35-scrub-launch{position:absolute;inset-inline-start:50%;bottom:calc(100% + .25rem);z-index:5;inline-size:max-content;pointer-events:none;color:var(--ds-lava);font:italic 800 1.875rem/1 var(--ds-font-display);white-space:nowrap;transform-origin:left bottom;animation:ds35-launch-float 3.2s ease-in-out infinite}
+.ds35-scrub-launch svg{display:block;inline-size:5.625rem;block-size:1.75rem;margin-inline-start:-.5rem;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+@keyframes ds35-launch-float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-.3rem) rotate(-3deg)}}
+.ds35-scrub-controls .ui-button{min-inline-size:max(44px,1.5rem);min-block-size:max(44px,1.5rem);padding:0 .375rem;font:600 var(--ds-fs-label)/1 var(--ds-font-mono)}
+.ds35-scrub-controls .ui-button.ui-button--icon{inline-size:max(44px,1.5rem);block-size:max(44px,1.5rem);padding:0}
+.ds35-scrub-controls .ui-button svg{inline-size:1rem;block-size:1rem}
+.ds35-scrub-controls .ui-button:focus-visible{outline:none;box-shadow:var(--ds-shadow-focus)}
+.ds35-scrub-speed{display:flex;gap:.125rem}
+.ds35-scrub-speed .ui-button[aria-pressed=true]{background:var(--ds-text);color:var(--ds-ink)}
+/* Compact lane rows as in the accepted FP-039 reference (98px at 30′); the ≥44px market rows below select the same
+   markets, so lane buttons use the WCAG 2.5.8 equivalent-control exception instead of 44px rows (FP-060 Decisions). */
+.ds35-scrub-track{--scr-row:.875rem;position:relative;block-size:calc(3.5rem + var(--scr-rows,1) * var(--scr-row));touch-action:pan-y;cursor:pointer;overflow-x:clip}
+.ds35-scrub-rail{position:absolute;inset-block:0;inset-inline:var(--ds-space-4);container-type:inline-size;isolation:isolate}
+.ds35-scrub-base,.ds35-scrub-past,.ds35-scrub-past-in,.ds35-scrub-marks{position:absolute;inset:0;pointer-events:none}
+.ds35-scrub-base{z-index:0}
+.ds35-scrub-past{z-index:1;overflow:clip;transform:translateX(calc((var(--scr-x) - 100) * 1cqi));will-change:transform}
+.ds35-scrub-past-in{transform:translateX(calc((100 - var(--scr-x)) * 1cqi));will-change:transform}
+.ds35-scrub-marks{z-index:2}
+.ds35-scrub-axis{position:absolute;top:1.625rem;inset-inline:0;block-size:var(--ds-border-2);background:var(--ds-divider)}
+.ds35-scrub-past .ds35-scrub-axis{background:var(--ds-text-3)}
+.ds35-scrub-half{position:absolute;left:50%;top:1.25rem;bottom:.75rem;border-inline-start:var(--ds-border-1) solid var(--ds-divider)}
+.ds35-scrub-tk{position:absolute;bottom:0;transform:translateX(-50%);font:500 var(--ds-fs-micro)/1 var(--ds-font-mono);color:var(--ds-text-3)}
+.ds35-scrub-tk[data-edge=start]{left:0;transform:none}
+.ds35-scrub-tk[data-edge=end]{right:0;transform:none}
+.ds35-scrub-tk[data-collide]{visibility:hidden}
+.ds35-scrub-lane{--lh:.25rem;position:absolute;top:calc(2.25rem + var(--row) * var(--scr-row) + (var(--scr-row) - var(--lh)) / 2);block-size:var(--lh);transition:scale var(--ds-dur-hover) var(--ds-ease-out)}
+/* Whole-match market: the thicker neutral base lane at the top of the stack (pitch-deck slide 2). */
+.ds35-scrub-lane[data-main]{--lh:.375rem}
+.ds35-scrub-segment{position:absolute;inset-block:0;box-shadow:inset 0 0 0 var(--ds-border-1) var(--ds-control-border)}
+.ds35-scrub-base :is([data-state=open],[data-state=paused]) .ds35-scrub-segment{box-shadow:inset 0 0 0 var(--ds-border-1) color-mix(in srgb,var(--ds-lava) 60%,transparent)}
+.ds35-scrub-base [data-main] .ds35-scrub-segment{box-shadow:inset 0 0 0 var(--ds-border-1) var(--ds-text-3)}
+.ds35-scrub-base [data-current] .ds35-scrub-segment{box-shadow:inset 0 0 0 var(--ds-border-1) var(--ds-lava)}
+/* A terminal cap is revealed only after the closing event is known. */
+.ds35-scrub-close{position:absolute;inset-inline-end:0;inset-block-start:-.3125rem;inline-size:var(--ds-border-2);block-size:calc(100% + .625rem);background:var(--ds-lava)}
+.ds35-scrub-segment[data-state=paused]{border-block-start:var(--ds-border-1) dashed var(--ds-text-3);box-shadow:none}
+.ds35-scrub-past .ds35-scrub-segment{background:var(--ds-viz-reference);box-shadow:none}
+.ds35-scrub-past [data-state=open] .ds35-scrub-segment{background:var(--ds-lava)}
+.ds35-scrub-past :is([data-state=settled],[data-state=closed]) .ds35-scrub-segment{background:var(--ds-text-3);opacity:.7}
+.ds35-scrub-past [data-main] .ds35-scrub-segment{background:var(--ds-text-2);opacity:1}
+.ds35-scrub-past .ds35-scrub-segment[data-state=paused]{background:none;border-block-start:var(--ds-border-2) dashed var(--ds-warning);opacity:1}
+.ds35-scrub-goal{color:var(--ds-text)}
+.ds35-scrub-gd{position:absolute;top:1.375rem;inline-size:.625rem;block-size:.625rem;border-radius:var(--ds-radius-pill);transform:translateX(-50%);background:var(--ds-text)}
+.ds35-scrub-goal[data-when=future] .ds35-scrub-gd,.ds35-scrub-goal[data-valid=false] .ds35-scrub-gd{background:var(--ds-canvas);box-shadow:inset 0 0 0 var(--ds-border-2) var(--ds-text-3)}
+.ds35-scrub-goal[data-when=now] .ds35-scrub-gd{box-shadow:0 0 0 .1875rem color-mix(in srgb,var(--ds-text) 25%,transparent)}
+.ds35-scrub-gl{position:absolute;top:.125rem;display:flex;gap:var(--ds-space-1);align-items:baseline;transform:translateX(-50%);white-space:nowrap;font:italic 800 var(--ds-fs-label)/1 var(--ds-font-display)}
+.ds35-scrub-gl small{font:500 var(--ds-fs-micro)/1 var(--ds-font-mono);color:var(--ds-text-3)}
+.ds35-scrub-gl[data-clamp=start]{transform:none}
+.ds35-scrub-gl[data-clamp=end]{transform:translateX(-100%)}
+.ds35-scrub-goal[data-when=future] .ds35-scrub-gl{color:var(--ds-text-3)}
+.ds35-scrub-var{position:absolute;top:1.25rem;bottom:1.25rem;min-inline-size:.5rem;border-inline:var(--ds-border-1) dashed var(--ds-warning);background:color-mix(in srgb,var(--ds-warning) 18%,transparent)}
+.ds35-scrub-var[data-zero]{transform:translateX(-50%)}
+.ds35-scrub-var[data-when=future]{background:none;border-color:var(--ds-text-3)}
+.ds35-scrub-var[data-when=now]{background:color-mix(in srgb,var(--ds-warning) 30%,transparent)}
+.ds35-scrub-bolt{position:absolute;top:1.625rem;inline-size:.625rem;transform:translateX(-50%);overflow:visible;fill:none;stroke:var(--ds-lava);stroke-width:2}
+.ds35-scrub-bolt polyline{vector-effect:non-scaling-stroke}
+.ds35-scrub-bolt[data-when=future]{stroke:var(--ds-text-3);stroke-dasharray:2 3}
+.ds35-scrub-bolt[data-pill]{filter:drop-shadow(0 0 .25rem var(--ds-glow))}
+.ds35-scrub-settle{position:absolute;top:calc(2.25rem + var(--row) * var(--scr-row) + var(--scr-row) / 2 - .375rem);inline-size:.75rem;block-size:.75rem;transform:translateX(-50%);color:var(--outcome-color,var(--ds-text-2))}
+.ds35-scrub-settle svg{inline-size:100%;block-size:100%}
+.ds35-scrub-settle[data-when=future]{color:var(--ds-text-3)}
+.ds35-scrub-settle[data-void]{color:var(--ds-negative)}
+/* Settled end label in the winner's colour ("✓ YES", "✓ ARG", "✗ VOID"): rendered only once the settle is at/before now. */
+.ds35-scrub-settle-l{position:absolute;left:calc(100% + .1875rem);top:50%;transform:translateY(-50%);padding:0 .1875rem;white-space:nowrap;font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.06em;text-transform:uppercase;color:inherit;background:var(--ds-canvas);border-radius:var(--ds-radius-1)}
+.ds35-scrub-settle[data-flip] .ds35-scrub-settle-l{left:auto;right:calc(100% + 1.125rem)}
+.ds35-scrub-entry{position:absolute;top:calc(2.25rem + var(--row) * var(--scr-row) + var(--scr-row) / 2 - .25rem);inline-size:.5rem;block-size:.5rem;transform:translateX(-50%) rotate(45deg);background:var(--outcome-color,var(--ds-text));outline:var(--ds-border-1) solid var(--ds-text)}
+.ds35-scrub-entry[data-when=future]{background:none;outline:var(--ds-border-1) dashed var(--ds-text-2)}
+.ds35-scrub-carriage{position:absolute;z-index:3;inset-block:0;left:0;inline-size:0;transform:translateX(calc(var(--scr-x) * 1cqi));will-change:transform;pointer-events:none}
+.ds35-scrub-line{position:absolute;inset-block:.875rem .75rem;inline-size:var(--ds-border-2);background:var(--ds-warning);transform:translateX(-50%)}
+.ds35-scrub-label{position:absolute;top:0;transform:translateX(-50%);padding-inline:var(--ds-space-1);white-space:nowrap;font:600 var(--ds-fs-label)/1.25rem var(--ds-font-mono);font-variant-numeric:tabular-nums;color:var(--ds-warning);background:var(--ds-canvas)}
+.ds35-scrub-label[data-edge=start]{transform:none}
+.ds35-scrub-label[data-edge=end]{transform:translateX(-100%)}
+.ds35-scrub-thumb{position:absolute;top:.25rem;inline-size:var(--ds-target);block-size:var(--ds-target);transform:translateX(-50%);pointer-events:auto;cursor:grab;outline:none;border-radius:var(--ds-radius-pill)}
+.ds35-scrub-thumb::before{content:'';position:absolute;top:1rem;left:calc(50% - .5rem);inline-size:1rem;block-size:1rem;border-radius:var(--ds-radius-pill);background:var(--ds-text);box-shadow:0 0 0 .125rem var(--ds-canvas),0 0 0 .25rem var(--ds-warning)}
+.ds35-scrub-thumb:focus-visible{box-shadow:var(--ds-shadow-focus)}
+.ds35-scrub-track[data-dragging],.ds35-scrub-track[data-dragging] .ds35-scrub-thumb{cursor:grabbing}
+.ds35-scrub-track[data-snapped] .ds35-scrub-line{background:var(--ds-text)}
+.ds35-scrub-hover{position:absolute;z-index:4;bottom:calc(100% + var(--ds-space-1));left:0;max-inline-size:min(24rem,100cqi);padding:var(--ds-space-2);font:500 var(--ds-fs-micro)/1.4 var(--ds-font-mono);color:var(--ds-text);background:var(--ds-raised);border:var(--ds-border-1) solid var(--ds-divider);border-radius:var(--ds-radius-1);transform:translateX(calc(var(--hx) * 1cqi - 50%));pointer-events:none}
+.ds35-scrub-reason{margin:var(--ds-space-1) 0 0;color:var(--ds-warning);font-size:var(--ds-fs-micro)}
+.ds35-scrub[data-disabled] .ds35-scrub-track{cursor:default}
+/* One hit band per row, never overlapping the next; the thin line remains the visual market lane. */
+.ds35-lane-hit{position:absolute;z-index:2;top:calc(2.25rem + var(--row) * var(--scr-row));block-size:var(--scr-row);min-inline-size:max(44px,1.5rem);min-block-size:var(--scr-row);margin:0;padding:0;border:0;border-radius:var(--ds-radius-1);background:none;color:var(--ds-text);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ds35-lane-hit:hover,.ds35-lane-hit:focus-visible{z-index:5}
+.ds35-lane-hit:focus-visible{outline:none;box-shadow:var(--ds-shadow-focus)}
+.ds35-lane-hit:disabled{cursor:default;background:none;color:inherit}
+.ds35-lane-hit:hover:not(:disabled){background:none;border-color:transparent}
+.ds35-lane-bar{position:absolute;inset-inline:0;top:calc(50% - .1875rem);block-size:.375rem;border-radius:var(--ds-radius-1);background:var(--ds-lava);opacity:0;transform:scaleY(.5);transition:transform var(--ds-dur-hover) var(--ds-ease-out),opacity var(--ds-dur-hover) var(--ds-ease-out);pointer-events:none}
+.ds35-lane-hit[data-state=paused] .ds35-lane-bar{background:var(--ds-warning)}
+.ds35-lane-hit:is([data-state=settled],[data-state=closed]) .ds35-lane-bar{background:var(--outcome-color,var(--ds-text-3))}
+.ds35-lane-hit[data-void] .ds35-lane-bar{background:var(--ds-negative)}
+.ds35-lane-hit[data-main] .ds35-lane-bar{background:var(--ds-text)}
+.ds35-lane-hit:is(:hover,:focus-visible):not(:disabled) .ds35-lane-bar{opacity:1;transform:none}
+.ds35-lane-hit[aria-current=true] .ds35-lane-bar{opacity:1;transform:none;background:none;box-shadow:0 0 0 var(--ds-border-1) var(--ds-text),0 0 .5rem var(--ds-glow)}
+.ds35-lane-tip{position:absolute;bottom:calc(50% + .375rem);left:0;display:none;padding:.125rem .375rem;white-space:nowrap;font:500 var(--ds-fs-micro)/1.3 var(--ds-font-mono);color:var(--ds-text-2);background:var(--ds-raised);border:var(--ds-border-1) solid var(--ds-divider);border-radius:var(--ds-radius-1);pointer-events:none}
+.ds35-lane-tip b{font-weight:600;color:var(--ds-text)}
+.ds35-lane-hit[data-flip] .ds35-lane-tip{left:auto;right:0}
+.ds35-lane-hit:is(:hover,:focus-visible) .ds35-lane-tip{display:block}
+.ds35-scrub-rail:has(.ds35-lane-hit:hover) .ds35-scrub-hover{display:none}
+/* Magnifier lens: JS writes only --lens-x (rail %, once per rAF); lanes scaleY and markers scale within ~80px (--lens-r). */
+.ds35-scrub-gd,.ds35-scrub-settle,.ds35-scrub-entry{transition:scale var(--ds-dur-hover) var(--ds-ease-out)}
+.ds35-scrub-track[data-lens]:not([data-dragging]) .ds35-scrub-lane{scale:1 calc(1 + .75 * clamp(0,1 - max(var(--a) - var(--lens-x,-999),var(--lens-x,-999) - var(--b),0) / var(--lens-r,10),1))}
+.ds35-scrub-track[data-lens]:not([data-dragging]) :is(.ds35-scrub-gd,.ds35-scrub-settle,.ds35-scrub-entry){scale:calc(1 + .5 * clamp(0,1 - max(var(--px) - var(--lens-x,-999),var(--lens-x,-999) - var(--px)) / var(--lens-r,10),1))}
+/* DS3.5 MODEL header (operator 14.10): one small honesty chip, compact score row, goal cue above the timeline. */
+.market-screen[data-time-control]{--ds-tc-scoreboard:3rem;--ds-tc-scrubber:6.5rem}
+.ds35-model-chip{display:inline-flex;align-items:center;min-block-size:1.5rem;padding:0 .5rem;border:var(--ds-border-1) dashed var(--ds-lava-soft);border-radius:var(--ds-radius-1);color:var(--ds-lava-soft);font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.08em;text-transform:uppercase;white-space:normal}
+.market-screen[data-time-control] .ds35-score .featured-score-number{font-size:2rem}
+.market-screen[data-time-control] .ds35-team svg{inline-size:1.25rem;block-size:1.25rem}
+.market-screen[data-time-control] .ds35-match-clock .match-clock-plate{min-block-size:2rem}
+.market-screen[data-time-control] .featured-match.market-scoreboard{overflow:visible}
+.market-screen[data-time-control] .market-area-scoreboard:has([data-goal-fx]){position:relative;z-index:6}
+.ds35-score-digit{position:relative;display:inline-block}
+.ds35-score-digit[data-goal]{animation:ds35-goal-swap 240ms var(--ds-ease-out) both,ds35-goal-glow 680ms var(--ds-ease-out)}
+.ds35-goal-ring{position:absolute;left:50%;top:50%;inline-size:1.25em;block-size:1.25em;margin:-.625em 0 0 -.625em;border:var(--ds-border-2) solid var(--ds-lava);border-radius:var(--ds-radius-pill);opacity:0;pointer-events:none;animation:ds35-goal-ring 560ms var(--ds-ease-out) 60ms both}
+@keyframes ds35-goal-swap{from{opacity:0;transform:translateY(-.3em) scale(1.12)}to{opacity:1;transform:none}}
+@keyframes ds35-goal-glow{0%,100%{text-shadow:none}30%{color:var(--ds-lava-soft);text-shadow:0 0 .25em var(--ds-glow),0 0 .06em var(--ds-lava)}}
+@keyframes ds35-goal-ring{from{opacity:.95;transform:scale(.4)}to{opacity:0;transform:scale(1.4)}}
+@container (max-width:40rem){
+ .ds35-scrub-body{grid-template-columns:minmax(0,1fr)}
+ .ds35-scrub-controls{justify-content:space-between;flex-wrap:wrap;padding-block-start:5rem}
+ .ds35-scrub-gl small{display:none}
+ .ds35-scrub-launch{inset-inline-start:0;inline-size:min(15rem,calc(100vw - 4.5rem));white-space:normal;overflow-wrap:anywhere;font-size:1rem}
+}
+@media (hover:none){.ds35-scrub-hover{display:none}}
+@media (prefers-reduced-motion:reduce){.ds35-scrub-launch{animation:none;transform:rotate(-5deg)}.ds35-scrub-bolt{filter:none}.ds35-scrub-past,.ds35-scrub-past-in,.ds35-scrub-carriage{will-change:auto}
+ .ds35-scrub-track[data-lens]:not([data-dragging]) .ds35-scrub-lane,.ds35-scrub-track[data-lens]:not([data-dragging]) :is(.ds35-scrub-gd,.ds35-scrub-settle,.ds35-scrub-entry){scale:none}
+ .ds35-lane-bar{transition:none}.ds35-score-digit[data-goal]{animation:none}.ds35-goal-ring{display:none}}
+/* MVP-DEMO round 3: a settle mark on the deciding goal sits right of the goal bolt instead of on it (labels follow the mark). */
+.ds35-scrub-settle:not([data-flip]){transform:translateX(calc(-50% + .875rem))}

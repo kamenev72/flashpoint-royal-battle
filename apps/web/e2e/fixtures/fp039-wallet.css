@@ -1,0 +1,20 @@
+/* Local MODEL wallet chrome; no chart, score or analytics presentation overrides. */
+.fp039-wallet-label{font:500 .6875rem/1.3 var(--ds-font-mono,monospace);color:var(--ds-text-muted);max-width:12rem;display:block}
+.fp039-wallet-dialog{position:fixed;top:4.75rem;right:1.5rem;width:min(23rem,calc(100vw - 2rem));max-height:calc(100dvh - 6.25rem);overflow:auto;z-index:80;background:var(--ds-band,#1c1f24);color:var(--ds-text,#e7e9ea);border:1px solid var(--ds-line,#30353b);border-radius:1rem;box-shadow:0 1.125rem 3rem rgb(0 0 0/.55);font-family:var(--ds-font-body,system-ui,sans-serif);padding:0 0 1rem}
+.fp039-wallet-top{display:flex;align-items:center;gap:.625rem;padding:.875rem 1rem;border-bottom:1px solid var(--ds-line,#30353b);font-size:.875rem;font-weight:600}
+.fp039-wallet-brand{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:.5rem;background:var(--ds-lava,#ff5a1f);color:#111;font-weight:800;font-style:italic}
+.fp039-wallet-model{margin-left:auto;font:.625rem/1 var(--ds-font-mono,monospace);border:1px solid var(--ds-line,#30353b);border-radius:999px;padding:.375rem .625rem}
+.fp039-wallet-account{margin:0;padding:.75rem 1rem;font:.75rem/1.3 var(--ds-font-mono,monospace);color:var(--ds-text-muted,#9aa0a6)}
+.fp039-wallet-title{margin:1rem 1rem .5rem;font-size:1.25rem;font-weight:700;letter-spacing:0;text-transform:none;font-style:normal}
+.fp039-wallet-question{margin:0 1rem .75rem;font-size:.8125rem;color:var(--ds-text-muted,#9aa0a6)}
+.fp039-wallet-details{margin:0 1rem;padding:.25rem .875rem;border:1px solid var(--ds-line,#30353b);border-radius:.75rem;display:grid;grid-template-columns:auto 1fr;gap:0 .5rem}
+.fp039-wallet-details dt,.fp039-wallet-details dd{margin:0;padding:.625rem 0;border-bottom:1px solid var(--ds-line,#30353b);font-size:.8125rem}
+.fp039-wallet-details dt{color:var(--ds-text-muted,#9aa0a6)}.fp039-wallet-details dd{text-align:right;font-weight:600}
+.fp039-wallet-details dt:last-of-type,.fp039-wallet-details dd:last-of-type{border-bottom:0}
+.fp039-wallet-note{margin:.75rem 1rem 1rem;font-size:.75rem;line-height:1.5;color:var(--ds-text-muted,#9aa0a6)}
+.fp039-wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:0 1rem}
+.fp039-wallet-actions button{min-height:3rem;border-radius:999px;font-size:.8125rem;white-space:nowrap;padding:0 .625rem;font-weight:700;cursor:pointer;text-transform:none;font-style:normal;letter-spacing:0}
+.fp039-wallet-cancel{background:transparent;color:var(--ds-text,#e7e9ea);border:1px solid var(--ds-line,#30353b)}
+.fp039-wallet-confirm{background:var(--ds-lava,#ff5a1f);color:#111;border:1px solid var(--ds-lava,#ff5a1f)}
+.fp039-wallet-actions button:focus-visible{outline:2px solid var(--ds-lava,#ff5a1f);outline-offset:3px}
+@media(max-width:40rem){.fp039-wallet-dialog{top:1rem;right:1rem;max-height:calc(100dvh - 2rem)}}

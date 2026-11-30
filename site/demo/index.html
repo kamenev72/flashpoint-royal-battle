@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flashpoint demo · Play a scripted match</title>
+<meta name="description" content="Try Flashpoint: a scripted football match where every goal opens a new market. Test USDC and a simulated wallet; no real money moves.">
+<meta property="og:title" content="Flashpoint demo · Play a scripted match">
+<meta property="og:description" content="Every goal opens a new market. Scripted match, test USDC, simulated wallet; no real money moves.">
+<meta property="og:image" content="https://ffflash.trade/assets/og-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0D0E">
+<link rel="icon" type="image/png" href="/assets/mark.png">
+<style>
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-display:swap;src:url(/fonts/barlow-condensed-800-italic-latin.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono-var-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(/fonts/barlow-500-latin.woff2) format("woff2")}
+:root{color-scheme:dark;--canvas:#0A0D0E;--panel:#14191B;--divider:#2A3438;--ctl:#5D686C;--text:#F5F4EF;--muted:#AAB1B2;--lava:#FF4500;--ink:#101416;--bar:44px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--canvas);color:var(--text);font:500 15px/1.5 "Barlow",system-ui,sans-serif}
+.bar{height:var(--bar);display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid var(--divider);background:#0d1112}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);flex:none}
+.brand img{width:22px;height:21px}
+.brand b{font:italic 800 19px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em}
+.brand span{color:var(--muted);font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;margin-right:2px}
+.note{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.chip{flex:none;background:var(--lava);color:var(--ink);font:600 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;padding:5px 8px;transform:skewX(-12deg)}
+.chip i{display:inline-block;transform:skewX(12deg);font-style:normal}
+.note p{margin:0;font:500 11.5px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg{flex:none;font:500 11.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.tg:hover,.brand:hover b{color:var(--text)}
+iframe{display:block;width:100%;height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar));border:0;background:var(--canvas)}
+.gate{position:fixed;inset:var(--bar) 0 0 0;display:none;align-items:center;justify-content:center;padding:24px 16px;background:var(--canvas)}
+.gate.on{display:flex}
+.card{max-width:420px;border:1px solid var(--divider);background:var(--panel);padding:24px 22px}
+.card h1{margin:0 0 10px;font:italic 800 32px/.95 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
+.card p{margin:0;color:#C9CECF}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;border:0;font:italic 800 18px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;padding:12px 20px;transform:skewX(-12deg)}
+.btn>span{display:inline-block;transform:skewX(12deg)}
+.btn-p{background:var(--lava);color:var(--ink)}
+.btn-s{background:none;color:var(--text);border:2px solid var(--ctl)}
+.btn:focus-visible,.brand:focus-visible,.tg:focus-visible{outline:3px solid #FFE296;outline-offset:3px}
+.note .short{display:none}
+@media (max-width:640px){.tg{display:none}.brand b{display:none}.note .long{display:none}.note .short{display:inline}}
+</style>
+</head>
+<body>
+<div class="bar">
+ <a class="brand" href="/" aria-label="Back to Flashpoint"><span>←</span><img src="/assets/mark.png" alt=""><b>FLASHPOINT</b></a>
+ <div class="note"><span class="chip"><i>DEMO</i></span><p title="Demo, not a live product. A scripted match with invented events (real team names; not the real match or its result), test USDC and a simulated wallet. Prices and other traders come from our model. No real money moves."><span class="long">Invented events, real team names · Test USDC · Simulated wallet · No real money moves</span><span class="short">Invented events · test money</span></p></div>
+ <a class="tg" href="https://t.me/RomanKamenev" target="_blank" rel="noopener">Questions? Telegram ↗</a>
+</div>
+<iframe id="app" title="Flashpoint demo: scripted match" allow="clipboard-write"></iframe>
+<div class="gate" id="gate" role="dialog" aria-labelledby="gate-h">
+ <div class="card">
+  <h1 id="gate-h">Best on a laptop</h1>
+  <p>The demo is a full trading screen built for a wide window. It works on a phone, but you'll see more on a laptop.</p>
+  <div class="row"><button class="btn btn-p" id="go" type="button"><span>Open anyway</span></button><a class="btn btn-s" href="/"><span>Back to site</span></a></div>
+ </div>
+</div>
+<script>
+(function(){
+ var f=document.getElementById('app'),g=document.getElementById('gate'),src='/demo/app.html'+location.search;
+ function open(){g.classList.remove('on');if(!f.getAttribute('src'))f.setAttribute('src',src);f.focus();}
+ if(innerWidth<760){g.classList.add('on');document.getElementById('go').addEventListener('click',open);}else open();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" aria-label="Flashpoint result receipt">
+ <path d="M8 8h296l48 48v568l-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8H8V8Z" fill="#ffffff" stroke="#17211b" stroke-width="1.5"/>
+ <path d="M304 8v48h48" fill="#f6f6f2" stroke="#17211b" stroke-width="1.5"/>
+ <path d="M24 114h312M24 248h312M24 554h312" stroke="#575b53" stroke-width="1" stroke-dasharray="3 4"/>
+ <!-- BEGIN CONTEXT ART -->
+ <g id="equalizer-art" fill="none" stroke="#17211b" stroke-width="2">
+  <path d="M34 137h164v88H34zM116 137v88M34 181h164M34 158h23v46H34M198 158h-23v46h23"/>
+  <circle cx="116" cy="181" r="25"/>
+  <path d="m145 205 34-42m-15 1 15-1-2 16" stroke="#285db5" stroke-width="3"/>
+  <circle cx="145" cy="205" r="11" fill="#ffffff"/>
+  <path d="m145 199 6 4-2 7h-8l-2-7z" fill="#17211b"/>
+  <path d="m135 204 4-1m16 0 4 1m-15 12 1-6"/>
+  <g transform="rotate(-8 263 182)"><rect x="210" y="158" width="112" height="48" rx="3" fill="#c6f36c"/><path d="M215 163h102v38H215z" stroke-width="1"/>
+   <text x="266" y="179" text-anchor="middle" fill="#17211b" stroke="none" font-family="system-ui, sans-serif" font-size="13" font-weight="700">EQUALIZER</text>
+   <text x="266" y="195" text-anchor="middle" fill="#17211b" stroke="none" font-family="system-ui, sans-serif" font-size="11">YES</text>
+  </g>
+ </g>
+ <!-- END CONTEXT ART -->
+</svg>

@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {"strict": true, "noFallthroughCasesInSwitch": true},
+  "include": ["src/battle/**/*.ts", "src/battle/**/*.tsx", "tests/battle-*.ts", "tests/battle-*.tsx", "e2e/battle-*.spec.ts", "vite.battle.config.ts", "playwright.battle.config.ts"]
+}

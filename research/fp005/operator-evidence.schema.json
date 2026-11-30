@@ -1,0 +1,1090 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flashpoint:fp005:operator-evidence:1",
+  "title": "FP005 normalized public devnet evidence interchange",
+  "description": "STRUCTURE AND ARITHMETIC ONLY. This schema and checker never emit realized/MET or authenticate RPC provenance. No raw receipt decoder/SDK/source reader is added. Exact public pins and reserved namespace contract are missing until separately admitted; all fixtures are simulated. Canonical report <=8MiB; legacy assessment reader retains64KiB.",
+  "$ref": "#/$defs/report",
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,128}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "ref",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "description": "Opaque public identifier/digest mapping only; checker never opens this reference."
+    },
+    "roles": {
+      "type": "object",
+      "properties": {
+        "admin": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "creatorAuthority": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "resolverAuthority": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "pauserAuthority": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        }
+      },
+      "required": [
+        "admin",
+        "creatorAuthority",
+        "resolverAuthority",
+        "pauserAuthority"
+      ],
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "expectedGenesisHash": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "programAddress": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "configAddress": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "mintAddress": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "elfSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "abiSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "roles": {
+          "$ref": "#/$defs/roles"
+        },
+        "treasuryDestination": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "referralVault": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "upgradeAuthority": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+              "description": "Checker also requires base58 decode length32; no source authenticity follows."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "expectedGenesisHash",
+        "programAddress",
+        "configAddress",
+        "mintAddress",
+        "elfSha256",
+        "abiSha256",
+        "roles",
+        "treasuryDestination",
+        "referralVault",
+        "upgradeAuthority"
+      ],
+      "additionalProperties": false,
+      "description": "Public identity subset uses the existing public-config profile names. Values are separate frozen expectations, not supplied as admission by the capture."
+    },
+    "namespace": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "market_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "market_address": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        }
+      },
+      "required": [
+        "run_id",
+        "market_id",
+        "market_address"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "fp005.devnet-contract/v1"
+        },
+        "cluster": {
+          "const": "devnet"
+        },
+        "profile": {
+          "$ref": "#/$defs/profile"
+        },
+        "expected_runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/namespace"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "case_contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "domain_contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bundle_contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "schema",
+        "cluster",
+        "profile",
+        "expected_runs",
+        "case_contract_sha256",
+        "domain_contract_sha256",
+        "bundle_contract_sha256"
+      ],
+      "additionalProperties": false,
+      "description": "Separately frozen named contract. The bundle-contract.json carrier contains devnet_contract; bundle digest covers all other carrier fields, avoiding a circular digest. New namespace reservation and public pin readmission remain external owners."
+    },
+    "mint": {
+      "type": "object",
+      "properties": {
+        "token_program": {
+          "const": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        "decimals": {
+          "const": 6
+        },
+        "issued_micro": {
+          "const": "1000000000"
+        },
+        "supply_before_micro": {
+          "const": "1000000000"
+        },
+        "supply_after_micro": {
+          "const": "1000000000"
+        },
+        "mint_authority_before": {
+          "type": "null"
+        },
+        "mint_authority_after": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "token_program",
+        "decimals",
+        "issued_micro",
+        "supply_before_micro",
+        "supply_after_micro",
+        "mint_authority_before",
+        "mint_authority_after"
+      ],
+      "additionalProperties": false,
+      "description": "Run-time pre/post readback subset, after operator-issued supply and revoke. Does not verify creation/revoke transaction authenticity."
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "$ref": "#/$defs/profile"
+        },
+        "raw_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "mint": {
+          "$ref": "#/$defs/mint"
+        }
+      },
+      "required": [
+        "profile",
+        "raw_ref",
+        "mint"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,128}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8388608
+        },
+        "source_kind": {
+          "enum": [
+            "fixture",
+            "operator-public-capture"
+          ]
+        },
+        "taint": {
+          "const": []
+        }
+      },
+      "required": [
+        "ref",
+        "sha256",
+        "byte_length",
+        "source_kind",
+        "taint"
+      ],
+      "additionalProperties": false,
+      "description": "Declared metadata only: a clean flag or digest cannot independently authenticate a source. Flagged contamination and mixed evidence classes are refused."
+    },
+    "wallet": {
+      "type": "object",
+      "properties": {
+        "implementation": {
+          "enum": [
+            "Phantom",
+            "Solflare"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,80}$"
+        },
+        "authority": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "token_account": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        }
+      },
+      "required": [
+        "implementation",
+        "version",
+        "authority",
+        "token_account"
+      ],
+      "additionalProperties": false
+    },
+    "bought": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "Bought"
+        },
+        "authority": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "outcome": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "gross": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "fee": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "net": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "shares": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,38})$",
+          "x-maximum-atomic": "340282366920938463463374607431768211455"
+        },
+        "cashback": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "referrer": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+              "description": "Checker also requires base58 decode length32; no source authenticity follows."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "referral_amount": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        }
+      },
+      "required": [
+        "type",
+        "authority",
+        "outcome",
+        "gross",
+        "fee",
+        "net",
+        "shares",
+        "cashback",
+        "referrer",
+        "referral_amount"
+      ],
+      "additionalProperties": false,
+      "description": "Normalized subset of programs/market/src/events.rs Bought; existing native decoder owns raw event extraction and curve checks."
+    },
+    "resolved": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "Resolved"
+        },
+        "outcome": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "r_final": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "s_winner": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,38})$",
+          "x-maximum-atomic": "340282366920938463463374607431768211455"
+        }
+      },
+      "required": [
+        "type",
+        "outcome",
+        "r_final",
+        "s_winner"
+      ],
+      "additionalProperties": false
+    },
+    "settled": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "Settled"
+        },
+        "kind": {
+          "enum": [
+            "Win",
+            "CashbackOnly"
+          ]
+        },
+        "authority": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "destination": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "winnings": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "cashback": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "refund": {
+          "const": "0"
+        }
+      },
+      "required": [
+        "type",
+        "kind",
+        "authority",
+        "destination",
+        "winnings",
+        "cashback",
+        "refund"
+      ],
+      "additionalProperties": false,
+      "description": "Claim uses native Settled ABI, not a fabricated Claimed event. This bounded format handles one resolved position per market; VOID/refund and general multi-position captures need the native owner and a separately extended format."
+    },
+    "balance": {
+      "type": "object",
+      "properties": {
+        "account": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "mint": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "decimals": {
+          "const": 6
+        },
+        "pre": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "post": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        }
+      },
+      "required": [
+        "account",
+        "owner",
+        "mint",
+        "decimals",
+        "pre",
+        "post"
+      ],
+      "additionalProperties": false,
+      "description": "Successful finalized transaction SPL pre/post atomic values; no reported balanceDiff or result is accepted."
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "signature": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{64,88}$",
+          "description": "Checker also requires base58 decode length64; no signature authentication is performed."
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "version": {
+          "oneOf": [
+            {
+              "const": "legacy"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        },
+        "commitment": {
+          "const": "finalized"
+        },
+        "err": {
+          "type": "null"
+        },
+        "genesis": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "program_address": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "market_address": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "event_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "native_event": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/bought"
+            },
+            {
+              "$ref": "#/$defs/resolved"
+            },
+            {
+              "$ref": "#/$defs/settled"
+            }
+          ]
+        },
+        "raw_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "spl_balances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/balance"
+          },
+          "minItems": 0,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "signature",
+        "slot",
+        "version",
+        "commitment",
+        "err",
+        "genesis",
+        "program_address",
+        "market_address",
+        "event_seq",
+        "native_event",
+        "raw_ref",
+        "spl_balances"
+      ],
+      "additionalProperties": false
+    },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "gross": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "fee": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "net": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "winnings": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "cashback": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "refund": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "paid": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "profit": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "gross",
+        "fee",
+        "net",
+        "winnings",
+        "cashback",
+        "refund",
+        "paid",
+        "profit"
+      ],
+      "additionalProperties": false
+    },
+    "accounting": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "const": "fp004-native-accounting/v1"
+        },
+        "coverage": {
+          "const": "complete"
+        },
+        "snapshot_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "rebuild_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "totals": {
+          "$ref": "#/$defs/totals"
+        }
+      },
+      "required": [
+        "owner",
+        "coverage",
+        "snapshot_ref",
+        "rebuild_ref",
+        "totals"
+      ],
+      "additionalProperties": false,
+      "description": "Distinct artifacts for existing native index projection and rebuild; checker compares arithmetic but does not independently execute or authenticate either artifact."
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "market_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "market_address": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "wallet": {
+          "$ref": "#/$defs/wallet"
+        },
+        "vault_account": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/receipt"
+          },
+          "minItems": 3,
+          "maxItems": 258
+        },
+        "accounting": {
+          "$ref": "#/$defs/accounting"
+        }
+      },
+      "required": [
+        "run_id",
+        "market_id",
+        "market_address",
+        "wallet",
+        "vault_account",
+        "receipts",
+        "accounting"
+      ],
+      "additionalProperties": false
+    },
+    "v1": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "commitment": {
+          "const": "finalized"
+        },
+        "err": {
+          "type": "null"
+        },
+        "genesis": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{64,88}$",
+          "description": "Checker also requires base58 decode length64; no signature authentication is performed."
+        },
+        "raw_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "source_kind": {
+          "enum": [
+            "fixture",
+            "operator-public-capture"
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "slot",
+        "commitment",
+        "err",
+        "genesis",
+        "signature",
+        "raw_ref",
+        "source_kind"
+      ],
+      "additionalProperties": false,
+      "description": "Separate preflight locator/normalized receipt. Authenticated actual RPC response version/readback remains external; a fixture never establishes v1 capability."
+    },
+    "restart_state": {
+      "type": "object",
+      "properties": {
+        "db_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "cursor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,128}$"
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "genesis": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Checker also requires base58 decode length32; no source authenticity follows."
+        }
+      },
+      "required": [
+        "db_id",
+        "cursor",
+        "effects",
+        "run_id",
+        "genesis"
+      ],
+      "additionalProperties": false
+    },
+    "restart": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "$ref": "#/$defs/restart_state"
+        },
+        "after": {
+          "$ref": "#/$defs/restart_state"
+        },
+        "raw_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "before",
+        "after",
+        "raw_ref"
+      ],
+      "additionalProperties": false,
+      "description": "Checker requires exact same declared DB/cursor/effects/run/genesis and unique effects; actual cloud restart/volume observations require independent acceptance."
+    },
+    "recording": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "main"
+            },
+            "duration_ms": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 180000
+            },
+            "raw_ref": {
+              "$ref": "#/$defs/reference"
+            }
+          },
+          "required": [
+            "kind",
+            "duration_ms",
+            "raw_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "technical"
+            },
+            "duration_ms": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 300000
+            },
+            "raw_ref": {
+              "$ref": "#/$defs/reference"
+            }
+          },
+          "required": [
+            "kind",
+            "duration_ms",
+            "raw_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "uncut"
+            },
+            "duration_ms": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 18446744073709551615
+            },
+            "raw_ref": {
+              "$ref": "#/$defs/reference"
+            }
+          },
+          "required": [
+            "kind",
+            "duration_ms",
+            "raw_ref"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$",
+          "x-maximum-atomic": "18446744073709551615"
+        },
+        "market_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "claim_receipt_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "snapshot_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "recording_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "ui_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "offset_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        }
+      },
+      "required": [
+        "run_id",
+        "market_id",
+        "claim_receipt_ref",
+        "snapshot_ref",
+        "recording_ref",
+        "ui_ref",
+        "offset_ms"
+      ],
+      "additionalProperties": false,
+      "description": "Map each finalized native Settled receipt, native position snapshot and visible UI reference into uncut recording by digest and offset. Media contents/continuity are not inspected here."
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "fp005.devnet-normalized/v1"
+        },
+        "evidence_class": {
+          "enum": [
+            "simulated",
+            "public_capture"
+          ]
+        },
+        "source_kind": {
+          "enum": [
+            "fixture",
+            "operator-public-capture"
+          ]
+        },
+        "n": {
+          "const": 3
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 1,
+          "maxItems": 1024
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "v1_observation": {
+          "$ref": "#/$defs/v1"
+        },
+        "restart": {
+          "$ref": "#/$defs/restart"
+        },
+        "recordings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recording"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "minItems": 1,
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "schema",
+        "evidence_class",
+        "source_kind",
+        "n",
+        "contract_sha256",
+        "identity",
+        "sources",
+        "runs",
+        "v1_observation",
+        "restart",
+        "recordings",
+        "claims",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "evidence_class": {
+                  "const": "simulated"
+                },
+                "source_kind": {
+                  "const": "fixture"
+                }
+              }
+            },
+            {
+              "properties": {
+                "evidence_class": {
+                  "const": "public_capture"
+                },
+                "source_kind": {
+                  "const": "operator-public-capture"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

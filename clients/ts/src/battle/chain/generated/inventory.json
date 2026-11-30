@@ -1,0 +1,81 @@
+{
+  "schema": "flashpoint.generated-abi/v1",
+  "idlSha256": "a12739c9b4e0aba6456c4e1376d19cbb5d8aaed011d82a4713861b7935ae7979",
+  "anchorVersion": "1.1.2",
+  "renderer": {
+    "kitImportStrategy": "rootOnly",
+    "importExtension": "js",
+    "syncPackageJson": false,
+    "formatCode": false
+  },
+  "inventory": {
+    "instructions": 17,
+    "accounts": 3,
+    "events": 15,
+    "types": 21
+  },
+  "instructions": [
+    "addTickets",
+    "cancel",
+    "claimPrize",
+    "closeWindow",
+    "createBattle",
+    "endMatch",
+    "finalize",
+    "halftime",
+    "initConfig",
+    "join",
+    "openRound",
+    "refund",
+    "resolveRound",
+    "setConfig",
+    "startBattle",
+    "submitPick",
+    "withdrawFee"
+  ],
+  "accounts": [
+    "battle",
+    "config",
+    "entry"
+  ],
+  "events": [
+    "battleCancelled",
+    "battleCreated",
+    "battleFinalized",
+    "battleStarted",
+    "feeWithdrawn",
+    "halftimeApplied",
+    "joined",
+    "matchEnded",
+    "pickSubmitted",
+    "prizeClaimed",
+    "refunded",
+    "roundApplied",
+    "roundOpened",
+    "ticketsAdded",
+    "windowClosed"
+  ],
+  "types": [
+    "battle",
+    "battleCancelled",
+    "battleCreated",
+    "battleFinalized",
+    "battleStarted",
+    "config",
+    "createBattleArgs",
+    "entry",
+    "feeWithdrawn",
+    "halftimeApplied",
+    "joined",
+    "matchEnded",
+    "openRoundArgs",
+    "pickSubmitted",
+    "prizeClaimed",
+    "refunded",
+    "round",
+    "roundApplied",
+    "roundOpened",
+    "ticketsAdded",
+    "windowClosed"
+  ]
+}

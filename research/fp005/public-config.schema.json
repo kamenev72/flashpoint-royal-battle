@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flashpoint:fp005:public-config:2",
+  "title": "FP005 public browser bootstrap",
+  "description": "Credential-free configured public pins only, fetched from fixed same-origin /fp005-public-config.json at most64KiB. V1 preserves its local contract. V2 selects the fixed devnet RPC and an explicit admitted API transport. No query/storage/auth/environment/key path lookup or new readiness issuer. SDK/native/runtime owners remain authoritative.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/localBootstrap"
+    },
+    {
+      "$ref": "#/$defs/devnetBootstrap"
+    }
+  ],
+  "$defs": {
+    "localBootstrap": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "profile": {
+          "type": "object",
+          "description": "Existing LocalRehearsalProfileInput; SDK admitLocalRehearsalProfile and genuine native account admission own runtime validation. Configured pins alone do not prove an RPC bank.",
+          "properties": {
+            "schemaVersion": {
+              "const": 1
+            },
+            "rpcUrl": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "expectedGenesisHash": {
+              "type": "string",
+              "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+            },
+            "programAddress": {
+              "type": "string",
+              "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+            },
+            "configAddress": {
+              "type": "string",
+              "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+            },
+            "mintAddress": {
+              "type": "string",
+              "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+            },
+            "elfSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "elfByteLength": {
+              "type": "integer",
+              "minimum": 64,
+              "maximum": 4194304
+            },
+            "abiSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "admin": {
+                  "type": "string",
+                  "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+                },
+                "creatorAuthority": {
+                  "type": "string",
+                  "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+                },
+                "resolverAuthority": {
+                  "type": "string",
+                  "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+                },
+                "pauserAuthority": {
+                  "type": "string",
+                  "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+                }
+              },
+              "required": [
+                "admin",
+                "creatorAuthority",
+                "resolverAuthority",
+                "pauserAuthority"
+              ],
+              "additionalProperties": false
+            },
+            "treasuryDestination": {
+              "type": "string",
+              "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+            },
+            "referralVault": {
+              "type": "string",
+              "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+            },
+            "upgradeAuthority": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "rpcUrl",
+            "expectedGenesisHash",
+            "programAddress",
+            "configAddress",
+            "mintAddress",
+            "elfSha256",
+            "elfByteLength",
+            "abiSha256",
+            "roles",
+            "treasuryDestination",
+            "referralVault",
+            "upgradeAuthority"
+          ],
+          "additionalProperties": false
+        },
+        "api_endpoint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "native_profile_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "run_selection": {
+          "type": "object",
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,19}$",
+              "x-atomic-max": "18446744073709551615"
+            },
+            "match_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,80}$"
+            },
+            "source_digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "run_id",
+            "match_id",
+            "source_digest"
+          ],
+          "additionalProperties": false
+        },
+        "token_account": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "profile",
+        "api_endpoint",
+        "native_profile_digest",
+        "run_selection"
+      ],
+      "additionalProperties": false
+    },
+    "devnetBootstrap": {
+      "type": "object",
+      "description": "Configured devnet public bootstrap only. Unsigned lifecycle preparation and observed native proof use existing owners; funded Buy/Claim, FULL and cloud activation remain separate qualification.",
+      "properties": {
+        "schema_version": {
+          "const": 2
+        },
+        "profile": {
+          "$ref": "#/$defs/devnetProfile"
+        },
+        "api_endpoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/loopbackApiOrigin"
+            },
+            {
+              "$ref": "#/$defs/publicApiOrigin"
+            }
+          ]
+        },
+        "native_profile_digest": {
+          "$ref": "#/$defs/localBootstrap/properties/native_profile_digest"
+        },
+        "run_selection": {
+          "$ref": "#/$defs/localBootstrap/properties/run_selection"
+        },
+        "token_account": {
+          "$ref": "#/$defs/localBootstrap/properties/token_account"
+        },
+        "mode": {
+          "const": "devnet"
+        }
+      },
+      "required": [
+        "schema_version",
+        "profile",
+        "api_endpoint",
+        "native_profile_digest",
+        "run_selection",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "devnetProfile": {
+      "type": "object",
+      "description": "Existing DevnetProfileInput. SDK admitDevnetProfile owns canonical address and runtime account validation; declarations do not prove current genesis, accounts, FULL or financial readiness.",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "#/$defs/localBootstrap/properties/profile/properties/schemaVersion"
+        },
+        "rpcUrl": {
+          "const": "https://api.devnet.solana.com"
+        },
+        "expectedGenesisHash": {
+          "$ref": "#/$defs/localBootstrap/properties/profile/properties/expectedGenesisHash"
+        },
+        "programAddress": {
+          "const": "2Z8hfCkiDfxSsJ4Zw2Z19MBUNM7kPJcP4L35xfjbppWU"
+        },
+        "configAddress": {
+          "$ref": "#/$defs/localBootstrap/properties/profile/properties/configAddress"
+        },
+        "mintAddress": {
+          "$ref": "#/$defs/localBootstrap/properties/profile/properties/mintAddress"
+        },
+        "elfSha256": {
+          "$ref": "#/$defs/localBootstrap/properties/profile/properties/elfSha256"
+        },
+        "elfByteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048531
+        },
+        "abiSha256": {
+          "$ref": "#/$defs/localBootstrap/properties/profile/properties/abiSha256"
+        },
+        "roles": {
+          "$ref": "#/$defs/localBootstrap/properties/profile/properties/roles"
+        },
+        "treasuryDestination": {
+          "$ref": "#/$defs/localBootstrap/properties/profile/properties/treasuryDestination"
+        },
+        "referralVault": {
+          "$ref": "#/$defs/localBootstrap/properties/profile/properties/referralVault"
+        },
+        "upgradeAuthority": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "rpcUrl",
+        "expectedGenesisHash",
+        "programAddress",
+        "configAddress",
+        "mintAddress",
+        "elfSha256",
+        "elfByteLength",
+        "abiSha256",
+        "roles",
+        "treasuryDestination",
+        "referralVault",
+        "upgradeAuthority"
+      ],
+      "additionalProperties": false
+    },
+    "loopbackApiOrigin": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^http://(?:127\\.0\\.0\\.1|\\[::1\\]):(?:[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
+      "description": "Exact literal loopback HTTP API origin without a trailing slash. Existing SDK readEndpoint owns admission."
+    },
+    "publicApiOrigin": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^(?![\\s\\S]*\\s)https://(?![a-z0-9.-]*\\.localhost(?::[0-9]+)?$)(?=.{1,253}(?::[0-9]+)?$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::(?!443$)(?:[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?$",
+      "description": "Canonical public HTTPS API origin without credentials, path, query, fragment or default-port alias. Existing SDK publicApiEndpoint/createPublicApiProfile owns transport admission; this declaration grants no signing, source, lifecycle or deployment authority."
+    }
+  }
+}

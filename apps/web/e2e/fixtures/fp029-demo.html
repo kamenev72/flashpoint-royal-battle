@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flashpoint · MODEL demo pages</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0b0d0e;color:#e8eaeb;font:1rem/1.5 system-ui,sans-serif;padding:2rem 1rem}
+main{max-width:52rem;margin:0 auto}
+h1{font-size:1.25rem;margin:0 0 .25rem}
+h2{font-size:1rem;margin:1.5rem 0 .25rem}
+p{color:#9aa1a6;margin:0 0 1rem}
+ol{padding-left:1.25rem;margin:0}
+li{margin:.4rem 0}
+a{color:#ff5a1f}
+code{color:#9aa1a6;font-size:.85rem}
+</style></head><body><main>
+<h1>Flashpoint · DS3.3 MODEL demo pages</h1>
+<p>Local MODEL fixtures only: synthetic data, no provider, no signing, no money. Every page carries a visible <code>MODEL ·</code> banner; MODEL preview controls are labelled and never change real data.</p>
+<h2>Recording order</h2>
+<ol>
+<li><a href="./fp029-hub.html">Live hub</a> — press <code>MODEL PREVIEW · Replay goal</code> (score change → timeline strike). Variants: <a href="./fp029-hub.html?state=stale">stale</a> · <a href="./fp029-hub.html?scene=resolved">with a settled market</a></li>
+<li><a href="./fp029-market.html?ticket=quote">Market · binary, ticket with a MODEL quote</a> — BUY on the first screen; banner controls <code>Start simulated pool flow</code> (Your position payout tick) and <code>MODEL PREVIEW · confirm purchase</code>; <code>Replay goal</code> in the “← Live” row. Do not press BUY: the fixture refuses signing.</li>
+<li><a href="./fp029-market.html?ticket=quote&amp;market=multi">Market · multi (Team 1 / Team 2 / No goal)</a></li>
+<li><a href="./fp029-leaderboard.html">Leaderboard</a> — Rank by menu, expandable rows, Biggest multiples</li>
+<li><a href="./fp029-profile.html">Profile</a> — curve hover, tabs · <a href="./fp029-profile.html?history=none">no verified history (no curve)</a></li>
+</ol>
+<h2>States</h2>
+<ol>
+<li><a href="./fp029-market.html">Market · no wallet / no quote</a> · <a href="./fp029-market.html?state=stale">stale</a> · <a href="./fp029-market.html?result=resolved">resolved</a> · <a href="./fp029-market.html?result=void">void</a> · <a href="./fp029-market.html?lock=unknown">UNKNOWN lock</a> · <a href="./fp029-market.html?comments=prototype">comments prototype</a></li>
+<li><a href="./fp029-ticket.html?state=quote">Ticket fixture</a> · <a href="./fp029-ticket.html?state=settings">Trade settings</a> · <a href="./fp029-ticket.html?state=paused">paused</a> · <a href="./fp029-ticket.html?state=nowallet">no wallet</a></li>
+</ol>
+</main></body></html>

@@ -1,0 +1,187 @@
+{
+ "schema": "fp065.devnet-cu/v1",
+ "evidence_class": "realized",
+ "n_battles": 2,
+ "cluster": "devnet",
+ "program": "CjRZ9JiX4wp7MtTFnSdHszFJSV7kZpC1Kyapxp1xpfsk",
+ "elf_sha256": "e0814208f4e0ac325f5913fd3ba26ed52aebdb76c5fb53d412530c876d51e6cf",
+ "battles": [
+  "GGEWjN2BuEb5UkmCZSCFzD41jEwPdpqQWtZnXsrSPU3L",
+  "EasbkK87oDbYrUkm49FjkvSTKsSRtWCEmKsrgSQDb1yX"
+ ],
+ "transactions": 65,
+ "source": "getTransaction (finalized, public devnet RPC) of every signature in the Battle CLI JSON lines of both battles; per-program consumed CU from the transaction logs",
+ "columns": {
+  "devnet_cu_min/max": "CU the program consumed in that instruction (CPI included)",
+  "devnet_tx_cu_max_single": "transaction total when the transaction held only this instruction (adds 300 CU of compute-budget instructions)",
+  "litesvm_worst_tx_cu": "reports/battle/cu_profile.json",
+  "limit": "programs/battle/src/cu.rs"
+ },
+ "rows": [
+  {
+   "shape": "battle_create_battle",
+   "n": 2,
+   "n_battle_1": 1,
+   "n_battle_2": 1,
+   "devnet_cu_min": 20527,
+   "devnet_cu_max": 26527,
+   "devnet_tx_cu_max_single": 26827,
+   "litesvm_worst_tx_cu": 26829,
+   "limit": 86000
+  },
+  {
+   "shape": "token_initialize_account",
+   "n": 2,
+   "n_battle_1": 1,
+   "n_battle_2": 1,
+   "devnet_cu_min": 233,
+   "devnet_cu_max": 233,
+   "devnet_tx_cu_max_single": null,
+   "litesvm_worst_tx_cu": null,
+   "limit": null
+  },
+  {
+   "shape": "battle_join",
+   "n": 8,
+   "n_battle_1": 4,
+   "n_battle_2": 4,
+   "devnet_cu_min": 13929,
+   "devnet_cu_max": 16929,
+   "devnet_tx_cu_max_single": 17229,
+   "litesvm_worst_tx_cu": 30729,
+   "limit": 63000
+  },
+  {
+   "shape": "token_transfer_checked",
+   "n": 12,
+   "n_battle_1": 6,
+   "n_battle_2": 6,
+   "devnet_cu_min": 105,
+   "devnet_cu_max": 105,
+   "devnet_tx_cu_max_single": null,
+   "litesvm_worst_tx_cu": null,
+   "limit": null
+  },
+  {
+   "shape": "battle_start_battle",
+   "n": 2,
+   "n_battle_1": 1,
+   "n_battle_2": 1,
+   "devnet_cu_min": 1438,
+   "devnet_cu_max": 1438,
+   "devnet_tx_cu_max_single": 1738,
+   "litesvm_worst_tx_cu": 1738,
+   "limit": 3000
+  },
+  {
+   "shape": "battle_open_round",
+   "n": 14,
+   "n_battle_1": 7,
+   "n_battle_2": 7,
+   "devnet_cu_min": 4116,
+   "devnet_cu_max": 4120,
+   "devnet_tx_cu_max_single": 4420,
+   "litesvm_worst_tx_cu": 4423,
+   "limit": 6000
+  },
+  {
+   "shape": "battle_submit_pick",
+   "n": 13,
+   "n_battle_1": 8,
+   "n_battle_2": 5,
+   "devnet_cu_min": 5275,
+   "devnet_cu_max": 5417,
+   "devnet_tx_cu_max_single": 5717,
+   "litesvm_worst_tx_cu": 6603,
+   "limit": 9000
+  },
+  {
+   "shape": "battle_resolve_round",
+   "n": 14,
+   "n_battle_1": 7,
+   "n_battle_2": 7,
+   "devnet_cu_min": 14141,
+   "devnet_cu_max": 16015,
+   "devnet_tx_cu_max_single": 16236,
+   "litesvm_worst_tx_cu": 42425,
+   "limit": 54000
+  },
+  {
+   "shape": "battle_close_window",
+   "n": 6,
+   "n_battle_1": 3,
+   "n_battle_2": 3,
+   "devnet_cu_min": 3960,
+   "devnet_cu_max": 3960,
+   "devnet_tx_cu_max_single": 4260,
+   "litesvm_worst_tx_cu": 4260,
+   "limit": 6000
+  },
+  {
+   "shape": "battle_halftime",
+   "n": 2,
+   "n_battle_1": 1,
+   "n_battle_2": 1,
+   "devnet_cu_min": 3811,
+   "devnet_cu_max": 3811,
+   "devnet_tx_cu_max_single": 4111,
+   "litesvm_worst_tx_cu": 4134,
+   "limit": 6000
+  },
+  {
+   "shape": "battle_end_match",
+   "n": 2,
+   "n_battle_1": 1,
+   "n_battle_2": 1,
+   "devnet_cu_min": 3969,
+   "devnet_cu_max": 3969,
+   "devnet_tx_cu_max_single": 4269,
+   "litesvm_worst_tx_cu": 4269,
+   "limit": 6000
+  },
+  {
+   "shape": "battle_finalize",
+   "n": 2,
+   "n_battle_1": 1,
+   "n_battle_2": 1,
+   "devnet_cu_min": 1388,
+   "devnet_cu_max": 1388,
+   "devnet_tx_cu_max_single": 1688,
+   "litesvm_worst_tx_cu": 1688,
+   "limit": 3000
+  },
+  {
+   "shape": "battle_claim_prize",
+   "n": 2,
+   "n_battle_1": 1,
+   "n_battle_2": 1,
+   "devnet_cu_min": 10646,
+   "devnet_cu_max": 10663,
+   "devnet_tx_cu_max_single": 15301,
+   "litesvm_worst_tx_cu": 11780,
+   "limit": 23000
+  },
+  {
+   "shape": "ata_create_idempotent",
+   "n": 2,
+   "n_battle_1": 1,
+   "n_battle_2": 1,
+   "devnet_cu_min": 4338,
+   "devnet_cu_max": 4338,
+   "devnet_tx_cu_max_single": null,
+   "litesvm_worst_tx_cu": null,
+   "limit": null
+  },
+  {
+   "shape": "battle_withdraw_fee",
+   "n": 2,
+   "n_battle_1": 1,
+   "n_battle_2": 1,
+   "devnet_cu_min": 9491,
+   "devnet_cu_max": 9491,
+   "devnet_tx_cu_max_single": 9791,
+   "litesvm_worst_tx_cu": 9792,
+   "limit": 20000
+  }
+ ]
+}

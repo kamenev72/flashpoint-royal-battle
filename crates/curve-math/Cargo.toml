@@ -1,0 +1,14 @@
+[package]
+name = "curve-math"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+# Frozen v13 kernel and U256 claim arithmetic; uint 0.9.5 is MIT/Apache-2.0.
+uint = { version = "=0.9.5", default-features = false }
+
+[dev-dependencies]
+# Fixed-seed-count property tests for money boundaries; proptest 1.10 is MIT/Apache-2.0.
+proptest = "=1.10.0"

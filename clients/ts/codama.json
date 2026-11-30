@@ -1,0 +1,12 @@
+{
+  "idlSha256": "ff9a42d1146f817989517c53d69787bd2ed73660c07211d7c58e5e50e20cecb9",
+  "inventory": {"instructions": 26, "accounts": 8, "events": 18, "types": 34},
+  "anchorVersion": "1.1.2",
+  "eventCpiDomain": "anchor:event",
+  "renderer": {
+    "kitImportStrategy": "rootOnly",
+    "importExtension": "js",
+    "syncPackageJson": false,
+    "formatCode": false
+  }
+}

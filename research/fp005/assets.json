@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "plan": "FP-005",
+  "assets": [
+    {
+      "path": "apps/web/public/memes/comeback.svg",
+      "kind": "original_local_svg",
+      "description": "Folded football receipt, hand-coded pitch and ball, equalizer YES stamp",
+      "creator": "Flashpoint CP5 implementation",
+      "source": "Original vector paths written locally for this project",
+      "rights": "Project-owned original artwork; no copied media, logos, character or downloaded font",
+      "dimensions": {
+        "width": 360,
+        "height": 640
+      },
+      "context_admission": "SDK-admitted native completed equalizer position; selected YES and winning YES",
+      "financial_tier": "ordinary; rarity unavailable; Dumb disabled",
+      "evidence_class": "simulated",
+      "realized_users": 0,
+      "visual_acceptance": "browser screenshots 360/1440 reviewed 2026-11-14 after the paper-edge fix (FP-059 step 1); operator review pending",
+      "sha256": "63e91f75232b2bb713be212dae024a8b6982c855a914a4ed5e58aeed5fad3983"
+    }
+  ]
+}

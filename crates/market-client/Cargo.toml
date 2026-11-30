@@ -1,0 +1,42 @@
+[package]
+name = "market-client"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = []
+host-tx = [
+    "dep:base64",
+    "dep:bincode",
+    "dep:solana-compute-budget-interface",
+    "dep:solana-hash",
+    "dep:solana-instruction",
+    "dep:solana-message",
+    "dep:solana-packet",
+    "dep:solana-signature",
+    "dep:solana-signer",
+    "dep:solana-transaction",
+]
+
+[dependencies]
+anchor-lang = "=1.1.2"
+flashpoint_market = { path = "../../programs/market", features = ["no-entrypoint"] }
+base64 = { version = "=0.22.1", optional = true }
+bincode = { version = "=1.3.3", optional = true }
+solana-compute-budget-interface = { version = "=3.0.0", optional = true }
+solana-hash = { version = "=3.1.0", optional = true }
+solana-instruction = { version = "=3.4.0", optional = true }
+solana-message = { version = "=3.1.0", optional = true }
+solana-packet = { version = "=3.0.0", optional = true }
+solana-signature = { version = "=3.4.1", optional = true }
+solana-signer = { version = "=3.0.1", optional = true }
+solana-transaction = { version = "=3.1.0", features = ["verify"], optional = true }
+
+[dev-dependencies]
+solana-keypair = "=3.1.2"
+
+[[test]]
+name = "transaction_builder"
+required-features = ["host-tx"]

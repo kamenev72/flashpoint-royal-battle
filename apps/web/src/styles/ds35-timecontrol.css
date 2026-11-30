@@ -1,0 +1,189 @@
+/* DS3.5 layout: MODEL replay ([data-time-control]) and, since FP-060 step 3, the real-data market screen ([data-live-layout]); MODEL-only rules keep [data-time-control]. */
+.market-screen:is([data-time-control],[data-live-layout]) .market-grid.hub-markets {grid-template-areas:"sb" "scr" "q" "side" "ch" "tl" "tabs" "rules";gap:var(--ds-space-3);}
+.market-screen:is([data-time-control],[data-live-layout]) .market-area-scrubber {grid-area:scr;min-inline-size:0;}
+/* Reserve the MODEL script's four-row capacity from kickoff; births reveal lanes, not layout height. */
+.market-screen[data-time-control] .ds35-scrub-track {min-block-size:calc(3.5rem + 4 * var(--scr-row));}
+.market-screen:is([data-time-control],[data-live-layout]) .market-area-scoreboard {padding:0;min-block-size:var(--ds-tc-scoreboard);}
+.market-screen:is([data-time-control],[data-live-layout]) .market-area-side.hub-purchase {gap:var(--ds-space-3);}
+.market-screen:is([data-time-control],[data-live-layout]) .market-area-chart {min-block-size:var(--ds-tc-chart-min);}
+.market-screen:is([data-time-control],[data-live-layout]) .market-question {padding:0;}
+.market-screen:is([data-time-control],[data-live-layout]) .market-question h1 {font-size:clamp(1.75rem,2.1vw,2.25rem);line-height:var(--ds-lh-display);margin-block:0 var(--ds-space-1);}
+.market-screen:is([data-time-control],[data-live-layout]) .market-question-origin {font-size:var(--ds-fs-micro);margin-block:0 var(--ds-space-1);}
+.market-screen:is([data-time-control],[data-live-layout]) .market-question-meta {gap:var(--ds-space-2);font-size:var(--ds-fs-micro);}
+.market-screen:is([data-time-control],[data-live-layout]) .market-question-state {font-size:var(--ds-fs-micro);margin-block:var(--ds-space-1) 0;}
+.market-screen:is([data-time-control],[data-live-layout]) .market-chart-top {min-block-size:var(--ds-target);margin-block-end:var(--ds-space-2);gap:var(--ds-space-2) var(--ds-space-3);}
+.market-screen:is([data-time-control],[data-live-layout]) .trade-panel {position:static;}
+.market-screen:is([data-time-control],[data-live-layout]) .market-area-position {min-inline-size:0;}
+.ds35-scoreboard-row {display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-3);min-inline-size:0;}
+.ds35-model-label {max-inline-size:var(--ds-tc-model-label-width);font:500 var(--ds-fs-micro)/var(--ds-lh-body) var(--ds-font-mono);color:var(--ds-text-2);}
+.ds35-scoreboard-teams {display:flex;align-items:center;justify-content:center;gap:var(--ds-space-3);min-inline-size:0;}
+.ds35-team {display:inline-flex;align-items:center;gap:var(--ds-space-2);font:600 var(--ds-fs-body-sm)/var(--ds-lh-body) var(--ds-font-body);}
+.ds35-team svg {inline-size:var(--ds-space-6);block-size:var(--ds-space-6);flex:none;}
+.ds35-score {position:relative;order:0;min-inline-size:var(--ds-space-16);text-align:center;}
+.ds35-score .featured-score-number {display:block;font:italic 800 var(--ds-tc-score-size)/var(--ds-lh-display) var(--ds-font-display);white-space:nowrap;}
+.ds35-team:last-of-type {order:1;}
+.ds35-match-clock {flex:none;}
+.ds35-match-clock .match-clock-plate {min-block-size:var(--ds-target);padding:0 var(--ds-space-2);gap:var(--ds-space-1) var(--ds-space-2);}
+.ds35-chips-row {display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-space-2);min-inline-size:0;}
+.ds35-chips-row .ds35-follow {flex:none;gap:var(--ds-space-2);min-block-size:max(44px,1.5rem);min-inline-size:0;padding:0 var(--ds-space-3);font-size:var(--ds-fs-label);white-space:normal;}
+.ds35-follow[aria-pressed=true] {border-color:var(--ds-control-border);}
+.ds35-market-chips {display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-space-2);min-inline-size:0;flex:1 1 20rem;}
+.ds35-chips-row .ds35-market-chip,.ds35-chips-row .ds35-settled-toggle {display:inline-flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--ds-space-2);flex:none;max-inline-size:100%;min-block-size:max(44px,1.5rem);min-inline-size:0;padding:var(--ds-space-1) var(--ds-space-3);border-width:var(--ds-border-1);font-size:var(--ds-fs-label);line-height:1.2;white-space:normal;}
+.ds35-chips-row .ds35-market-chip[aria-current=true] {border-color:var(--ds-text);background:var(--ds-raised);box-shadow:inset 0 -.125rem 0 var(--ds-lava);}
+.ds35-chips-row .ds35-market-chip[data-state=settled]:not([aria-current=true]) {color:var(--ds-text-2);}
+.ds35-chip-label {overflow:hidden;text-overflow:ellipsis;}
+.ds35-market-chip small {font:500 var(--ds-fs-micro)/1 var(--ds-font-mono);color:var(--ds-text-2);}
+.ds35-chip-main {padding:.125rem var(--ds-space-1);border-radius:var(--ds-radius-1);background:var(--ds-lava);color:var(--ds-ink);font:700 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.08em;text-transform:uppercase;}
+.ds35-chip-position {padding:.125rem var(--ds-space-1);border:var(--ds-border-1) solid var(--ds-divider);border-radius:var(--ds-radius-1);font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);color:var(--ds-text-2);}
+.ds35-chips-row .ds35-settled-toggle {border-style:dashed;color:var(--ds-text-2);}
+.ds35-chips-pill {display:flex;align-items:center;justify-content:flex-end;flex:0 1 auto;min-inline-size:0;}
+/* Operator 2026-10-14 round 2: question block is two lines (title, then origin + meta on one line); the NEW cue sits right on the title line. */
+.market-screen:is([data-time-control],[data-live-layout]) .ds35-question-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:var(--ds-space-1) var(--ds-space-3);}
+.market-screen:is([data-time-control],[data-live-layout]) .ds35-question-row .market-question {display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--ds-space-3);min-inline-size:0;}
+.market-screen:is([data-time-control],[data-live-layout]) .ds35-question-row .market-question h1 {order:0;flex:1 1 100%;min-inline-size:0;}
+.market-screen:is([data-time-control],[data-live-layout]) .ds35-question-row .market-question-origin {order:1;margin:0;}
+.market-screen:is([data-time-control],[data-live-layout]) .ds35-question-row .market-question-meta {order:2;min-inline-size:0;}
+.market-screen:is([data-time-control],[data-live-layout]) .ds35-question-row .market-question-facts {margin:0;}
+.market-screen:is([data-time-control],[data-live-layout]) .ds35-question-row .market-question-state {order:3;flex:1 1 100%;}
+.ds35-question-cue {display:flex;justify-content:flex-end;min-inline-size:0;}
+.ds35-question-cue .ds35-new-market {min-block-size:max(44px,1.5rem);min-inline-size:0;max-inline-size:100%;padding:var(--ds-space-1) var(--ds-space-3);border-color:var(--ds-lava);color:var(--ds-lava-soft);font-size:var(--ds-fs-label);line-height:1.2;white-space:normal;overflow-wrap:anywhere;animation:ds35-new-market-cue var(--ds-dur-build) var(--ds-ease-out) 2;}
+/* Operator 2026-10-14 round 2: Follow is a compact switch at the right end of the chart legend row; lava track when on. */
+.market-screen[data-time-control] .ds35-chart-area {position:relative;}
+.market-screen[data-time-control] .ds35-chart-area .market-chart-top {padding-inline-end:12rem;}
+.ds35-follow-slot {position:absolute;inset-block-start:0;inset-inline-end:0;display:flex;align-items:center;block-size:var(--ds-target);}
+.ds35-follow-switch {display:inline-flex;align-items:center;gap:var(--ds-space-2);min-block-size:max(44px,1.5rem);padding:0 var(--ds-space-1);background:transparent;border:0;border-radius:var(--ds-radius-1);color:var(--ds-text-2);font:600 var(--ds-fs-label)/1.2 var(--ds-font-body);white-space:normal;cursor:pointer;}
+.ds35-follow-switch[aria-checked=true] {color:var(--ds-text);}
+.ds35-follow-switch:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+.ds35-follow-switch:disabled {opacity:.5;cursor:not-allowed;}
+.ds35-follow-track {position:relative;flex:none;inline-size:2.25rem;block-size:1.25rem;border:var(--ds-border-1) solid var(--ds-control-border);border-radius:var(--ds-radius-pill);background:var(--ds-raised);transition:background-color var(--ds-dur-state) var(--ds-ease-out),border-color var(--ds-dur-state) var(--ds-ease-out);}
+.ds35-follow-thumb {position:absolute;inset-block-start:50%;inset-inline-start:.125rem;inline-size:.875rem;block-size:.875rem;border-radius:var(--ds-radius-pill);background:var(--ds-text-2);transform:translate(0,-50%);transition:transform var(--ds-dur-state) var(--ds-ease-out),background-color var(--ds-dur-state) var(--ds-ease-out);}
+.ds35-follow-switch[aria-checked=true] .ds35-follow-track {border-color:var(--ds-lava);background:var(--ds-lava);}
+.ds35-follow-switch[aria-checked=true] .ds35-follow-thumb {background:var(--ds-ink);transform:translate(1rem,-50%);}
+.market-screen:is([data-time-control],[data-live-layout]) .market-in-match {gap:var(--ds-space-2);padding-block-start:var(--ds-space-3);}
+.ds35-mm-list {display:flex;flex-direction:column;gap:var(--ds-space-1);margin:0;padding:0;list-style:none;}
+.ds35-mm-row {position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--ds-space-1) var(--ds-space-3);min-block-size:2.75rem;padding:var(--ds-space-1) var(--ds-space-3) calc(var(--ds-space-1) + .25rem);background:var(--ds-panel);border:var(--ds-border-1) solid var(--ds-divider);overflow:hidden;}
+.ds35-mm-row[aria-current=true] {border-color:var(--ds-control-border);}
+.ds35-mm-row[data-main] {border-inline-start:.1875rem solid var(--ds-lava);}
+.ds35-mm-head {display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-space-1) var(--ds-space-2);min-inline-size:0;}
+.ds35-mm-pill {flex:none;align-self:center;padding:.1875rem var(--ds-space-2);border:var(--ds-border-1) solid var(--ds-control-border);border-radius:var(--ds-radius-2);font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-text-strong-2);}
+.ds35-mm-pill[data-status=open] {border-color:var(--ds-lava);color:var(--ds-lava-soft);}
+.ds35-mm-pill[data-status=settled],.ds35-mm-pill[data-status=void] {color:var(--ds-text-3);}
+.ds35-mm-main {flex:none;align-self:center;padding:.1875rem var(--ds-space-1);border-radius:var(--ds-radius-1);background:var(--ds-lava);color:var(--ds-ink);font:700 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.08em;text-transform:uppercase;}
+.ds35-mm-q {display:inline-flex;align-items:center;flex:0 1 auto;min-inline-size:max(44px,1.5rem);min-block-size:max(44px,1.5rem);font:600 var(--ds-fs-body-sm)/1.25 var(--ds-font-body);color:var(--ds-text);text-decoration:none;overflow-wrap:anywhere;}
+.ds35-mm-q:hover {text-decoration:underline;}
+.ds35-mm-q:focus-visible,.ds35-mm-out:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+.ds35-mm-birth {flex:none;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;font:500 var(--ds-fs-micro)/1.2 var(--ds-font-mono);color:var(--ds-text-3);}
+.ds35-mm-outcomes {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--ds-space-1) var(--ds-space-2);}
+.ds35-mm-legend {font:500 var(--ds-fs-micro)/1 var(--ds-font-mono);color:var(--ds-text-3);white-space:nowrap;}
+.ds35-mm-out {display:inline-flex;align-items:center;gap:var(--ds-space-2);min-block-size:max(44px,1.5rem);padding:0 var(--ds-space-2) 0 var(--ds-space-3);background:var(--ds-raised);border:var(--ds-border-1) solid var(--ds-divider);border-radius:var(--ds-radius-1);box-shadow:inset .1875rem 0 0 var(--outcome-color,var(--ds-text-3));color:var(--ds-text);font:600 var(--ds-fs-label)/1.2 var(--ds-font-body);text-decoration:none;white-space:normal;overflow-wrap:anywhere;}
+.ds35-mm-out i {flex:none;inline-size:.5rem;block-size:.5rem;border-radius:var(--ds-radius-pill);background:var(--outcome-color,var(--ds-text-3));}
+.ds35-mm-out b {font:700 var(--ds-fs-label)/1 var(--ds-font-mono);font-variant-numeric:tabular-nums;}
+.ds35-mm-out small {font:500 var(--ds-fs-micro)/1 var(--ds-font-mono);color:var(--ds-text-2);}
+.ds35-mm-out[href]:hover {border-color:var(--outcome-color,var(--ds-control-border));background:var(--ds-raised-hover);}
+.ds35-mm-out:not([href]) {opacity:.7;}
+.ds35-mm-result {display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:var(--ds-space-2) var(--ds-space-3);margin:0;font:600 var(--ds-fs-label)/1.2 var(--ds-font-body);}
+.ds35-mm-won {color:var(--outcome-color,var(--ds-text-2));}
+.ds35-mm-you {font:600 var(--ds-fs-label)/1.2 var(--ds-font-mono);font-variant-numeric:tabular-nums;color:var(--ds-text-2);white-space:nowrap;}
+.ds35-mm-you[data-tone=pos] {color:var(--ds-positive);}
+.ds35-mm-you[data-tone=neg] {color:var(--ds-negative);}
+.ds35-mm-split {position:absolute;inset-inline:0;inset-block-end:0;display:flex;block-size:.25rem;background:var(--ds-divider);}
+.ds35-mm-split>span {block-size:100%;background:var(--outcome-color,var(--ds-text-3));}
+.ds35-mm-split>[data-outcome-role=b],.ds35-mm-split>[data-outcome-role=no] {background-image:repeating-linear-gradient(90deg,transparent 0 .25rem,var(--ds-panel) .25rem .3125rem);}
+.ds35-mm-split>[data-outcome-role=c] {background-image:repeating-linear-gradient(135deg,transparent 0 .25rem,var(--ds-panel) .25rem .3125rem);}
+.ds35-mm-split>[data-outcome-role=d] {background-image:repeating-linear-gradient(45deg,transparent 0 .25rem,var(--ds-panel) .25rem .3125rem);}
+.ds35-mm-split::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(25% - .5px),var(--ds-panel) calc(25% - .5px),var(--ds-panel) calc(25% + .5px),transparent calc(25% + .5px),transparent calc(50% - .5px),var(--ds-panel) calc(50% - .5px),var(--ds-panel) calc(50% + .5px),transparent calc(50% + .5px),transparent calc(75% - .5px),var(--ds-panel) calc(75% - .5px),var(--ds-panel) calc(75% + .5px),transparent calc(75% + .5px));}
+@media (max-width:47.999rem) {
+ .ds35-mm-row {grid-template-columns:minmax(0,1fr);}
+ .market-screen:is([data-time-control],[data-live-layout]) .ds35-question-row {grid-template-columns:minmax(0,1fr);}
+ .ds35-question-cue {justify-content:flex-start;}
+ .market-screen[data-time-control] .ds35-chart-area {display:flex;flex-direction:column;}
+ .market-screen[data-time-control] .ds35-chart-area .market-chart-top {padding-inline-end:0;}
+ .ds35-follow-slot {position:static;order:-1;justify-content:flex-end;block-size:auto;}
+ .ds35-mm-outcomes,.ds35-mm-result {justify-content:flex-start;}
+}
+.ds35-no-markets,.ds35-empty-chart {color:var(--ds-text-2);font-size:var(--ds-fs-body-sm);}
+.ds35-empty-chart {display:grid;place-items:center;min-block-size:var(--ds-tc-chart-min);margin:0;}
+@keyframes ds35-new-market-cue {0%,100% {opacity:1;}50% {opacity:.65;}}
+@media (min-width:64rem) {
+ .market-screen:is([data-time-control],[data-live-layout]) .market-grid.hub-markets {grid-template-columns:minmax(0,1fr) min(var(--ds-ticket-w),42%);grid-template-areas:"sb side" "scr side" "q side" "ch side" "tl side" "tabs side" "rules .";grid-template-rows:var(--ds-tc-scoreboard) minmax(var(--ds-tc-scrubber),max-content) minmax(var(--ds-space-12),auto) auto auto auto 1fr;column-gap:var(--ds-space-5);}
+ .market-screen:is([data-time-control],[data-live-layout]) .market-area-chart {block-size:clamp(var(--ds-tc-chart-min),calc(100dvh - var(--ds-tc-chart-clearance)),var(--ds-tc-chart-max));min-block-size:0;}
+ .market-screen:is([data-time-control],[data-live-layout]) .market-chart {min-block-size:0;}
+ .market-screen:is([data-time-control],[data-live-layout]) .market-chart .market-chart-plot {flex:1 1 auto;min-height:0;min-block-size:0;}
+ .market-screen:is([data-time-control],[data-live-layout]) .market-area-ticket {--ds33-ticket-max:none;}
+ .market-screen:is([data-time-control],[data-live-layout]) .market-area-ticket .trade-panel {max-block-size:var(--ds33-ticket-max);}
+ .market-screen:is([data-time-control],[data-live-layout]) .market-area-position {min-block-size:var(--ds-tc-position);}
+ /* Operator 2026-10-14 round 4: the card grows with its content (the old max-block-size cap let the buys table spill out of the panel). */
+ .market-screen[data-time-control] .your-position[data-model] {max-block-size:none;block-size:auto;overflow:visible;}
+}
+@media (max-width:63.999rem) {
+ .ds35-scoreboard-row {flex-wrap:wrap;}
+ .ds35-model-label {max-inline-size:none;flex-basis:100%;}
+ .ds35-scoreboard-teams {flex:1 1 auto;}
+ .ds35-market-chips {order:2;flex-basis:100%;}
+}
+@media (max-width:30rem) {
+ .market-screen[data-time-control] .ds35-scoreboard-teams {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 100%;}
+ .market-screen[data-time-control] .ds35-score {grid-column:1/-1;grid-row:1;min-inline-size:0;}
+ .market-screen[data-time-control] .ds35-team {min-inline-size:0;flex-wrap:wrap;overflow-wrap:anywhere;}
+ .market-screen[data-time-control] .ds35-team:first-child {grid-column:1;grid-row:2;justify-content:flex-end;text-align:end;}
+ .market-screen[data-time-control] .ds35-team:last-of-type {grid-column:2;grid-row:2;justify-content:flex-start;text-align:start;}
+ .market-screen[data-time-control] .ds35-match-clock {flex:1 1 100%;display:flex;justify-content:center;}
+}
+@media (prefers-reduced-motion:reduce) {.ds35-new-market {animation:none;}.ds35-follow-track,.ds35-follow-thumb {transition:none;}}
+
+/* MVP-DEMO: the epoch "Round N" reads as noise in the MODEL replay (it increments after a VAR pause). */
+.market-screen[data-time-control] .market-round{display:none}
+
+/* MVP-DEMO round 2: the shorter MODEL plot no longer reserves the tall chart slot. */
+.market-screen[data-time-control] .market-area-chart{block-size:auto}
+/* MVP-DEMO round 2: the compact question block reads left-aligned under the timeline with a little air. */
+.market-screen:is([data-time-control],[data-live-layout]) .ds35-question-row .market-question{align-items:flex-start;text-align:start;padding-block-start:.5rem}
+.market-screen:is([data-time-control],[data-live-layout]) .ds35-question-row{align-items:center}
+/* MVP-DEMO round 4: market-row outcome markers use the same shapes as the ticket and chart (● a/yes, ■ b/no, ▲ c, ◆ d neutral). */
+.market-screen:is([data-time-control],[data-live-layout]) .ds35-mm-out[data-outcome-role=b] i,.market-screen:is([data-time-control],[data-live-layout]) .ds35-mm-out[data-outcome-role=no] i {border-radius:.0625rem;}
+.market-screen:is([data-time-control],[data-live-layout]) .ds35-mm-out[data-outcome-role=c] i {border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);}
+.market-screen:is([data-time-control],[data-live-layout]) .ds35-mm-out[data-outcome-role=d] i {border-radius:.0625rem;transform:rotate(45deg) scale(.85);}
+
+/* FP-060 step 3: real-data scoreboard row. The context caption sits where MODEL shows its label; the score keeps the
+   source as-of line under it; teams flank the score symmetrically. Existing tokens only. */
+.market-screen[data-live-layout] .market-area-scoreboard {align-items:start;padding-block:var(--ds-space-2);min-block-size:0;}
+.ds35-live-context {display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-space-1) var(--ds-space-2);max-inline-size:var(--ds-tc-model-label-width);min-inline-size:0;}
+.ds35-live-context .market-context-caption,.ds35-live-context .match-caption,.ds35-live-context .match-date {margin:0;font:500 var(--ds-fs-micro)/var(--ds-lh-body) var(--ds-font-mono);color:var(--ds-text-2);}
+.market-screen[data-live-layout] .ds35-scoreboard-teams {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);flex:1 1 auto;align-items:start;}
+.market-screen[data-live-layout] .ds35-live-status {grid-column:1/-1;min-inline-size:0;max-inline-size:100%;margin:var(--ds-space-1) auto 0;text-align:center;font:500 var(--ds-fs-micro)/1.4 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);text-transform:uppercase;color:var(--ds-text-2);}
+.market-screen[data-live-layout] .ds35-team {flex-wrap:wrap;min-block-size:var(--ds-target);min-inline-size:0;}
+.market-screen[data-live-layout] .ds35-team[data-side="0"] {justify-content:flex-end;text-align:end;}
+.market-screen[data-live-layout] .ds35-team[data-side="1"] {order:0;justify-content:flex-start;}
+.market-screen[data-live-layout] .ds35-team .team-name {min-inline-size:0;overflow-wrap:break-word;}
+.ds35-live-score {min-inline-size:var(--ds-space-16);text-align:center;}
+.ds35-live-score .ds3-score-stage {position:relative;}
+.ds35-live-score .ds3-score-value {display:flex;justify-content:center;gap:var(--ds-space-1);margin:0;font:italic 800 var(--ds-tc-score-size)/var(--ds-lh-display) var(--ds-font-display);white-space:nowrap;color:var(--ds-text);}
+.ds35-live-score .score-label {max-inline-size:28ch;margin:var(--ds-space-1) auto 0;font:500 var(--ds-fs-micro)/1.4 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);text-transform:uppercase;color:var(--ds-text-2);}
+.ds35-live-score .ds3-score-stage>p:only-child {margin:0;font-size:var(--ds-fs-micro);color:var(--ds-text-2);}
+.market-screen[data-live-layout] .ds35-match-clock .match-clock {align-items:flex-end;}
+.market-screen[data-live-layout] .ds35-match-clock .match-clock-indicators {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--ds-space-1) var(--ds-space-2);font:500 var(--ds-fs-micro)/1.3 var(--ds-font-mono);color:var(--ds-warning);}
+.market-screen[data-live-layout] .featured-match.market-scoreboard {background:none;overflow:visible;}
+.market-screen[data-live-layout] .featured-match.market-scoreboard::before,.market-screen[data-live-layout] .featured-match.market-scoreboard::after {content:none;}
+/* The read-only time bar has no transport column: the track takes the whole row. */
+.market-screen[data-live-layout] .ds35-scrub[data-readonly] .ds35-scrub-body {grid-template-columns:minmax(0,1fr);}
+.market-screen[data-live-layout] .ds35-scrub[data-readonly] .ds35-scrub-track {block-size:3rem;cursor:default;}
+@media (min-width:64rem) {
+ /* The real scoreboard carries the as-of line under the score, so its row grows; no source clock, no time bar row. */
+ .market-screen[data-live-layout] .market-grid.hub-markets {grid-template-rows:auto max-content minmax(var(--ds-space-12),auto) auto auto auto 1fr;}
+}
+@media (max-width:63.999rem) {
+ .ds35-live-context {max-inline-size:none;flex-basis:100%;}
+ .market-screen[data-live-layout] .ds35-scoreboard-teams {flex:1 1 100%;column-gap:var(--ds-space-2);}
+ .market-screen[data-live-layout] .ds35-match-clock {flex:1 1 100%;display:flex;justify-content:center;}
+ .market-screen[data-live-layout] .ds35-match-clock .match-clock {align-items:center;}
+ .ds35-live-score .score-label {max-inline-size:22ch;}
+ /* Teams keep at least their own width (flag + longest word); the as-of line under the score wraps instead. */
+ .market-screen[data-live-layout] .ds35-scoreboard-teams {grid-template-columns:minmax(min-content,1fr) minmax(0,max-content) minmax(min-content,1fr);}
+ .ds35-live-score {min-inline-size:0;}
+}
+.market-screen[data-live-layout] .ds35-scrub:is([data-state=live],[data-state=off]) .ds35-scrub-reason {color:var(--ds-text-2);}
+/* Without a plotted history (unavailable, loading) the chart slot keeps only its message; step 4 owns the chart. */
+.market-screen[data-live-layout] .market-area-chart:not(:has(svg)) {block-size:auto;}
+/* Real rows wrap their meta under the question when space or text size runs out (320 px, 200 % text). */
+.market-screen[data-live-layout] .ds35-mm-head {flex-wrap:wrap;}
+.market-screen[data-live-layout] .ds35-mm-birth {white-space:normal;}

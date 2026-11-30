@@ -1,0 +1,166 @@
+{
+  "schema": "fp005-scenario-map-v1",
+  "evidence_class": "model",
+  "n": 4,
+  "bindings": {
+    "match_id": "england-argentina-2026",
+    "manifest_sha256": "1793590b8a8462841f37b8e55dadcb58aa58696f8d700c3f870a213b8d8b2c89",
+    "fp_terms_sha256": "892104acc7d8b6cc922baff9eed5ae97fd0bb033d15a61641c8749e4705ea6a8",
+    "external_rules_sha256": "cfcf9c365df206c5256db298ffb5d56b9529878897400edc2c47621a1287883b"
+  },
+  "fp": {
+    "predicate": "Argentina reaches at least one valid tie after opening before H2 end",
+    "period": 2,
+    "side": 2,
+    "opening_score": [
+      1,
+      0
+    ],
+    "opening_seq": "6",
+    "original_action_id": "100",
+    "opening_clock_ms": "3300000",
+    "source": 7,
+    "fixture": "9223372036854775808",
+    "question_key": "7a854f3b258d62565c6abc5c76cae09c4d25f3a12576052471233906f282fcf5",
+    "outcomes": [
+      "YES",
+      "NO"
+    ],
+    "revision": "false original deficit premise -> VOID; other corrections re-evaluate valid post-opening history",
+    "settlement": "valid H2 witness plus actual program lifecycle finalized; no early payout",
+    "winner_no_shares": "VOID",
+    "cashback": "resolved valid referral only; VOID none",
+    "currency": "tUSDC6 model; not USD parity"
+  },
+  "external": {
+    "condition": "England wins regulation incl stoppage; extra time/shootout excluded",
+    "settlement_period": "regulation_90_plus_stoppage",
+    "currency": "UNKNOWN",
+    "size": "UNKNOWN",
+    "quote_asof": "UNKNOWN",
+    "source_url": "https://polymarket.com/sports/world-cup/fifwc-eng-arg-2026-07-15",
+    "accessed": "2026-10-02",
+    "cancellation": "NO if cancelled entirely with no make-up",
+    "postponement": "remains open until completed",
+    "revision": "post-resolution official revisions ignored",
+    "source_policy": "official event statistics; credible reporting consensus if no final statistics within2h",
+    "fixed_payout": "winning share1USD stated by Polymarket help; settlement asset and FX admission UNKNOWN",
+    "executable_price": "UNKNOWN",
+    "depth": "UNKNOWN",
+    "fill": "UNKNOWN"
+  },
+  "normal_paths": [
+    {
+      "id": "england_holds",
+      "score_path": [],
+      "E": "YES",
+      "F": "NO"
+    },
+    {
+      "id": "equalizer_then_england_retake",
+      "score_path": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "E": "YES",
+      "F": "YES"
+    },
+    {
+      "id": "draw_after_equalizer",
+      "score_path": [
+        [
+          1,
+          1
+        ]
+      ],
+      "E": "NO",
+      "F": "YES"
+    },
+    {
+      "id": "argentina_reversal",
+      "score_path": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "E": "NO",
+      "F": "YES"
+    }
+  ],
+  "broken_branches": [
+    {
+      "id": "fp_void",
+      "implication": "Gross refunded; external losing leg and network/rent can still lose; cashback cancelled."
+    },
+    {
+      "id": "external_cancel_no",
+      "implication": "External England-win NO; Flashpoint may VOID/refund. Normal coverage fails."
+    },
+    {
+      "id": "external_delayed",
+      "implication": "Settlement timing/capital lock differs; interim answer not cash."
+    },
+    {
+      "id": "unknown_end_witness",
+      "implication": "F answer may be known, but settle remains unavailable without valid witness and chain finality."
+    },
+    {
+      "id": "fp_only_filled",
+      "implication": "External quoted/model leg cannot cover actual FP loss."
+    },
+    {
+      "id": "external_only_filled",
+      "implication": "Unfilled FP leg cannot cover external loss."
+    },
+    {
+      "id": "revision_mismatch",
+      "implication": "Post-resolution revision policies differ; normal outcome coverage not universal."
+    },
+    {
+      "id": "prior_tie_not_future",
+      "implication": "Tie before opening never fulfils later equalizer."
+    },
+    {
+      "id": "birth_premise_removed",
+      "implication": "Corrected original deficit absent -> VOID, not YES/NO coverage."
+    },
+    {
+      "id": "winner_no_shares_void",
+      "implication": "Winning NO with zero shares -> VOID, not assumed RESOLVED zero."
+    },
+    {
+      "id": "fx_unknown",
+      "implication": "USD/tUSDC and collateral conversion unspecified; cannot add payouts as one currency."
+    }
+  ],
+  "rejected_pair": {
+    "E": "Argentina wins regulation",
+    "F": "Argentina equalizer H2",
+    "both_no_path": true,
+    "score_path": [],
+    "final_score": [
+      1,
+      0
+    ]
+  },
+  "ui": {
+    "order": [
+      "flashpoint_market",
+      "external_context"
+    ],
+    "combined_pnl": "model_only",
+    "external_action": "explicit_outbound_link_only",
+    "guaranteed_profit_badge": false
+  }
+}

@@ -1,0 +1,8 @@
+.env*
+.vercel
+.claude
+demo/SOURCE.sha256.txt
+tests
+build-demo.sh
+battle/SOURCE.sha256.txt
+build-battle.sh

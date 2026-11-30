@@ -1,0 +1,160 @@
+{
+  "battle_elf_sha256": "e0814208f4e0ac325f5913fd3ba26ed52aebdb76c5fb53d412530c876d51e6cf",
+  "evidence_class": "simulated",
+  "harness": "LiteSVM 0.12.0, fixed keys (fixed_key), scenarios in cu_profile_covers_every_instruction",
+  "join_entry_bump": {
+    "cu_at_highest_bump": 14260,
+    "cu_at_lowest_bump": 30729,
+    "highest_bump": 255,
+    "keys": 1862,
+    "lowest_bump": 244
+  },
+  "margin": "limit >= 1.25 * (worst measured CU + real_token_cu), rounded up to 1,000; battle_create_ata_idempotent: limit >= 1.25 * max(worst measured CU, real_ata_create_cu); a shape that searches a PDA bump: limit >= that real base + 16 tries of 1,500 CU per searched PDA",
+  "n": 1,
+  "probe_limit": 1400000,
+  "real_ata_create_cu": 20300,
+  "real_token_source": "crates/local-harness/tests/battle_localhost.rs: SPL Token calls of each instruction on Agave 3.1.10 solana-test-validator (the SPL Token program of its genesis), largest per shape, rounded up to 100",
+  "resolve_round_candidates": [
+    {
+      "cu": 42425,
+      "scenario": "counted bonus round, right picks only in the top cells: 448 occupied, first right cell 448"
+    },
+    {
+      "cu": 41465,
+      "scenario": "counted bonus round over all 512 occupied cells: first right cell 192, every lives-1 picker of the answer moves to lives 2"
+    },
+    {
+      "cu": 30572,
+      "scenario": "EveryoneWrong over 384 occupied cells: the scan passes all 512, 256 cells move"
+    }
+  ],
+  "rows": [
+    {
+      "cu": 11080,
+      "limit": 22000,
+      "real_token_cu": 6200,
+      "scenario": "one more ticket before the deadline",
+      "shape": "battle_add_tickets"
+    },
+    {
+      "cu": 4265,
+      "limit": 6000,
+      "real_token_cu": 0,
+      "scenario": "keeper, while joining",
+      "shape": "battle_cancel"
+    },
+    {
+      "cu": 11780,
+      "limit": 23000,
+      "real_token_cu": 6200,
+      "scenario": "entry 25 steps behind (24 rounds and halftime)",
+      "shape": "battle_claim_prize"
+    },
+    {
+      "cu": 4260,
+      "limit": 6000,
+      "real_token_cu": 0,
+      "scenario": "early close",
+      "shape": "battle_close_window"
+    },
+    {
+      "cu": 15224,
+      "limit": 45000,
+      "real_token_cu": 7300,
+      "scenario": "creates the player's associated token account",
+      "shape": "battle_create_ata_idempotent"
+    },
+    {
+      "cu": 26829,
+      "limit": 86000,
+      "real_token_cu": 4300,
+      "scenario": "battle and vault",
+      "shape": "battle_create_battle"
+    },
+    {
+      "cu": 4269,
+      "limit": 6000,
+      "real_token_cu": 0,
+      "scenario": "after 24 rounds",
+      "shape": "battle_end_match"
+    },
+    {
+      "cu": 1688,
+      "limit": 3000,
+      "real_token_cu": 0,
+      "scenario": "three survivors (four tickets) after 24 counted rounds",
+      "shape": "battle_finalize"
+    },
+    {
+      "cu": 4134,
+      "limit": 6000,
+      "real_token_cu": 0,
+      "scenario": "four crossing rounds open, 256 occupied cells",
+      "shape": "battle_halftime"
+    },
+    {
+      "cu": 23844,
+      "limit": 72000,
+      "real_token_cu": 0,
+      "scenario": "first init",
+      "shape": "battle_init_config"
+    },
+    {
+      "cu": 30729,
+      "limit": 63000,
+      "real_token_cu": 6200,
+      "scenario": "worst of 1862 entries (fixed keys)",
+      "shape": "battle_join"
+    },
+    {
+      "cu": 4423,
+      "limit": 6000,
+      "real_token_cu": 0,
+      "scenario": "up to four open rounds",
+      "shape": "battle_open_round"
+    },
+    {
+      "cu": 10881,
+      "limit": 22000,
+      "real_token_cu": 6200,
+      "scenario": "after a keeper cancel",
+      "shape": "battle_refund"
+    },
+    {
+      "cu": 42425,
+      "limit": 54000,
+      "real_token_cu": 0,
+      "scenario": "counted bonus round, right picks only in the top cells: 448 occupied, first right cell 448",
+      "shape": "battle_resolve_round"
+    },
+    {
+      "cu": 5336,
+      "limit": 7000,
+      "real_token_cu": 0,
+      "scenario": "hands the admin over",
+      "shape": "battle_set_config"
+    },
+    {
+      "cu": 1738,
+      "limit": 3000,
+      "real_token_cu": 0,
+      "scenario": "after the deadline",
+      "shape": "battle_start_battle"
+    },
+    {
+      "cu": 6603,
+      "limit": 9000,
+      "real_token_cu": 0,
+      "scenario": "entry 24 steps behind (23 rounds and halftime)",
+      "shape": "battle_submit_pick"
+    },
+    {
+      "cu": 9792,
+      "limit": 20000,
+      "real_token_cu": 6200,
+      "scenario": "fees of 24 counted rounds and dust",
+      "shape": "battle_withdraw_fee"
+    }
+  ],
+  "schema": 1
+}

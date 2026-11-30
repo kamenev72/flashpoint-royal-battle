@@ -1,0 +1,284 @@
+/* DS3.3 layout — owned by the FP-029 layout worker; tokens/rem only.
+   Header/app shell, market composition grid, scoreboard + match clock, market question, Rules.
+   Reference: ui-reference-20261013 screens/desktop/02,03 + prototype/fp.css (.hdr, .sb, .mkt, .qhead, .disc, mobile polish v1). */
+
+/* ── App shell ─────────────────────────────────────────────── */
+.shell-layout.app-shell {max-width:var(--ds-content-max);margin:0 auto;padding:0 var(--ds-space-8) var(--ds-space-8);}
+.shell-layout .app-header.shell-header {position:sticky;top:0;z-index:var(--ds-z-header);display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--ds-space-8);min-height:4rem;margin:0 calc(-1 * var(--ds-space-8)) var(--ds-space-6);padding:0 var(--ds-space-8);background:var(--ds-canvas);border:0;border-bottom:var(--ds-border-1) solid var(--ds-divider);border-radius:0;box-shadow:none;}
+.shell-layout .shell-header .brand {display:flex;align-items:center;flex:none;min-height:var(--ds-target);padding:0;text-decoration:none;letter-spacing:var(--ds-track-wordmark);}
+.shell-layout .shell-header .brand-lockup {gap:.6rem;}
+.shell-layout .shell-header .brand-mark {inline-size:2rem;block-size:2rem;}
+.shell-layout .shell-header .brand-wordmark {font:italic 800 1.625rem/1 var(--ds-font-display);letter-spacing:var(--ds-track-wordmark);color:var(--ds-text);}
+.shell-layout .app-header .shell-navigation {position:static;display:flex;flex-wrap:nowrap;align-self:stretch;align-items:stretch;gap:1.75rem;width:auto;margin:0;padding:0;background:transparent;border:0;box-shadow:none;}
+.shell-layout .app-header .shell-navigation a {position:relative;display:flex;align-items:center;min-height:var(--ds-target);min-width:var(--ds-target);padding:0;font:600 var(--ds-fs-label)/1.2 var(--ds-font-mono);letter-spacing:var(--ds-track-label);text-transform:uppercase;text-decoration:none;color:var(--ds-text-2);background:transparent;border:0;border-radius:0;box-shadow:none;transition:color var(--ds-dur-hover) var(--ds-ease-out);}
+.shell-layout .app-header .shell-navigation a:hover {color:var(--ds-text);background:transparent;}
+.shell-layout .app-header .shell-navigation a[aria-current=page] {color:var(--ds-text);background:transparent;box-shadow:none;}
+.shell-layout .app-header .shell-navigation a[aria-current=page]::after {content:"";position:absolute;inset:auto 0 0;block-size:.1875rem;background:var(--ds-lava);}
+.shell-layout .app-header .shell-navigation a:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+.shell-layout .shell-header .shell-tools {display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--ds-space-3);margin-inline-start:auto;min-width:0;}
+.shell-layout .shell-header .shell-network {display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .55rem;font:600 var(--ds-fs-micro)/1.2 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:var(--ds-text-2);background:var(--ds-band);border:var(--ds-border-1) solid var(--ds-divider);border-radius:var(--ds-radius-1);}
+.shell-network-dot {display:block;flex:none;inline-size:.375rem;block-size:.375rem;border-radius:var(--ds-radius-pill);background:var(--ds-warning);}
+.shell-layout .shell-header .shell-how-trigger {min-height:var(--ds-target);padding:0 var(--ds-space-1);font:600 var(--ds-fs-label)/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-2);background:transparent;border-color:transparent;}
+.shell-layout .shell-header .shell-how-trigger:hover {color:var(--ds-text);}
+.shell-layout .shell-header .shell-how-trigger svg {display:none;}
+.shell-layout .shell-header .wallet-slot {flex:none;min-width:0;max-inline-size:100%;margin:0;font:600 var(--ds-fs-label)/1.2 var(--ds-font-mono);letter-spacing:.1em;color:var(--ds-text);overflow-wrap:anywhere;}
+.shell-layout .shell-header .wallet-slot>span {display:flex;align-items:center;min-height:var(--ds-target);padding:0 var(--ds-space-4);border:var(--ds-border-2) solid var(--ds-control-border);border-radius:0;text-transform:uppercase;white-space:normal;overflow-wrap:anywhere;}
+.shell-layout {padding-top:0;}
+.shell-layout main {min-width:0;scroll-margin-top:5rem;}
+.shell-layout main :is(a,button,input,select,textarea,summary,[tabindex]) {scroll-margin-block:5.5rem 6rem;}
+.shell-layout .shell-footer {margin-top:var(--ds-space-12);padding-top:var(--ds-space-5);border-top:var(--ds-border-1) solid var(--ds-divider);color:var(--ds-text-3);font-size:var(--ds-fs-label);}
+.shell-layout .skip-link {display:inline-flex;align-items:center;min-height:var(--ds-target);}
+
+/* Onboarding: compact one-line strip (full explanation stays in the How it works dialog). */
+.shell-layout .how-it-works-strip {display:flex;align-items:center;flex-wrap:wrap;gap:0 var(--ds-space-4);margin:calc(-1 * var(--ds-space-4)) 0 var(--ds-space-3);padding:0;background:transparent;border:0;border-bottom:var(--ds-border-1) solid var(--ds-divider);border-radius:0;}
+.shell-layout .how-it-works-intro {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--ds-space-2);flex:1 1 20rem;min-width:0;}
+.shell-layout .how-it-works-intro p,.shell-layout .how-it-works-intro p+p {margin:0;font-size:var(--ds-fs-label);color:var(--ds-text-2);}
+.shell-layout .how-it-works-intro strong {font-weight:600;color:var(--ds-text);}
+.shell-layout .how-it-works-actions {gap:var(--ds-space-1);}
+.shell-layout .how-it-works-actions .ui-button {min-height:var(--ds-target);font:600 var(--ds-fs-label)/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;background:transparent;border-color:transparent;color:var(--ds-text-2);}
+.shell-layout .how-it-works-actions .ui-button:hover {color:var(--ds-text);background:var(--ds-raised-hover);}
+
+/* ── Market screen composition ─────────────────────────────── */
+.market-screen.live-hub {display:flex;flex-direction:column;gap:var(--ds-space-6);min-width:0;}
+.market-context-bar {display:flex;align-items:center;flex-wrap:wrap;gap:var(--ds-space-1) var(--ds-space-3);min-width:0;}
+.market-back {display:inline-flex;align-items:center;gap:.35rem;min-height:var(--ds-target);padding-inline-end:var(--ds-space-1);font:600 var(--ds-fs-label)/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ds-text-2);}
+.market-back:hover {color:var(--ds-text);}
+.market-back:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+.market-context-caption,.market-context-bar .match-caption,.market-context-bar .match-date {margin:0;font-size:var(--ds-fs-mono);color:var(--ds-text-3);}
+.market-context-badge {display:inline-flex;align-items:center;block-size:1.5rem;padding:0 var(--ds-space-2);border:var(--ds-border-1) solid var(--ds-control-border);border-radius:var(--ds-radius-2);background:var(--ds-band);font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.1em;color:var(--ds-text-strong-2);}
+
+/* Scoreboard on canvas: pitch lines only, no panel. */
+.market-screen .featured-match.market-scoreboard {position:relative;isolation:isolate;overflow:hidden;margin:0;padding:var(--ds-space-4) 0;text-align:center;border:0;border-radius:0;
+ background:linear-gradient(var(--ds-pitch-line),var(--ds-pitch-line)) center/var(--ds-border-2) 100% no-repeat,radial-gradient(circle at 50% 50%,transparent 4.25rem,var(--ds-pitch-line) 4.25rem,var(--ds-pitch-line) 4.375rem,transparent 4.375rem);}
+.market-screen .featured-match.market-scoreboard::before,.market-screen .featured-match.market-scoreboard::after {content:"";position:absolute;inset:20% auto 20% 0;z-index:-1;inline-size:11%;border:var(--ds-border-2) solid var(--ds-pitch-line);border-inline-start:0;border-radius:0;background:transparent;}
+.market-screen .featured-match.market-scoreboard::after {inset:20% 0 20% auto;border-inline-start:var(--ds-border-2) solid var(--ds-pitch-line);border-inline-end:0;}
+.market-screen .featured-match>* {position:relative;}
+.market-screen .featured-scoreboard {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"t0 score t1";align-items:center;column-gap:var(--ds-space-6);row-gap:var(--ds-space-2);margin:0;padding:0 var(--ds-space-8);}
+.market-screen .featured-team {display:flex;flex-direction:row;align-items:center;gap:.9rem;min-width:0;font:italic 800 clamp(1.375rem,2.4vw,2.25rem)/.95 var(--ds-font-display);text-transform:uppercase;letter-spacing:var(--ds-track-display);overflow-wrap:break-word;color:var(--ds-text);}
+.market-screen .featured-team--0 {grid-area:t0;justify-content:flex-end;text-align:end;}
+.market-screen .featured-team--1 {grid-area:t1;flex-direction:row-reverse;justify-content:flex-end;text-align:start;}
+.market-screen .team-name {min-width:0;}
+.market-screen .team-badge {display:inline-flex;flex:none;align-items:center;justify-content:center;inline-size:3rem;block-size:3rem;border-radius:var(--ds-radius-pill);background:var(--ds-raised);border:var(--ds-border-2) solid color-mix(in srgb,var(--ds-text) 15%,transparent);overflow:hidden;}
+.market-screen .team-badge svg {inline-size:1.75rem;block-size:1.75rem;}
+.market-screen .featured-score {grid-area:score;min-width:0;max-inline-size:100%;text-align:center;}
+.market-screen .featured-score .ds3-score-value {inline-size:2.1em;max-inline-size:100%;margin:0;font:italic 800 clamp(3.25rem,6vw,5rem)/.86 var(--ds-font-display);letter-spacing:var(--ds-track-display);color:var(--ds-lava);}
+.market-screen .featured-score .ds3-score-value>span:nth-child(2) {font-size:.8em;align-self:center;}
+.market-screen .featured-score .score-label {max-inline-size:28ch;margin:var(--ds-space-2) auto 0;font:500 var(--ds-fs-micro)/1.4 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);text-transform:uppercase;color:var(--ds-text-2);}
+.market-screen .featured-score>.ds3-score-stage>p:only-child {margin:0;font-size:var(--ds-fs-mono);color:var(--ds-text-2);}
+.market-screen .featured-clock {display:flex;justify-content:center;min-width:0;margin-top:var(--ds-space-3);}
+.market-screen .featured-score .score-label:not(:empty) {margin-top:var(--ds-space-2);}
+
+/* MatchClock: `58′ 2ND HALF` plate; qualifiers on their own micro line. */
+.match-clock {display:inline-flex;flex-direction:column;align-items:center;gap:var(--ds-space-1);min-width:0;padding:0;background:transparent;border:0;}
+.market-screen .featured-clock .match-clock {flex-direction:column;flex-wrap:nowrap;gap:var(--ds-space-1);padding:0;border:0;background:transparent;max-inline-size:100%;}
+/* Value style only on the minute (large, white); label style only on period/state words; all centred on one line. */
+.match-clock-plate {display:inline-flex;align-items:center;gap:.6rem;padding:.35rem .7rem;background:var(--ds-band);border:var(--ds-border-1) solid var(--ds-divider);line-height:1;}
+.match-clock-dot {display:block;align-self:center;flex:none;inline-size:.5rem;block-size:.5rem;border-radius:var(--ds-radius-pill);background:var(--ds-text-3);}
+.match-clock[data-state=live] .match-clock-dot {background:var(--ds-lava);animation:ds33-clock-pulse var(--ds-dur-draw) var(--ds-ease-inout) infinite;}
+.match-clock:is([data-state=replay],[data-state=stale]) .match-clock-dot {background:var(--ds-warning);}
+.match-clock[data-state=paused] .match-clock-dot {background:var(--ds-text-disabled);}
+.match-clock .match-clock-plate>.match-clock-value {display:inline-flex;align-items:center;font:600 1.5rem/1 var(--ds-font-mono);font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;color:var(--ds-text);}
+/* The prime is not in the mono face: a tuned span keeps the fallback glyph from growing the line box. */
+.match-clock .match-clock-value>.match-clock-prime {display:inline-block;align-self:flex-start;margin-inline-start:.04em;font:600 .9em/1 var(--ds-font-body);color:inherit;letter-spacing:0;text-transform:none;}
+.match-clock .match-clock-period {font:600 var(--ds-fs-micro)/1.25 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-2);}
+.match-clock .clock-live {font:600 var(--ds-fs-micro)/1.25 var(--ds-font-mono);letter-spacing:.1em;color:var(--ds-lava);}
+.match-clock .clock-live::before {display:none;}
+.match-clock .clock-replay {font:600 var(--ds-fs-micro)/1.25 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-warning);}
+.match-clock .match-clock-indicators {display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--ds-space-2);font:500 var(--ds-fs-micro)/1.4 var(--ds-font-mono);letter-spacing:var(--ds-track-micro);text-transform:uppercase;color:var(--ds-text-2);}
+.match-clock .match-clock-indicators>span,.match-clock .match-clock-indicators>.match-clock-age {max-width:none;font:inherit;color:inherit;}
+.match-clock .match-clock-indicators>span+span::before {content:"·";margin-inline-end:var(--ds-space-2);color:var(--ds-text-3);}
+.match-clock .match-clock-indicators .clock-paused {color:var(--ds-warning);}
+.match-clock[data-state=stale] .match-clock-indicators {color:var(--ds-warning);}
+@keyframes ds33-clock-pulse {0%,100% {opacity:1;} 50% {opacity:.35;}}
+@media (prefers-reduced-motion:reduce) {.match-clock[data-state=live] .match-clock-dot {animation:none;}}
+
+/* Grid: question → chart → In this match → tabs → Rules; ticket + Your position on the right. */
+.market-screen .market-grid.hub-markets {display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"ctx" "sb" "q" "side" "ch" "tl" "tabs" "rules";gap:var(--ds-space-4);align-items:start;min-width:0;}
+.market-area-context {grid-area:ctx;min-width:0;}
+.market-area-scoreboard {grid-area:sb;min-width:0;}
+.market-area-question {grid-area:q;min-width:0;}
+.market-screen .market-area-side.hub-purchase {grid-area:side;display:flex;flex-direction:column;gap:var(--ds-space-4);align-self:start;min-width:0;}
+.market-area-ticket {min-width:0;}
+.market-area-position {min-width:0;}
+.market-area-chart {grid-area:ch;min-width:0;}
+.market-area-match {grid-area:tl;min-width:0;}
+.market-area-tabs {grid-area:tabs;min-width:0;padding-top:var(--ds-space-5);border-top:var(--ds-border-1) solid var(--ds-divider);}
+.market-area-rules {grid-area:rules;min-width:0;}
+/* Desktop compact first screen (operator 13.10 ~04:25): the ticket column starts beside "← Live" and stays
+   reachable (sticky, its own scroll box) while the left column scrolls; Your position follows it, not sticky. */
+@media (min-width:64rem) {
+ .market-screen .market-grid.hub-markets {grid-template-columns:minmax(0,1fr) min(var(--ds-ticket-w),42%);grid-template-rows:auto auto auto auto auto auto 1fr;grid-template-areas:"ctx side" "sb side" "q side" "ch side" "tl side" "tabs side" "rules side";column-gap:var(--ds-space-6);row-gap:var(--ds-space-4);}
+ .market-screen .market-area-side.hub-purchase {align-self:start;}
+ /* Operator 13.10: no sticky ticket — ticket and Your position stay in normal flow (never overlap). The ticket's own
+    scroll box (ticket owner) is capped so its CTA footer is in view at scrollY=0 when the ticket is taller than the
+    viewport (ticket starts ≈7rem down: header + strip + gaps); the footer never leaves the ticket box. */
+ .market-screen .market-area-ticket {position:relative;--ds33-ticket-max:calc(100dvh - 8rem);}
+ .market-screen .market-area-ticket>.trade-panel {position:static;}
+ .market-area-chart {display:flex;flex-direction:column;min-block-size:clamp(14rem,calc(100dvh - 26rem),28rem);}
+ .market-area-chart>:is(.market-chart,.ds35-empty-chart) {flex:1 1 auto;}
+ .market-area-chart:has(.market-chart[data-expanded]) {height:auto;min-block-size:0;}
+}
+
+/* Question: lava mono origin label, the page's only h1, status/meta row with share tools. */
+.market-question {display:flex;flex-direction:column;gap:.6rem;min-width:0;margin:0;padding:0;background:transparent;border:0;}
+.market-question-origin {margin:0;font:600 var(--ds-fs-label)/1.2 var(--ds-font-mono);letter-spacing:var(--ds-track-label);text-transform:uppercase;color:var(--ds-lava);}
+.market-question h1 {margin:0;font:italic 800 var(--ds-fs-h1)/.98 var(--ds-font-display);letter-spacing:.005em;text-transform:uppercase;color:var(--ds-text);overflow-wrap:break-word;}
+.market-question-meta {display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-space-2) var(--ds-space-5);min-width:0;}
+.market-question .market-question-badge {display:inline-flex;align-items:center;gap:.4rem;block-size:1.5rem;padding:0 var(--ds-space-2);border-radius:var(--ds-radius-2);font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.market-question .market-question-badge[data-state=open] {background:transparent;border-color:var(--ds-lava);color:var(--ds-lava);}
+.market-question .market-question-archive {background:var(--ds-band);border-color:var(--ds-control-border);color:var(--ds-text-strong-2);}
+.market-question-facts {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--ds-space-2);min-width:0;margin:0;font-size:var(--ds-fs-body-sm);color:var(--ds-text-2);}
+.market-question-facts:empty {display:none;}
+.market-question-facts b {font-weight:600;color:var(--ds-text);font-variant-numeric:tabular-nums;}
+.market-question-facts>span+span::before {content:"·";margin-inline-end:var(--ds-space-2);}
+.market-question-facts .market-round {font:inherit;letter-spacing:normal;text-transform:none;color:var(--ds-text-3);margin:0;}
+.market-question-tools {display:flex;align-items:center;gap:var(--ds-space-1);margin-inline-start:auto;}
+.market-question-tools .market-share-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--ds-space-1);}
+.market-question-state {margin:0;font-size:var(--ds-fs-body-sm);color:var(--ds-text-strong-2);}
+.market-question-state[data-state=paused] {color:var(--ds-warning);}
+.market-question-state[data-state=void] {color:var(--ds-negative);}
+
+/* In this match: section on canvas with a hairline above. */
+.market-in-match {display:flex;flex-direction:column;gap:var(--ds-space-4);padding-top:var(--ds-space-5);border-top:var(--ds-border-1) solid var(--ds-divider);}
+.market-section-head {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--ds-space-1) var(--ds-space-3);}
+.market-section-head h2,.market-rules-section>h2 {margin:0;font:italic 800 var(--ds-fs-h3)/1.05 var(--ds-font-display);text-transform:uppercase;color:var(--ds-text);}
+.market-section-head p {margin:0;font-size:var(--ds-fs-mono);color:var(--ds-text-3);}
+.market-section-tools {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 var(--ds-space-4);min-width:0;}
+
+/* Rules: heading + hairline disclosure rows below the working UI. */
+.market-rules-section {display:flex;flex-direction:column;padding-top:var(--ds-space-5);border-top:var(--ds-border-1) solid var(--ds-divider);}
+.market-rules-section>h2 {margin-bottom:var(--ds-space-3);}
+.market-rules-section details {margin:0;padding:0;background:transparent;border:0;border-top:var(--ds-border-1) solid var(--ds-divider);border-radius:0;}
+.market-rules-section details:last-of-type {border-bottom:var(--ds-border-1) solid var(--ds-divider);}
+.market-rules-section summary {display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-3);min-height:3.25rem;padding:0;cursor:pointer;list-style:none;font:600 var(--ds-fs-label)/1.2 var(--ds-font-mono);letter-spacing:var(--ds-track-label);text-transform:uppercase;color:var(--ds-text);}
+.market-rules-section summary::-webkit-details-marker {display:none;}
+.market-rules-section summary::after {content:"+";flex:none;font:600 var(--ds-fs-body)/1 var(--ds-font-mono);color:var(--ds-text-2);}
+.market-rules-section details[open]>summary::after {content:"−";}
+.market-rules-section summary:hover {color:var(--ds-text);background:color-mix(in srgb,var(--ds-raised) 60%,transparent);}
+.market-rules-section summary:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+.market-rules-section details>:not(summary) {max-inline-size:52rem;margin:0 0 var(--ds-space-3);font-size:var(--ds-fs-body-sm);line-height:var(--ds-lh-body);color:var(--ds-text-strong-2);overflow-wrap:anywhere;}
+.market-rules-section details>:last-child:not(summary) {margin-bottom:var(--ds-space-5);}
+.market-rules-section details h3 {font:italic 700 var(--ds-fs-body)/1.2 var(--ds-font-display);text-transform:uppercase;color:var(--ds-text);}
+.market-rules-section dl {display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:var(--ds-space-1) var(--ds-space-4);}
+.market-rules-section dt {font:600 var(--ds-fs-micro)/1.4 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-2);}
+.market-rules-section dd {margin:0;overflow-wrap:anywhere;}
+
+/* ── Tablet (one column below 1024) and mobile polish v1 (≤720) ── */
+@media (max-width:63.99rem) {
+ /* A wrapped tablet header can exceed half the viewport at 200% text; let it scroll away instead of covering table actions. */
+ .shell-layout .app-header.shell-header {position:static;gap:var(--ds-space-5);}
+ .shell-layout .app-header .shell-navigation {gap:var(--ds-space-5);}
+}
+@media (max-width:45rem) {
+ .shell-layout.app-shell {padding:0 var(--ds-space-4) var(--ds-space-8);}
+ /* Mobile header (prototype .hdr ≤720 + .mnav): brand · how · wallet, then the section links; wraps at 200% text. */
+ .shell-layout .app-header.shell-header {position:static;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--ds-space-2);min-height:0;margin:0 calc(-1 * var(--ds-space-4)) var(--ds-space-4);padding:var(--ds-space-1) var(--ds-space-4) 0;}
+ .shell-layout .shell-header .brand {order:1;flex:1 1 auto;min-width:0;}
+ .shell-layout .shell-header .brand-mark {inline-size:1.5rem;block-size:1.5rem;}
+ .shell-layout .shell-header .brand-wordmark {font-size:1.25rem;}
+ .shell-layout .shell-header .shell-tools {display:contents;}
+ .shell-layout .shell-header .shell-how-trigger {order:2;inline-size:var(--ds-target);padding:0;justify-content:center;}
+ .shell-layout .shell-header .shell-how-trigger svg {display:block;inline-size:1.25rem;block-size:1.25rem;}
+ .shell-layout .shell-header .shell-how-trigger .ui-button-label>span {position:absolute;inline-size:var(--ds-border-1);block-size:var(--ds-border-1);overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+ .shell-layout .shell-header .wallet-slot {order:3;max-inline-size:100%;}
+ .shell-layout .shell-header .wallet-slot>span {padding:var(--ds-space-1) var(--ds-space-2);font-size:var(--ds-fs-micro);letter-spacing:.06em;white-space:normal;overflow-wrap:anywhere;}
+ .shell-layout .app-header .shell-navigation {order:4;flex:1 1 12rem;flex-wrap:wrap;column-gap:var(--ds-space-5);row-gap:0;min-width:0;}
+ .shell-layout .app-header .shell-navigation a {font-size:var(--ds-fs-micro);flex:none;}
+ .shell-layout .shell-header .shell-network {order:5;flex:0 1 auto;min-width:0;margin-block:var(--ds-space-1);padding:.25rem .4rem;font-size:var(--ds-fs-micro);white-space:normal;}
+ .shell-layout .how-it-works-strip {flex-wrap:wrap;align-items:flex-start;margin:0 0 var(--ds-space-3);}
+ .shell-layout .how-it-works-intro {flex:1 1 12rem;min-width:0;padding-top:var(--ds-space-2);overflow-wrap:anywhere;}
+ .shell-layout .how-it-works-actions {flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;min-width:0;max-inline-size:100%;margin-inline-start:auto;}
+ .shell-layout .how-it-works-actions .ui-button {max-inline-size:100%;letter-spacing:.06em;}
+ .shell-layout .how-it-works-intro p,.shell-layout .how-it-works-intro p+p {font-size:var(--ds-fs-micro);}
+ .shell-layout .how-it-works-actions .ui-button {padding-inline:var(--ds-space-2);}
+
+ .market-screen.live-hub {gap:var(--ds-space-5);}
+ .market-screen .featured-match.market-scoreboard {padding:var(--ds-space-3) 0;}
+ .market-screen .featured-match.market-scoreboard::before,.market-screen .featured-match.market-scoreboard::after {display:none;}
+ .market-screen .featured-scoreboard {column-gap:var(--ds-space-2);padding:0;}
+ .market-screen .featured-score {max-inline-size:min(11.5rem,40vw);}
+ .market-screen .featured-clock {margin-top:var(--ds-space-2);}
+ .market-screen .featured-team {flex-direction:column-reverse;justify-content:center;gap:.4rem;font-size:1.125rem;line-height:1;text-align:center;}
+ .market-screen .featured-team--0,.market-screen .featured-team--1 {flex-direction:column-reverse;justify-content:center;align-items:center;text-align:center;}
+ .market-screen .team-badge {inline-size:2.25rem;block-size:auto;max-inline-size:100%;aspect-ratio:1;}
+ .market-screen .featured-team {overflow-wrap:anywhere;max-inline-size:100%;}
+ .market-screen .team-badge svg {inline-size:1.25rem;block-size:1.25rem;}
+ .market-screen .featured-score .ds3-score-value {font-size:2.75rem;}
+ .match-clock .match-clock-period {display:none;}
+ .market-question h1 {font-size:1.875rem;}
+ .market-question-meta {gap:var(--ds-space-1) var(--ds-space-3);}
+ .market-question-meta>.market-question-badge {order:1;}
+ .market-question-tools {order:2;margin-block:calc(-1 * var(--ds-space-2));}
+ .market-question-facts {order:3;flex-basis:100%;font-size:var(--ds-fs-mono);}
+ .market-rules-section dl {grid-template-columns:minmax(0,1fr);}
+}
+
+/* MODEL fixture toolbar (e2e/fixtures/fp029-market.tsx only): labelled preview controls outside the product UI. */
+/* Fixture root: MODEL banner row on top with the preview controls right-aligned (≥45rem); on mobile they follow the page. */
+.fixture-market-root {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"banner tools" "app app";align-items:center;background:var(--ds-band);}
+.fixture-market-root>.fixture-evidence {grid-area:banner;}
+.fixture-market-root>.app-shell {grid-area:app;inline-size:100%;background:var(--ds-canvas);}
+.fixture-model-toolbar {grid-area:tools;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--ds-space-1) var(--ds-space-2);min-width:0;padding:var(--ds-space-1) var(--ds-space-4);}
+.fixture-model-toolbar button {min-height:2rem;position:relative;}
+.fixture-model-toolbar button::after {content:"";position:absolute;inset:-.375rem 0;}
+.fixture-model-toolbar .fixture-evidence {margin:0;}
+.fixture-model-toolbar button {min-height:var(--ds-target);padding:0 var(--ds-space-3);font:600 var(--ds-fs-micro)/1 var(--ds-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-lava-soft);background:transparent;border:var(--ds-border-1) dashed var(--ds-lava-soft);border-radius:var(--ds-radius-1);cursor:pointer;}
+.fixture-model-toolbar button:hover {color:var(--ds-text);background:var(--ds-raised-hover);}
+.fixture-model-toolbar button[aria-pressed=true] {color:var(--ds-ink);background:var(--ds-lava-soft);}
+.fixture-model-toolbar button:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+
+/* ── Compact first screen (operator 13.10 ~04:25; evidence/COMPACT-FIRST-SCREEN-20261013.md) ── */
+.shell-layout .app-header.shell-header {min-height:3.5rem;margin-bottom:var(--ds-space-3);}
+.shell-layout .shell-header .brand-mark {inline-size:1.75rem;block-size:1.75rem;}
+.shell-layout .shell-header .brand-wordmark {font-size:1.375rem;}
+.shell-layout .shell-header .wallet-slot>span {min-height:2.5rem;}
+/* Onboarding actions own their full hit boxes, including where the strip meets the header. */
+.shell-layout .how-it-works-strip {min-height:var(--ds-target);margin:calc(-1 * var(--ds-space-3)) 0 var(--ds-space-3);padding:0;}
+@media (min-width:45.0625rem) {.shell-layout .how-it-works-strip {flex-wrap:nowrap;}.shell-layout .how-it-works-intro {flex-wrap:nowrap;min-width:0;}.shell-layout .how-it-works-intro p {white-space:nowrap;}}
+@media (min-width:45.0625rem) and (max-width:64rem) {.shell-layout .how-it-works-strip,.shell-layout .how-it-works-intro {flex-wrap:wrap;}.shell-layout .how-it-works-intro p {white-space:normal;}}
+.shell-layout .how-it-works-intro p,.shell-layout .how-it-works-intro p+p {font-size:var(--ds-fs-micro);}
+.shell-layout .how-it-works-actions .ui-button {min-height:var(--ds-target);padding-block:0;}
+.market-context-bar {min-height:var(--ds-target);}
+.market-context-tools {margin-inline-start:auto;display:inline-flex;align-items:center;}
+/* Compact scoreboard (≤7.5rem): one row of teams + score, the clock plate and the single as-of line under it. */
+.market-screen .featured-match.market-scoreboard {padding:0;background:linear-gradient(var(--ds-pitch-line),var(--ds-pitch-line)) center/var(--ds-border-1) 100% no-repeat;}
+.market-screen .featured-match.market-scoreboard::before,.market-screen .featured-match.market-scoreboard::after {display:none;}
+.market-screen .featured-scoreboard {column-gap:var(--ds-space-5);padding:0;}
+.market-screen .featured-team {gap:.6rem;font-size:clamp(1.125rem,1.7vw,1.625rem);}
+.market-screen .team-badge {inline-size:2.25rem;block-size:2.25rem;}
+.market-screen .team-badge svg {inline-size:1.25rem;block-size:1.25rem;}
+.market-screen .featured-score .ds3-score-value {display:flex;align-items:baseline;justify-content:center;gap:.08em;inline-size:auto;min-inline-size:0;margin-inline:auto;white-space:nowrap;font-size:clamp(2.5rem,3.6vw,3.25rem);line-height:.9;}
+.market-screen .featured-score .ds3-score-value>span:nth-child(2) {font-size:.8em;}
+.market-screen .featured-clock {margin-top:var(--ds-space-1);}
+.market-screen .match-clock-plate {padding:.2rem .55rem;}
+.market-screen .match-clock .match-clock-plate>.match-clock-value {font-size:1.25rem;}
+.market-screen .featured-score .score-label {margin-top:var(--ds-space-1);}
+@media (min-width:64rem) {.market-screen .featured-score .score-label {max-inline-size:none;white-space:nowrap;}}
+.market-question h1 {font-size:clamp(1.625rem,2.2vw,2.25rem);}
+.market-question {gap:var(--ds-space-2);}
+@media (max-width:45rem) {
+ .market-screen .market-grid.hub-markets {gap:var(--ds-space-3);}
+ .market-screen .featured-team {font-size:1rem;}
+ .market-screen .featured-score .ds3-score-value {font-size:2.75rem;}
+}
+@media (max-width:45rem) {.fixture-market-root {grid-template-columns:minmax(0,1fr);grid-template-areas:"banner" "app" "tools";}.fixture-model-toolbar {justify-content:flex-start;margin:var(--ds-space-3) var(--ds-space-4);padding:var(--ds-space-2);border:var(--ds-border-1) dashed var(--ds-lava-soft);border-radius:var(--ds-radius-1);}.fixture-model-toolbar button {min-height:var(--ds-target);}}
+/* Pressed states (DS3.3: hover / focus-visible / pressed distinct). */
+.market-back:active,.shell-layout .app-header .shell-navigation a:active {color:var(--ds-lava-soft);}
+.shell-layout .shell-header .shell-how-trigger:active,.shell-layout .how-it-works-actions .ui-button:active {background:var(--ds-raised);color:var(--ds-text);}
+.market-rules-section summary:active {background:var(--ds-raised);}
+/* 200% text on narrow screens: the clock plate wraps instead of being clipped by the score stage. */
+.market-screen .match-clock-plate {flex-wrap:wrap;justify-content:center;row-gap:var(--ds-space-1);max-inline-size:100%;}
+/* ≤45rem: the single as-of line spans the whole scoreboard as one centred line under the three columns (text unchanged). */
+@media (max-width:45rem) {
+ .market-screen .featured-scoreboard {padding-bottom:2.5rem;}
+ .market-screen .featured-score .ds3-score-stage {overflow:visible;}
+ .market-screen .featured-score .ds3-score-stage>.score-label {position:absolute;top:100%;left:50%;transform:translateX(-50%);inline-size:calc(100vw - 2rem);max-inline-size:none;margin:var(--ds-space-2) 0 0;font-size:var(--ds-fs-micro);letter-spacing:.06em;text-align:center;text-wrap:balance;}
+ .market-context-tools {min-width:0;}
+ .market-context-tools .replay-goal-trigger {max-inline-size:100%;}
+}
+.market-question-info {display:inline-flex;align-items:center;justify-content:center;inline-size:var(--ds-target);block-size:var(--ds-target);margin:calc(-1 * var(--ds-space-3)) 0 calc(-1 * var(--ds-space-3)) var(--ds-space-1);padding:0;vertical-align:middle;color:var(--ds-text-2);background:transparent;border:0;border-radius:var(--ds-radius-1);cursor:help;}
+.market-question-info svg {inline-size:1rem;block-size:1rem;}
+.market-question-info:hover {color:var(--ds-text);background:var(--ds-raised-hover);}
+.market-question-info:active {background:var(--ds-raised);}
+.market-question-info:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+.market-rules-section details:not([open])>:not(summary) {display:none;}

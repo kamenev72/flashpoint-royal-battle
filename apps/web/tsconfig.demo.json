@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {"strict": true, "noFallthroughCasesInSwitch": true},
+  "include": ["e2e/fixtures/fp039-*.ts", "e2e/fixtures/fp039-*.tsx", "e2e/fp039-*.spec.ts", "vite.demo.config.ts", "playwright.demo.config.ts"]
+}

@@ -1,0 +1,1 @@
+{"evidence_class":"simulated","k":[2,3,8],"first_buy":[true,false],"referrer":[false,true],"negative_cases":["failed","missing","duplicate","foreign","truncated","wrong_parent","wrong_authority","wrong_schema","wrong_input","wrong_owner","wrong_poststate","stale_epoch","paused","expired","missing_funds","changed_message"]}

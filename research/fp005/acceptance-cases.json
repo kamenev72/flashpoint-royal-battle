@@ -1,0 +1,1178 @@
+{
+  "schema": "fp005-local-acceptance-cases-v1",
+  "scope": "local-rehearsal",
+  "evidence_class": "simulated",
+  "required_family_count": 12,
+  "operator_rehearsal_required": true,
+  "join_bindings": [
+    "candidate_code_digest",
+    "elf_digest",
+    "genesis",
+    "profile_digest",
+    "run_id",
+    "market_id",
+    "receipt_digests",
+    "index_snapshot_digest"
+  ],
+  "cases": [
+    {
+      "id": "replay_2026_date_prefix",
+      "requires": [
+        "new_admitted_2026_run",
+        "native_causal_prefix"
+      ],
+      "negative_controls": [
+        "old_date",
+        "future_label",
+        "duplicate_run"
+      ]
+    },
+    {
+      "id": "model_clock_ttl_once",
+      "requires": [
+        "actual_native_clock",
+        "opening_at_55_minutes",
+        "ttl_300_seconds",
+        "single_market_identity"
+      ],
+      "negative_controls": [
+        "future_model_row",
+        "expired_create",
+        "duplicate_market"
+      ]
+    },
+    {
+      "id": "quote_minshares_range",
+      "requires": [
+        "exact_native_quote",
+        "original_min_shares",
+        "actual_error_and_state_digests"
+      ],
+      "negative_controls": [
+        "stale_quote",
+        "min_shares_refusal",
+        "genuine_range_without_cpi_effect",
+        "funded_direct20_not_fake_range"
+      ]
+    },
+    {
+      "id": "real_sbf_buy_lifecycle_claim",
+      "requires": [
+        "genuine_sbf",
+        "finalized_bought",
+        "finalized_resolve",
+        "entitlement",
+        "finalized_claim",
+        "independent_spl_delta"
+      ],
+      "negative_controls": [
+        "claim_twice",
+        "nonfinalized_receipt",
+        "receipt_balance_mismatch"
+      ]
+    },
+    {
+      "id": "journal_unknown_reload",
+      "requires": [
+        "actual_browser_journal",
+        "lost_response_unknown",
+        "same_original_packet_and_lifetime",
+        "zero_second_signing_or_buy"
+      ],
+      "negative_controls": [
+        "new_lifetime_on_reload",
+        "replacement_packet",
+        "http_success_as_finality"
+      ]
+    },
+    {
+      "id": "source_fault_pause_restart",
+      "requires": [
+        "actual_source_fault",
+        "paused_financial_action",
+        "same_store_and_run_restart",
+        "preserved_history"
+      ],
+      "negative_controls": [
+        "fake_source_health",
+        "fabricated_winner",
+        "new_db_on_restart"
+      ]
+    },
+    {
+      "id": "direct_ingestion_version",
+      "requires": [
+        "native_direct_transaction_ingested",
+        "actual_supported_version_receipt"
+      ],
+      "negative_controls": [
+        "failed_cpi_as_money_event",
+        "unknown_version",
+        "missing_direct_receipt"
+      ]
+    },
+    {
+      "id": "indexer_completeness_rebuild",
+      "requires": [
+        "native_origin",
+        "all_required_streams",
+        "complete_pinned_snapshot",
+        "independent_rebuild_equality"
+      ],
+      "negative_controls": [
+        "missing_origin",
+        "incomplete_stream",
+        "missing_history",
+        "component_digest_mismatch"
+      ]
+    },
+    {
+      "id": "accounting_referral_void",
+      "requires": [
+        "native_conservation",
+        "exact_position_profit_and_roi",
+        "referral_separate",
+        "void_refund_accounting"
+      ],
+      "negative_controls": [
+        "missing_vault",
+        "wrong_bank",
+        "paid_entitlement_conflation",
+        "referral_as_position_profit"
+      ]
+    },
+    {
+      "id": "map_broken_branches",
+      "requires": [
+        "four_normal_model_paths",
+        "all_declared_broken_branches",
+        "external_unknown_labels"
+      ],
+      "negative_controls": [
+        "one_leg_only",
+        "changed_rules_or_time",
+        "unknown_fx",
+        "model_leg_in_actual_combined_pnl"
+      ]
+    },
+    {
+      "id": "contextual_export_privacy",
+      "requires": [
+        "same_finalized_position_snapshot",
+        "actual_downloaded_svg",
+        "explicit_opt_in",
+        "honest_native_yes_context"
+      ],
+      "negative_controls": [
+        "nonfinalized_or_incomplete_card",
+        "unknown_rarity_tier",
+        "winning_no_as_equalizer",
+        "consent_or_identity_leak"
+      ]
+    },
+    {
+      "id": "role_operator_intent",
+      "requires": [
+        "actual_authentication",
+        "native_role_binding",
+        "prepared_operator_intent",
+        "actual_role_wallet_signature"
+      ],
+      "negative_controls": [
+        "wrong_role_wallet",
+        "expired_auth",
+        "stale_intent_or_generation",
+        "profile_or_supply_drift"
+      ]
+    }
+  ],
+  "numeric_expectations": {
+    "schema": "fp005.numeric-frozen-inputs/v1",
+    "source_only": true,
+    "actual_native_n": 0,
+    "mapping": "R=Market.reserve_r; r/s/p=selected outcome; net=fee_ceil(gross).net; alpha=Market.alpha_q64",
+    "source_pins": [
+      {
+        "path": "research/v13/fixtures/alpha2_582.tsv",
+        "sha256": "36d659b4b1e513d1b265653c5f94cb69ed714a3ccb7251ab4fde444403537fd2"
+      },
+      {
+        "path": "research/v13/fixtures/stress_1746.tsv",
+        "sha256": "eef64b8f7931d5ceb0e22271578dd1921111db24cbec07667a07704f21a1ae4c"
+      },
+      {
+        "path": "research/v13/fixtures/quote_budget_1307.tsv",
+        "sha256": "77fd4f213e718a684049d869b759ac70c611e31293f5090bffab99e27c285bef"
+      },
+      {
+        "path": "crates/curve-math/src/core.rs",
+        "sha256": "4db2f440c1b8f5dae1221975a5a8a20a9f1036c35d58e416b654949e18aee88f"
+      },
+      {
+        "path": "research/v13/math_reference.py",
+        "sha256": "2ad99ab1da5de9f6837a1fa201356f77ac1516ddbc39b80d76969b547a6e2077"
+      },
+      {
+        "path": "research/v13/decimal_characterization.py",
+        "sha256": "09548d4ed9642e0c926a915acb7b88c5d1fee011ce57c50ec8049da679298528"
+      }
+    ],
+    "rows": [
+      {
+        "id": "first_gross_10m",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "path": "research/v13/fixtures/quote_budget_1307.tsv",
+          "sha256": "77fd4f213e718a684049d869b759ac70c611e31293f5090bffab99e27c285bef",
+          "line_1_based": 2,
+          "case_id": "grid/20260930/balanced/opening/10000000/0"
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "outcome": 0,
+          "total_micro": "0",
+          "own_micro": "0",
+          "supply_q64": "0",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232"
+        },
+        "expected": {
+          "quantity_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "branch": 0
+        },
+        "reachability_precondition": "fresh native create"
+      },
+      {
+        "id": "repeat_same_side_gross_10m",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "path": "research/v13/fixtures/quote_budget_1307.tsv",
+          "sha256": "77fd4f213e718a684049d869b759ac70c611e31293f5090bffab99e27c285bef",
+          "line_1_based": 27,
+          "case_id": "grid/20260930/skewed_favorite/opening/10000000/1"
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "outcome": 0,
+          "total_micro": "9800000",
+          "own_micro": "9800000",
+          "supply_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232"
+        },
+        "expected": {
+          "quantity_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "branch": 1
+        },
+        "reachability_precondition": "first_gross_10m then same side"
+      },
+      {
+        "id": "opposite_after_first_gross_10m",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "path": "research/v13/fixtures/quote_budget_1307.tsv",
+          "sha256": "77fd4f213e718a684049d869b759ac70c611e31293f5090bffab99e27c285bef",
+          "line_1_based": 3,
+          "case_id": "grid/20260930/balanced/opening/10000000/1"
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "outcome": 1,
+          "total_micro": "9800000",
+          "own_micro": "0",
+          "supply_q64": "0",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232"
+        },
+        "expected": {
+          "quantity_q64": "191271712627349414818",
+          "price_q64": "29693044253502290154",
+          "branch": 2
+        },
+        "reachability_precondition": "first_gross_10m then opposite side"
+      },
+      {
+        "id": "first_gross_2",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "path": "research/v13/fixtures/alpha2_582.tsv",
+          "sha256": "36d659b4b1e513d1b265653c5f94cb69ed714a3ccb7251ab4fde444403537fd2",
+          "line_1_based": 2,
+          "case_id": "alpha_36893488147419103232_outcomes_2_episode_0_step_0"
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "2",
+          "fee_micro": "1",
+          "net_micro": "1",
+          "outcome": 0,
+          "total_micro": "0",
+          "own_micro": "0",
+          "supply_q64": "0",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232"
+        },
+        "expected": {
+          "quantity_q64": "36893488147419",
+          "price_q64": "9223372036854775808",
+          "branch": 0
+        },
+        "reachability_precondition": "fresh native create"
+      },
+      {
+        "id": "fresh_gross_1000_usdc",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "path": "research/v13/fixtures/quote_budget_1307.tsv",
+          "sha256": "77fd4f213e718a684049d869b759ac70c611e31293f5090bffab99e27c285bef",
+          "line_1_based": 10,
+          "case_id": "grid/20260930/balanced/opening/1000000000/0"
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "1000000000",
+          "fee_micro": "20000000",
+          "net_micro": "980000000",
+          "outcome": 0,
+          "total_micro": "0",
+          "own_micro": "0",
+          "supply_q64": "0",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232"
+        },
+        "expected": {
+          "quantity_q64": "36155618384470721167360",
+          "price_q64": "9223372036854775808",
+          "branch": 0
+        },
+        "reachability_precondition": "funded direct native transaction; operational App cap 10 is separate",
+        "expected_initial_balance_deltas": {
+          "reserve_micro": "980000000",
+          "vault_micro": "1000000000",
+          "fee_locked_micro": "20000000"
+        }
+      },
+      {
+        "id": "funded_direct20",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "kind": "native_source_derivation",
+          "path": "crates/curve-math/src/core.rs",
+          "sha256": "4db2f440c1b8f5dae1221975a5a8a20a9f1036c35d58e416b654949e18aee88f",
+          "line_1_based": 374
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "20000000",
+          "fee_micro": "400000",
+          "net_micro": "19600000",
+          "total_micro": "0",
+          "own_micro": "0",
+          "supply_q64": "0",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232",
+          "outcome": 0
+        },
+        "expected": {
+          "quantity_q64": "723112367689414423347",
+          "price_q64": "9223372036854775808",
+          "branch": 0
+        },
+        "independent_reference": {
+          "evidence_class": "model",
+          "n": 1,
+          "reference_path": "research/v13/math_reference.py",
+          "reference_sha256": "2ad99ab1da5de9f6837a1fa201356f77ac1516ddbc39b80d76969b547a6e2077",
+          "characterization_path": "research/v13/decimal_characterization.py",
+          "characterization_sha256": "09548d4ed9642e0c926a915acb7b88c5d1fee011ce57c50ec8049da679298528",
+          "price_bound_ticks": "1048576.00000000000000000000000000000000000000000000",
+          "price_error_ticks": "0.0",
+          "quantity_bound_ticks": "82208358.40000000000000000000000000000000000000000000",
+          "quantity_error_ticks": "0.2",
+          "reference_branch": 0,
+          "reference_price_floor": "9223372036854775808",
+          "reference_quantity_floor": "723112367689414423347",
+          "comparison": "existing Decimal80 bound; native1/reference3 cap-boundary mismatch explicitly allowed",
+          "actual_native_n": 0
+        },
+        "reachability_precondition": "fresh funded native Create and original consecutive same-outcome successful Buy tape with immutable supply/roles/profile/code/ELF/genesis and exact pre/post/receipt/CU/indexer witnesses",
+        "frozen_input_expectation_sha256": "0fffc550f1c834b6703386eab10e8e472710100a99ecf39c50a19b54ed141aa0"
+      },
+      {
+        "id": "ten_buys_aggregate100_step_1",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "kind": "native_source_derivation",
+          "path": "crates/curve-math/src/core.rs",
+          "sha256": "4db2f440c1b8f5dae1221975a5a8a20a9f1036c35d58e416b654949e18aee88f",
+          "line_1_based": 374
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "total_micro": "0",
+          "own_micro": "0",
+          "supply_q64": "0",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232",
+          "outcome": 0
+        },
+        "expected": {
+          "quantity_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "branch": 0
+        },
+        "independent_reference": {
+          "evidence_class": "model",
+          "n": 1,
+          "reference_path": "research/v13/math_reference.py",
+          "reference_sha256": "2ad99ab1da5de9f6837a1fa201356f77ac1516ddbc39b80d76969b547a6e2077",
+          "characterization_path": "research/v13/decimal_characterization.py",
+          "characterization_sha256": "09548d4ed9642e0c926a915acb7b88c5d1fee011ce57c50ec8049da679298528",
+          "price_bound_ticks": "1048576.00000000000000000000000000000000000000000000",
+          "price_error_ticks": "0.0",
+          "quantity_bound_ticks": "41104179.20000000000000000000000000000000000000000000",
+          "quantity_error_ticks": "0.6",
+          "reference_branch": 0,
+          "reference_price_floor": "9223372036854775808",
+          "reference_quantity_floor": "361556183844707211673",
+          "comparison": "existing Decimal80 bound; native1/reference3 cap-boundary mismatch explicitly allowed",
+          "actual_native_n": 0
+        },
+        "reachability_precondition": "fresh funded native Create and original consecutive same-outcome successful Buy tape with immutable supply/roles/profile/code/ELF/genesis and exact pre/post/receipt/CU/indexer witnesses",
+        "sequence": {
+          "id": "ten_buys_aggregate100",
+          "step_1_based": 1,
+          "total_steps": 10,
+          "previous_case_id": null,
+          "aggregate_gross_micro": "100000000",
+          "aggregate_fee_micro": "2000000",
+          "final_reserve_micro": "98000000",
+          "final_supply_q64": "3615561838447072116730"
+        },
+        "frozen_input_expectation_sha256": "b03f4c11d1ea682c663016ad3120a60a5d7fee11202c95ff94ffe43b87a4823c"
+      },
+      {
+        "id": "ten_buys_aggregate100_step_2",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "kind": "native_source_derivation",
+          "path": "crates/curve-math/src/core.rs",
+          "sha256": "4db2f440c1b8f5dae1221975a5a8a20a9f1036c35d58e416b654949e18aee88f",
+          "line_1_based": 391
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "total_micro": "9800000",
+          "own_micro": "9800000",
+          "supply_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232",
+          "outcome": 0
+        },
+        "expected": {
+          "quantity_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "branch": 1
+        },
+        "independent_reference": {
+          "evidence_class": "model",
+          "n": 1,
+          "reference_path": "research/v13/math_reference.py",
+          "reference_sha256": "2ad99ab1da5de9f6837a1fa201356f77ac1516ddbc39b80d76969b547a6e2077",
+          "characterization_path": "research/v13/decimal_characterization.py",
+          "characterization_sha256": "09548d4ed9642e0c926a915acb7b88c5d1fee011ce57c50ec8049da679298528",
+          "price_bound_ticks": "1048576.000000000000001740104659004326985808332966752480663310156423845054373106936709120000000000000",
+          "price_error_ticks": "0.01530612244897959183674787065135218642081691431948046971665628175649231859613696",
+          "quantity_bound_ticks": "41104179.19999999999993178789736703038215648102012430287270084298379411223488930145894400000000000000",
+          "quantity_error_ticks": "9.58332679370123364294260790825054623784850328712592228352E-22",
+          "reference_branch": 3,
+          "reference_price_floor": "9223372036854775808",
+          "reference_quantity_floor": "361556183844707211673",
+          "comparison": "existing Decimal80 bound; native1/reference3 cap-boundary mismatch explicitly allowed",
+          "actual_native_n": 0
+        },
+        "reachability_precondition": "fresh funded native Create and original consecutive same-outcome successful Buy tape with immutable supply/roles/profile/code/ELF/genesis and exact pre/post/receipt/CU/indexer witnesses",
+        "sequence": {
+          "id": "ten_buys_aggregate100",
+          "step_1_based": 2,
+          "total_steps": 10,
+          "previous_case_id": "ten_buys_aggregate100_step_1",
+          "aggregate_gross_micro": "100000000",
+          "aggregate_fee_micro": "2000000",
+          "final_reserve_micro": "98000000",
+          "final_supply_q64": "3615561838447072116730"
+        },
+        "frozen_input_expectation_sha256": "b136d49bcbd996afca46429fbb4b1e3024ef56a86790b273c822bf3b67d387df"
+      },
+      {
+        "id": "ten_buys_aggregate100_step_3",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "kind": "native_source_derivation",
+          "path": "crates/curve-math/src/core.rs",
+          "sha256": "4db2f440c1b8f5dae1221975a5a8a20a9f1036c35d58e416b654949e18aee88f",
+          "line_1_based": 391
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "total_micro": "19600000",
+          "own_micro": "19600000",
+          "supply_q64": "723112367689414423346",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232",
+          "outcome": 0
+        },
+        "expected": {
+          "quantity_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "branch": 1
+        },
+        "independent_reference": {
+          "evidence_class": "model",
+          "n": 1,
+          "reference_path": "research/v13/math_reference.py",
+          "reference_sha256": "2ad99ab1da5de9f6837a1fa201356f77ac1516ddbc39b80d76969b547a6e2077",
+          "characterization_path": "research/v13/decimal_characterization.py",
+          "characterization_sha256": "09548d4ed9642e0c926a915acb7b88c5d1fee011ce57c50ec8049da679298528",
+          "price_bound_ticks": "1048576.000000000000001740104659004326985808332966752480663310156423835339603254003630080000000000000",
+          "price_error_ticks": "0.01530612244897959183674787065135218642081691431939501769734054046158619005681664",
+          "quantity_bound_ticks": "41104179.19999999999993178789736703038215653549503020430905126447569231080926865679974400000000000000",
+          "quantity_error_ticks": "1.437499019055185046441391196286739407205647868930400714752E-21",
+          "reference_branch": 3,
+          "reference_price_floor": "9223372036854775808",
+          "reference_quantity_floor": "361556183844707211673",
+          "comparison": "existing Decimal80 bound; native1/reference3 cap-boundary mismatch explicitly allowed",
+          "actual_native_n": 0
+        },
+        "reachability_precondition": "fresh funded native Create and original consecutive same-outcome successful Buy tape with immutable supply/roles/profile/code/ELF/genesis and exact pre/post/receipt/CU/indexer witnesses",
+        "sequence": {
+          "id": "ten_buys_aggregate100",
+          "step_1_based": 3,
+          "total_steps": 10,
+          "previous_case_id": "ten_buys_aggregate100_step_2",
+          "aggregate_gross_micro": "100000000",
+          "aggregate_fee_micro": "2000000",
+          "final_reserve_micro": "98000000",
+          "final_supply_q64": "3615561838447072116730"
+        },
+        "frozen_input_expectation_sha256": "b881940fe32dd1817a998dd626a08dba144ae972175dc106d731aa6c010a343d"
+      },
+      {
+        "id": "ten_buys_aggregate100_step_4",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "kind": "native_source_derivation",
+          "path": "crates/curve-math/src/core.rs",
+          "sha256": "4db2f440c1b8f5dae1221975a5a8a20a9f1036c35d58e416b654949e18aee88f",
+          "line_1_based": 391
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "total_micro": "29400000",
+          "own_micro": "29400000",
+          "supply_q64": "1084668551534121635019",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232",
+          "outcome": 0
+        },
+        "expected": {
+          "quantity_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "branch": 1
+        },
+        "independent_reference": {
+          "evidence_class": "model",
+          "n": 1,
+          "reference_path": "research/v13/math_reference.py",
+          "reference_sha256": "2ad99ab1da5de9f6837a1fa201356f77ac1516ddbc39b80d76969b547a6e2077",
+          "characterization_path": "research/v13/decimal_characterization.py",
+          "characterization_sha256": "09548d4ed9642e0c926a915acb7b88c5d1fee011ce57c50ec8049da679298528",
+          "price_bound_ticks": "1048576.000000000000001740104659004326985808332966752480663310156423841081397152422297600000000000000",
+          "price_error_ticks": "0.01530612244897959183674787065135218642081691431944552305058537737292427118510080",
+          "quantity_bound_ticks": "41104179.19999999999993178789736703038215658996993610574540168596758884743240827378073600000000000000",
+          "quantity_error_ticks": "1.916665358740246728588521587129746487513923738408570585088E-21",
+          "reference_branch": 3,
+          "reference_price_floor": "9223372036854775808",
+          "reference_quantity_floor": "361556183844707211673",
+          "comparison": "existing Decimal80 bound; native1/reference3 cap-boundary mismatch explicitly allowed",
+          "actual_native_n": 0
+        },
+        "reachability_precondition": "fresh funded native Create and original consecutive same-outcome successful Buy tape with immutable supply/roles/profile/code/ELF/genesis and exact pre/post/receipt/CU/indexer witnesses",
+        "sequence": {
+          "id": "ten_buys_aggregate100",
+          "step_1_based": 4,
+          "total_steps": 10,
+          "previous_case_id": "ten_buys_aggregate100_step_3",
+          "aggregate_gross_micro": "100000000",
+          "aggregate_fee_micro": "2000000",
+          "final_reserve_micro": "98000000",
+          "final_supply_q64": "3615561838447072116730"
+        },
+        "frozen_input_expectation_sha256": "2bb3c2c771b6c8715b95447c31c3dd7db22bda3c43b571bc27d2fcc4052df057"
+      },
+      {
+        "id": "ten_buys_aggregate100_step_5",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "kind": "native_source_derivation",
+          "path": "crates/curve-math/src/core.rs",
+          "sha256": "4db2f440c1b8f5dae1221975a5a8a20a9f1036c35d58e416b654949e18aee88f",
+          "line_1_based": 391
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "total_micro": "39200000",
+          "own_micro": "39200000",
+          "supply_q64": "1446224735378828846692",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232",
+          "outcome": 0
+        },
+        "expected": {
+          "quantity_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "branch": 1
+        },
+        "independent_reference": {
+          "evidence_class": "model",
+          "n": 1,
+          "reference_path": "research/v13/math_reference.py",
+          "reference_sha256": "2ad99ab1da5de9f6837a1fa201356f77ac1516ddbc39b80d76969b547a6e2077",
+          "characterization_path": "research/v13/decimal_characterization.py",
+          "characterization_sha256": "09548d4ed9642e0c926a915acb7b88c5d1fee011ce57c50ec8049da679298528",
+          "price_bound_ticks": "1048576.000000000000001740104659004326985808332966752480663310156423835145709765210931200000000000000",
+          "price_error_ticks": "0.01530612244897959183674787065135218642081691431939331219217671943791760596008960",
+          "quantity_bound_ticks": "41104179.19999999999993178789736703038215664444484200718175210745948722268523823366144000000000000000",
+          "quantity_error_ticks": "2.395831698425308410735651994145511357471835527447073259520E-21",
+          "reference_branch": 3,
+          "reference_price_floor": "9223372036854775808",
+          "reference_quantity_floor": "361556183844707211673",
+          "comparison": "existing Decimal80 bound; native1/reference3 cap-boundary mismatch explicitly allowed",
+          "actual_native_n": 0
+        },
+        "reachability_precondition": "fresh funded native Create and original consecutive same-outcome successful Buy tape with immutable supply/roles/profile/code/ELF/genesis and exact pre/post/receipt/CU/indexer witnesses",
+        "sequence": {
+          "id": "ten_buys_aggregate100",
+          "step_1_based": 5,
+          "total_steps": 10,
+          "previous_case_id": "ten_buys_aggregate100_step_4",
+          "aggregate_gross_micro": "100000000",
+          "aggregate_fee_micro": "2000000",
+          "final_reserve_micro": "98000000",
+          "final_supply_q64": "3615561838447072116730"
+        },
+        "frozen_input_expectation_sha256": "0efca212c39d0f36421bd1a7b3fe88c560c0d88e3030c82e00f7c129a83518bc"
+      },
+      {
+        "id": "ten_buys_aggregate100_step_6",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "kind": "native_source_derivation",
+          "path": "crates/curve-math/src/core.rs",
+          "sha256": "4db2f440c1b8f5dae1221975a5a8a20a9f1036c35d58e416b654949e18aee88f",
+          "line_1_based": 391
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "total_micro": "49000000",
+          "own_micro": "49000000",
+          "supply_q64": "1807780919223536058365",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232",
+          "outcome": 0
+        },
+        "expected": {
+          "quantity_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "branch": 1
+        },
+        "independent_reference": {
+          "evidence_class": "model",
+          "n": 1,
+          "reference_path": "research/v13/math_reference.py",
+          "reference_sha256": "2ad99ab1da5de9f6837a1fa201356f77ac1516ddbc39b80d76969b547a6e2077",
+          "characterization_path": "research/v13/decimal_characterization.py",
+          "characterization_sha256": "09548d4ed9642e0c926a915acb7b88c5d1fee011ce57c50ec8049da679298528",
+          "price_bound_ticks": "1048576.000000000000001740104659004326985808332966752480663310156423834049739038790778880000000000000",
+          "price_error_ticks": "0.01530612244897959183674787065135218642081691431938367193171751090314438145736704",
+          "quantity_bound_ticks": "41104179.19999999999993178789736703038215669891974790861810252895138492499460073770188800000000000000",
+          "quantity_error_ticks": "2.874998038110370092882782395242002889000974506306467528704E-21",
+          "reference_branch": 3,
+          "reference_price_floor": "9223372036854775808",
+          "reference_quantity_floor": "361556183844707211673",
+          "comparison": "existing Decimal80 bound; native1/reference3 cap-boundary mismatch explicitly allowed",
+          "actual_native_n": 0
+        },
+        "reachability_precondition": "fresh funded native Create and original consecutive same-outcome successful Buy tape with immutable supply/roles/profile/code/ELF/genesis and exact pre/post/receipt/CU/indexer witnesses",
+        "sequence": {
+          "id": "ten_buys_aggregate100",
+          "step_1_based": 6,
+          "total_steps": 10,
+          "previous_case_id": "ten_buys_aggregate100_step_5",
+          "aggregate_gross_micro": "100000000",
+          "aggregate_fee_micro": "2000000",
+          "final_reserve_micro": "98000000",
+          "final_supply_q64": "3615561838447072116730"
+        },
+        "frozen_input_expectation_sha256": "48cdb115354b282eb85af317380595cc852e5642db8e6c1d2cf7f117d0a984b5"
+      },
+      {
+        "id": "ten_buys_aggregate100_step_7",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "kind": "native_source_derivation",
+          "path": "crates/curve-math/src/core.rs",
+          "sha256": "4db2f440c1b8f5dae1221975a5a8a20a9f1036c35d58e416b654949e18aee88f",
+          "line_1_based": 391
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "total_micro": "58800000",
+          "own_micro": "58800000",
+          "supply_q64": "2169337103068243270038",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232",
+          "outcome": 0
+        },
+        "expected": {
+          "quantity_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "branch": 1
+        },
+        "independent_reference": {
+          "evidence_class": "model",
+          "n": 1,
+          "reference_path": "research/v13/math_reference.py",
+          "reference_sha256": "2ad99ab1da5de9f6837a1fa201356f77ac1516ddbc39b80d76969b547a6e2077",
+          "characterization_path": "research/v13/decimal_characterization.py",
+          "characterization_sha256": "09548d4ed9642e0c926a915acb7b88c5d1fee011ce57c50ec8049da679298528",
+          "price_bound_ticks": "1048576.000000000000001740104659004326985808332966752480663310156423835339603254045573120000000000000",
+          "price_error_ticks": "0.01530612244897959183674787065135218642081691431939501769734090939646766424784896",
+          "quantity_bound_ticks": "41104179.19999999999993178789736703038215675339465381005445295044328205855496019640320000000000000000",
+          "quantity_error_ticks": "3.354164377795431775029912791335725283455249368739322265600E-21",
+          "reference_branch": 3,
+          "reference_price_floor": "9223372036854775808",
+          "reference_quantity_floor": "361556183844707211673",
+          "comparison": "existing Decimal80 bound; native1/reference3 cap-boundary mismatch explicitly allowed",
+          "actual_native_n": 0
+        },
+        "reachability_precondition": "fresh funded native Create and original consecutive same-outcome successful Buy tape with immutable supply/roles/profile/code/ELF/genesis and exact pre/post/receipt/CU/indexer witnesses",
+        "sequence": {
+          "id": "ten_buys_aggregate100",
+          "step_1_based": 7,
+          "total_steps": 10,
+          "previous_case_id": "ten_buys_aggregate100_step_6",
+          "aggregate_gross_micro": "100000000",
+          "aggregate_fee_micro": "2000000",
+          "final_reserve_micro": "98000000",
+          "final_supply_q64": "3615561838447072116730"
+        },
+        "frozen_input_expectation_sha256": "c54b6432db56d9c992d1edc55f7240374d06815c2745c59c88ccfee3f46b34dc"
+      },
+      {
+        "id": "ten_buys_aggregate100_step_8",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "kind": "native_source_derivation",
+          "path": "crates/curve-math/src/core.rs",
+          "sha256": "4db2f440c1b8f5dae1221975a5a8a20a9f1036c35d58e416b654949e18aee88f",
+          "line_1_based": 391
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "total_micro": "68600000",
+          "own_micro": "68600000",
+          "supply_q64": "2530893286912950481711",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232",
+          "outcome": 0
+        },
+        "expected": {
+          "quantity_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "branch": 1
+        },
+        "independent_reference": {
+          "evidence_class": "model",
+          "n": 1,
+          "reference_path": "research/v13/math_reference.py",
+          "reference_sha256": "2ad99ab1da5de9f6837a1fa201356f77ac1516ddbc39b80d76969b547a6e2077",
+          "characterization_path": "research/v13/decimal_characterization.py",
+          "characterization_sha256": "09548d4ed9642e0c926a915acb7b88c5d1fee011ce57c50ec8049da679298528",
+          "price_bound_ticks": "1048576.000000000000001740104659004326985808332966752480663310156423834554884947548569600000000000000",
+          "price_error_ticks": "0.01530612244897959183674787065135218642081691431938811524212073222513373143367680",
+          "quantity_bound_ticks": "41104179.19999999999993178789736703038215680786955971149080337193517974157904399512371200000000000000",
+          "quantity_error_ticks": "3.833330717480493457177043192262581709533187126300923396096E-21",
+          "reference_branch": 3,
+          "reference_price_floor": "9223372036854775808",
+          "reference_quantity_floor": "361556183844707211673",
+          "comparison": "existing Decimal80 bound; native1/reference3 cap-boundary mismatch explicitly allowed",
+          "actual_native_n": 0
+        },
+        "reachability_precondition": "fresh funded native Create and original consecutive same-outcome successful Buy tape with immutable supply/roles/profile/code/ELF/genesis and exact pre/post/receipt/CU/indexer witnesses",
+        "sequence": {
+          "id": "ten_buys_aggregate100",
+          "step_1_based": 8,
+          "total_steps": 10,
+          "previous_case_id": "ten_buys_aggregate100_step_7",
+          "aggregate_gross_micro": "100000000",
+          "aggregate_fee_micro": "2000000",
+          "final_reserve_micro": "98000000",
+          "final_supply_q64": "3615561838447072116730"
+        },
+        "frozen_input_expectation_sha256": "4ccc472de8dac92c2a8e76e79898656f06d6a9ce0a5773efef7592425888064a"
+      },
+      {
+        "id": "ten_buys_aggregate100_step_9",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "kind": "native_source_derivation",
+          "path": "crates/curve-math/src/core.rs",
+          "sha256": "4db2f440c1b8f5dae1221975a5a8a20a9f1036c35d58e416b654949e18aee88f",
+          "line_1_based": 391
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "total_micro": "78400000",
+          "own_micro": "78400000",
+          "supply_q64": "2892449470757657693384",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232",
+          "outcome": 0
+        },
+        "expected": {
+          "quantity_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "branch": 1
+        },
+        "independent_reference": {
+          "evidence_class": "model",
+          "n": 1,
+          "reference_path": "research/v13/math_reference.py",
+          "reference_sha256": "2ad99ab1da5de9f6837a1fa201356f77ac1516ddbc39b80d76969b547a6e2077",
+          "characterization_path": "research/v13/decimal_characterization.py",
+          "characterization_sha256": "09548d4ed9642e0c926a915acb7b88c5d1fee011ce57c50ec8049da679298528",
+          "price_bound_ticks": "1048576.000000000000001740104659004326985808332966752480663310156423833979836905732177920000000000000",
+          "price_error_ticks": "0.01530612244897959183674787065135218642081691431938305706605267668807936676724736",
+          "quantity_bound_ticks": "41104179.19999999999993178789736703038215686234446561292715379342707741215337363380633600000000000000",
+          "quantity_error_ticks": "4.312497057165555139324173593079928939915810597104819109888E-21",
+          "reference_branch": 3,
+          "reference_price_floor": "9223372036854775808",
+          "reference_quantity_floor": "361556183844707211673",
+          "comparison": "existing Decimal80 bound; native1/reference3 cap-boundary mismatch explicitly allowed",
+          "actual_native_n": 0
+        },
+        "reachability_precondition": "fresh funded native Create and original consecutive same-outcome successful Buy tape with immutable supply/roles/profile/code/ELF/genesis and exact pre/post/receipt/CU/indexer witnesses",
+        "sequence": {
+          "id": "ten_buys_aggregate100",
+          "step_1_based": 9,
+          "total_steps": 10,
+          "previous_case_id": "ten_buys_aggregate100_step_8",
+          "aggregate_gross_micro": "100000000",
+          "aggregate_fee_micro": "2000000",
+          "final_reserve_micro": "98000000",
+          "final_supply_q64": "3615561838447072116730"
+        },
+        "frozen_input_expectation_sha256": "9df6178307b2b129199083e62dc5cf8e5dc078da82806d610a4cc2162141b88f"
+      },
+      {
+        "id": "ten_buys_aggregate100_step_10",
+        "expected_class": "arithmetic_mechanism",
+        "selected_admission": "UNKNOWN_UNTIL_GENUINE_NATIVE_WITNESSES",
+        "source": {
+          "kind": "native_source_derivation",
+          "path": "crates/curve-math/src/core.rs",
+          "sha256": "4db2f440c1b8f5dae1221975a5a8a20a9f1036c35d58e416b654949e18aee88f",
+          "line_1_based": 391
+        },
+        "native_mapping_owner": {
+          "path": "programs/market/src/buy.rs",
+          "sha256": "92731db5c6bca89260ebd150850b5e81cc8d0eecfa3f37bf5fc32dcc85a6337e",
+          "line_1_based": 133
+        },
+        "input": {
+          "gross_micro": "10000000",
+          "fee_micro": "200000",
+          "net_micro": "9800000",
+          "total_micro": "88200000",
+          "own_micro": "88200000",
+          "supply_q64": "3254005654602364905057",
+          "price_q64": "9223372036854775808",
+          "alpha_q64": "36893488147419103232",
+          "outcome": 0
+        },
+        "expected": {
+          "quantity_q64": "361556183844707211673",
+          "price_q64": "9223372036854775808",
+          "branch": 1
+        },
+        "independent_reference": {
+          "evidence_class": "model",
+          "n": 1,
+          "reference_path": "research/v13/math_reference.py",
+          "reference_sha256": "2ad99ab1da5de9f6837a1fa201356f77ac1516ddbc39b80d76969b547a6e2077",
+          "characterization_path": "research/v13/decimal_characterization.py",
+          "characterization_sha256": "09548d4ed9642e0c926a915acb7b88c5d1fee011ce57c50ec8049da679298528",
+          "price_bound_ticks": "1048576.000000000000001740104659004326985808332966752480663310156423834423455345132175360000000000000",
+          "price_error_ticks": "0.01530612244897959183674787065135218642081691431938695917511200580806356383039488",
+          "quantity_bound_ticks": "41104179.19999999999993178789736703038215691681937151436350421491897472849420914104729600000000000000",
+          "quantity_error_ticks": "4.791663396850616821471303990781405404336501529618906349568E-21",
+          "reference_branch": 3,
+          "reference_price_floor": "9223372036854775808",
+          "reference_quantity_floor": "361556183844707211673",
+          "comparison": "existing Decimal80 bound; native1/reference3 cap-boundary mismatch explicitly allowed",
+          "actual_native_n": 0
+        },
+        "reachability_precondition": "fresh funded native Create and original consecutive same-outcome successful Buy tape with immutable supply/roles/profile/code/ELF/genesis and exact pre/post/receipt/CU/indexer witnesses",
+        "sequence": {
+          "id": "ten_buys_aggregate100",
+          "step_1_based": 10,
+          "total_steps": 10,
+          "previous_case_id": "ten_buys_aggregate100_step_9",
+          "aggregate_gross_micro": "100000000",
+          "aggregate_fee_micro": "2000000",
+          "final_reserve_micro": "98000000",
+          "final_supply_q64": "3615561838447072116730"
+        },
+        "frozen_input_expectation_sha256": "a95b2180a60111afa2b87dd2c7fa6ffa3909124e46234b803612f72bae8b6ac1"
+      }
+    ],
+    "zero_net_controls": {
+      "gross_micro": [
+        "0",
+        "1"
+      ],
+      "net_micro": [
+        "0",
+        "0"
+      ],
+      "expected_error": {
+        "name": "ZeroNet",
+        "custom_code": 6405
+      },
+      "owner": {
+        "path": "crates/local-harness/tests/buy.rs",
+        "sha256": "d0fef91d4fffbacad4d487344766eb3295d8c9396732867a8f683bdf29487168",
+        "line_1_based": 275
+      },
+      "gross_2_net_1_is_distinct": true
+    },
+    "fee_edges": {
+      "owner": {
+        "path": "crates/curve-math/tests/money_math.rs",
+        "sha256": "11e8554179a8a6986b033108d3a3b49bd23999ee7a7e03a72c46b5ffccb71f60",
+        "line_1_based": 7
+      },
+      "gross_fee_micro": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "1"
+        ],
+        [
+          "49",
+          "1"
+        ],
+        [
+          "50",
+          "1"
+        ],
+        [
+          "51",
+          "2"
+        ],
+        [
+          "199",
+          "4"
+        ],
+        [
+          "200",
+          "4"
+        ],
+        [
+          "201",
+          "5"
+        ]
+      ],
+      "fee_basis_points": 200
+    },
+    "missing_prerequisites": [
+      {
+        "id": "funded_direct20",
+        "status": "ARITHMETIC_INPUTS_FROZEN_NATIVE_ADMISSION_UNKNOWN",
+        "missing": "genuine funded SBF original transaction/pre-post/receipt/CU/indexer witnesses; independent inputs and Decimal80 bounds frozen before observations"
+      },
+      {
+        "id": "ten_buys_aggregate100",
+        "status": "ARITHMETIC_INPUTS_FROZEN_NATIVE_ADMISSION_UNKNOWN",
+        "missing": "genuine funded SBF original transaction/pre-post/receipt/CU/indexer witnesses; independent inputs and Decimal80 bounds frozen before observations"
+      },
+      {
+        "id": "reachable_open_reserve1000",
+        "status": "CONTRACT_BOUND_UNREACHABLE",
+        "missing": "authentic OPEN R=1e9 incompatible with fixed issued1e9 and 2% ceil fee: reachable reserve<=980m. Separate seeded arithmetic R=1e9 mechanism does not prove selected reachability; C4-F contract clarification retains genuine selected Range UNKNOWN"
+      },
+      {
+        "id": "genuine_selected_quote_range",
+        "status": "UNKNOWN",
+        "missing": "independent admitted/reachable native state producing QuoteRange; seeded mechanism cases do not establish reachability"
+      }
+    ],
+    "error_boundaries": {
+      "quote_range": {
+        "name": "QuoteRange",
+        "custom_code": 6412
+      },
+      "overflow": {
+        "name": "Overflow",
+        "custom_code": 6409
+      },
+      "insufficient_funds_cpi": "SEPARATE_CLASS",
+      "operational_app_gross_cap_micro": "10000000",
+      "direct20_is_range": false,
+      "failed_finalized_transaction_payer_sol_fee": "MAY_CHANGE; no money CPI effect does not imply zero payer fee"
+    },
+    "cu_method": {
+      "app_buy_claim_message": "PRESERVE_ORIGINAL_ABI; App builders do not add ComputeBudget instructions",
+      "native_numeric_owner": {
+        "path": "crates/market-client/src/cu.rs",
+        "sha256": "dcb97a9b1f129d85113df4f7bca28c4dbcb462942236076ca22a5b57173983bf",
+        "symbol": "requested_limit"
+      },
+      "native_numeric_builder": "build_measured_legacy_transaction",
+      "observations_required": [
+        "actual instruction limit",
+        "actual CU price",
+        "receipt consumed CU"
+      ],
+      "app_budget_sufficiency": "UNKNOWN; actual refusal needs named CP5 production repair"
+    },
+    "limitations": [
+      "SOURCE expectations only; no observed result used as expectation",
+      "All TSV rows are arithmetic_mechanism until genuine selected admission is independently witnessed",
+      "Full pre/post writable-account raw witnesses, finalized receipts and independent existing-owner decoding/accounting remain required",
+      "Failed finalized transactions may charge network fees even without persisted money CPI effects",
+      "Offline Decimal model n11 and five negative controls passed; actual native/SBF admission n0. Native1/reference3 boundary is permitted by the existing characterization owner; no exact branch agreement claim."
+    ]
+  }
+}

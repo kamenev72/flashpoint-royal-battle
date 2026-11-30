@@ -1,0 +1,13 @@
+[toolchain]
+anchor_version = "1.1.2"
+
+[programs.localnet]
+flashpoint_market = "2Z8hfCkiDfxSsJ4Zw2Z19MBUNM7kPJcP4L35xfjbppWU"
+flashpoint_battle = "CjRZ9JiX4wp7MtTFnSdHszFJSV7kZpC1Kyapxp1xpfsk"
+
+[provider]
+cluster = "localnet"
+wallet = "/dev/null" # Parse-only placeholder for local IDL builds; no private wallet is read.
+
+[programs.devnet]
+flashpoint_battle = "CjRZ9JiX4wp7MtTFnSdHszFJSV7kZpC1Kyapxp1xpfsk"

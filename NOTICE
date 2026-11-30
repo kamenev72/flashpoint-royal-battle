@@ -1,0 +1,182 @@
+Flashpoint
+Copyright 2026 Roman Kamenev and contributors.
+Unless a file states otherwise, locally authored Flashpoint code and rewritten
+process text is licensed under Apache License 2.0 (see LICENSE).
+
+Relicensed operator texts
+------------------------
+Copyright holder: Roman Kamenev (operator and author of the original texts).
+Source repository: PM_bot; source skill pin cc6e4a2db8 (PLAN-2454).
+The following operator-owned texts, previously marked Proprietary or not
+publicly licensed, are relicensed under Apache-2.0 by the author's explicit
+DECISIONS.md decision 2026-09-28, grill FP-000 decision 2:
+- .agents/skills/flashpoint-development/SKILL.md
+- .agents/skills/flashpoint-development/references/portable-profile.md
+- .agents/skills/flashpoint-development/references/routing-cases.md
+- .agents/skills/flashpoint-development/references/source-atlas.md
+- .agents/skills/solana-backend-service-patterns/SKILL.md
+- .agents/skills/security-review/references/solana-money-review.md
+- .agents/skills/helius/SKILL.md (local router only)
+- Local PLAN-2454 overlays in .agents/skills/solana-dev/SKILL.md only.
+This statement does not relicense third-party portions or PM_bot process texts.
+Flashpoint process text is rewritten from invariants; it is not a copy of
+Everything Claude Code or superpowers text. FP-000 CP3 imported the named skills
+(.agents/skills/PROVENANCE.json); FP-000 CP4 rewrote the process surface
+(docs/plans/FP-000/process-provenance.md).
+
+Third-party skills (CP3 and FP-009 imports)
+-----------------------------------------
+The pinned knowledge imports retain these upstream licenses and notices.
+- solana-dev: solana-foundation/solana-dev-skill@bb24c39dbdfc3afd27eb0540b9fdd2e4482c4e25; MIT; .agents/skills/solana-dev/LICENSE.upstream.
+- integrating-jupiter: jup-ag/agent-skills@a2211e3f6a7caa03310c7a9a8d816e723b0bdc5f; MIT; .agents/skills/integrating-jupiter/LICENSE.upstream.
+- helius: helius-labs/core-ai@21347a28f7d8042d60b5c85c86a80b841daf42a7; MIT; .agents/skills/helius/LICENSE.upstream.
+
+FP-009 imports
+- frontend-design: anthropics/skills@8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4; Apache-2.0; .agents/skills/frontend-design/LICENSE.txt.
+- vercel-react-best-practices and vercel-composition-patterns: vercel-labs/agent-skills@063bee94c3f4df8453406c830b0a7df0f2860278; MIT; publisher declares MIT in README at pin; no LICENSE file at pin; .agents/skills/vercel-react-best-practices/LICENSE.declaration.md and .agents/skills/vercel-composition-patterns/LICENSE.declaration.md record the evidence.
+- web-design-guidelines: vercel-labs/web-interface-guidelines@e3d624baaf29dc1fc645aff3e38f03e564d2d6b1; MIT; .agents/skills/web-design-guidelines/LICENSE.companion (pinned companion evidence; publisher declaration in LICENSE.declaration.md).
+- shadcn: shadcn-ui/ui@b0fcb58a6e7c4df1a88f7f6327b083592c2dfd9c; MIT; .agents/skills/shadcn/LICENSE.upstream.
+- lightweight-charts: tradingview/lightweight-charts@20c226ca55a41c0f354d682a70ca352c272bee8e; Apache-2.0; .agents/skills/lightweight-charts/LICENSE.upstream and NOTICE.upstream.
+The named license, notice and declaration evidence files remain alongside the imports.
+
+MIT notice: solana-dev
+MIT License
+
+Copyright (c) 2026
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MIT notice: integrating-jupiter
+MIT License
+
+Copyright (c) 2026
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MIT notice: helius
+MIT License
+
+Copyright (c) 2026 Helius Labs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+URL-only sources (no source text imported)
+- Solana/Anchor/Agave official documentation and source repositories
+- Jupiter official API documentation
+- Helius official documentation and unbundled dflow-proof-kyc reference
+- Stack Exchange/Stack Overflow material (CC-BY-SA): links only
+- superpowers and Everything Claude Code: invariant references only, no copied text
+
+Code provenance
+---------------
+FP-001 CP2 uses workspace and package patterns from Veritas Match, copyright
+2026 Roman Kamenev, licensed under Apache-2.0. The pinned source paths, SHA-256
+hashes and adaptations are listed in docs/SOURCE_MANIFEST.md. This attribution
+does not imply import of Veritas Match's TxODDS integration or any TxODDS code.
+
+MIT notice: shadcn
+MIT License
+
+Copyright (c) 2023 shadcn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MIT notice: web-interface-guidelines (pinned companion)
+MIT License
+
+Copyright (c) 2025 Vercel Labs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Lightweight Charts upstream notice
+---------------------------------
+TradingView Lightweight Charts™
+Copyright (с) 2025 TradingView, Inc. https://www.tradingview.com/
+
+Data
+----
+Public-data replay fixtures are derived from the Wyscout public soccer-events
+dataset: Pappalardo et al., A public data set of spatio-temporal match events
+in soccer competitions, Scientific Data 6, 236 (2019), CC BY 4.0.
+Source metadata and derivative scope: docs/research/FP008_PUBLIC_REPLAY.json.
+The local replay fixtures are derived subsets, not the complete original dataset.

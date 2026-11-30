@@ -1,0 +1,30 @@
+import {afterEach, expect, test, vi} from 'vitest';
+import {act, cleanup, render, screen} from '@testing-library/react';
+import {GOAL_FX_MS, TimeControlScore} from '../src/home/live-hub';
+import {createIllustrativeTimeControl} from '../e2e/fixtures/scrub-illustrative-control';
+afterEach(() => {cleanup(); vi.useRealTimers(); vi.unstubAllGlobals();});
+const media = (reduce: boolean) => vi.stubGlobal('matchMedia', () => ({matches: reduce, addEventListener() {}, removeEventListener() {}}));
+test('a forward pass over one goal swaps the scoring digit with one short ring burst, then clears', () => {
+  vi.useFakeTimers(); media(false);
+  const control = createIllustrativeTimeControl({minute: 27});
+  const ui = render(<TimeControlScore control={control} verified/>);
+  expect(ui.container.querySelector('[data-goal]')).toBeNull();
+  act(() => control.set({minute: 29}));
+  const digit = ui.container.querySelector('.ds35-score-digit[data-goal]');
+  expect(digit?.textContent).toBe('1'); expect(digit?.querySelectorAll('.ds35-goal-ring')).toHaveLength(1);
+  expect(screen.getByLabelText('Current score').textContent).toBe('1 – 0');
+  expect(ui.container.querySelector('.ds3-score-change, .ds3-score-trail, .ds3-score-spark')).toBeNull();
+  expect(GOAL_FX_MS).toBeLessThanOrEqual(700);
+  act(() => {vi.advanceTimersByTime(GOAL_FX_MS);});
+  expect(ui.container.querySelector('[data-goal]')).toBeNull();
+});
+test('reduced motion, drags and rewinds never animate', () => {
+  vi.useFakeTimers(); media(true);
+  const control = createIllustrativeTimeControl({minute: 27});
+  const ui = render(<TimeControlScore control={control} verified/>);
+  act(() => control.set({minute: 29})); expect(ui.container.querySelector('[data-goal]')).toBeNull();
+  cleanup(); media(false);
+  const other = createIllustrativeTimeControl({minute: 27}), view = render(<TimeControlScore control={other} verified/>);
+  act(() => other.set({minute: 29, dragging: true})); expect(view.container.querySelector('[data-goal]')).toBeNull();
+  act(() => other.set({minute: 20, dragging: false})); expect(view.container.querySelector('[data-goal]')).toBeNull();
+});

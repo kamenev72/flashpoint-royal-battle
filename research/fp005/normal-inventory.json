@@ -1,0 +1,3305 @@
+{
+  "schema": "fp005.normal-inventory-definitions/v1",
+  "entries": [
+    {
+      "id": "public-source-0000",
+      "path": "Cargo.lock",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0001",
+      "path": "Cargo.toml",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0002",
+      "path": "apps/web/e2e/auth-journey.spec.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0003",
+      "path": "apps/web/e2e/demo-lifecycle.spec.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0004",
+      "path": "apps/web/e2e/demo-story.spec.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0005",
+      "path": "apps/web/e2e/fixtures/demo-lifecycle.html",
+      "kind": "asset",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0006",
+      "path": "apps/web/e2e/fixtures/demo-lifecycle.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0007",
+      "path": "apps/web/e2e/fixtures/fp005.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0008",
+      "path": "apps/web/e2e/fixtures/fp020-public.json",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0009",
+      "path": "apps/web/e2e/fixtures/fp020-social.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0010",
+      "path": "apps/web/e2e/fixtures/fp020-visual.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0011",
+      "path": "apps/web/e2e/fixtures/journal.html",
+      "kind": "asset",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0012",
+      "path": "apps/web/e2e/fixtures/loopback-chain.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0013",
+      "path": "apps/web/e2e/fixtures/ram-wallet.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0014",
+      "path": "apps/web/e2e/fixtures/trade-flow.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0015",
+      "path": "apps/web/e2e/fp005-local.spec.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0016",
+      "path": "apps/web/e2e/fp020-demo-recording.spec.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0017",
+      "path": "apps/web/e2e/fp020-flow.spec.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0018",
+      "path": "apps/web/e2e/fp020-native-quote.spec.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0019",
+      "path": "apps/web/e2e/fp020-visual.spec.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0020",
+      "path": "apps/web/e2e/local-money-cycle.spec.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0021",
+      "path": "apps/web/e2e/provider-read.spec.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0022",
+      "path": "apps/web/e2e/purchase-journey.spec.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0023",
+      "path": "apps/web/e2e/wallet-journal.spec.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0024",
+      "path": "apps/web/index.html",
+      "kind": "asset",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0025",
+      "path": "apps/web/package.json",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0026",
+      "path": "apps/web/playwright.config.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0027",
+      "path": "apps/web/playwright.fp005.config.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0028",
+      "path": "apps/web/public/memes/comeback.svg",
+      "kind": "asset",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0029",
+      "path": "apps/web/src/api/social-queries.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0030",
+      "path": "apps/web/src/app.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0031",
+      "path": "apps/web/src/claims/claim-admission.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0032",
+      "path": "apps/web/src/claims/claim-panel.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0033",
+      "path": "apps/web/src/claims/claim-review.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0034",
+      "path": "apps/web/src/claims/claim-runtime.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0035",
+      "path": "apps/web/src/components/app-shell.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0036",
+      "path": "apps/web/src/components/data-state.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0037",
+      "path": "apps/web/src/components/how-it-works.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0038",
+      "path": "apps/web/src/components/icons.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0039",
+      "path": "apps/web/src/components/money-value.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0040",
+      "path": "apps/web/src/components/ui/badge.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0041",
+      "path": "apps/web/src/components/ui/button.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0042",
+      "path": "apps/web/src/components/ui/chip.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0043",
+      "path": "apps/web/src/components/ui/dialog.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0044",
+      "path": "apps/web/src/components/ui/disclosure.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0045",
+      "path": "apps/web/src/components/ui/tabs.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0046",
+      "path": "apps/web/src/components/ui/toast.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0047",
+      "path": "apps/web/src/components/ui/toggle-group.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0048",
+      "path": "apps/web/src/components/ui/tooltip.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0049",
+      "path": "apps/web/src/copy.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0050",
+      "path": "apps/web/src/demo/lifecycle-controller.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0051",
+      "path": "apps/web/src/demo/match-picker.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0052",
+      "path": "apps/web/src/demo/model.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0053",
+      "path": "apps/web/src/demo/operator-panel.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0054",
+      "path": "apps/web/src/demo/scenario-map.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0055",
+      "path": "apps/web/src/display/flags.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0056",
+      "path": "apps/web/src/display/format.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0057",
+      "path": "apps/web/src/display/social-format.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0058",
+      "path": "apps/web/src/display/teams.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0059",
+      "path": "apps/web/src/flows/claim-flow.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0060",
+      "path": "apps/web/src/flows/purchase-flow.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0061",
+      "path": "apps/web/src/flows/review-admission.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0062",
+      "path": "apps/web/src/home/live-hub.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0063",
+      "path": "apps/web/src/home/market-row.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0064",
+      "path": "apps/web/src/home/match-timeline.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0065",
+      "path": "apps/web/src/main.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0066",
+      "path": "apps/web/src/markets/market-economics.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0067",
+      "path": "apps/web/src/markets/market-model.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0068",
+      "path": "apps/web/src/markets/market-view.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0069",
+      "path": "apps/web/src/markets/pool-summary.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0070",
+      "path": "apps/web/src/operations/activity.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0071",
+      "path": "apps/web/src/operations/operation-list.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0072",
+      "path": "apps/web/src/purchases/payout-estimate.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0073",
+      "path": "apps/web/src/purchases/purchase-admission.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0074",
+      "path": "apps/web/src/purchases/purchase-runtime.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0075",
+      "path": "apps/web/src/purchases/trade-panel.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0076",
+      "path": "apps/web/src/purchases/trade-settings.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0077",
+      "path": "apps/web/src/purchases/trade-types.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0078",
+      "path": "apps/web/src/runtime/native-chain.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0079",
+      "path": "apps/web/src/runtime/production-host.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0080",
+      "path": "apps/web/src/social/accounting.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0081",
+      "path": "apps/web/src/social/share-card.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0082",
+      "path": "apps/web/src/social/share-context.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0083",
+      "path": "apps/web/src/social/snapshot-ingress.test.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0084",
+      "path": "apps/web/src/social/snapshot-ingress.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0085",
+      "path": "apps/web/src/social/social-view.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0086",
+      "path": "apps/web/src/social/social.css",
+      "kind": "asset",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0087",
+      "path": "apps/web/src/styles/app.css",
+      "kind": "asset",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0088",
+      "path": "apps/web/src/styles/glass.css",
+      "kind": "asset",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0089",
+      "path": "apps/web/src/styles/tokens.css",
+      "kind": "asset",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0090",
+      "path": "apps/web/src/wallet/auth-controller.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0091",
+      "path": "apps/web/src/wallet/indexeddb-journal.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0092",
+      "path": "apps/web/src/wallet/transaction-controller.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0093",
+      "path": "apps/web/src/wallet/wallet-panel.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0094",
+      "path": "apps/web/tsconfig.json",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0095",
+      "path": "apps/web/vite.config.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "candidate-main",
+      "path": "binary/keeper-main",
+      "kind": "binary",
+      "maxBytes": 67108864
+    },
+    {
+      "id": "candidate-elf",
+      "path": "binary/program.elf",
+      "kind": "elf",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0096",
+      "path": "clients/ts/package.json",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0097",
+      "path": "clients/ts/src/accounts.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0098",
+      "path": "clients/ts/src/amounts.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0099",
+      "path": "clients/ts/src/auth.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0100",
+      "path": "clients/ts/src/config.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0101",
+      "path": "clients/ts/src/demo-api.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0102",
+      "path": "clients/ts/src/generated/accounts/activeSlot.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0103",
+      "path": "clients/ts/src/generated/accounts/config.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0104",
+      "path": "clients/ts/src/generated/accounts/index.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0105",
+      "path": "clients/ts/src/generated/accounts/market.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0106",
+      "path": "clients/ts/src/generated/accounts/position.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0107",
+      "path": "clients/ts/src/generated/accounts/referralAccrual.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0108",
+      "path": "clients/ts/src/generated/accounts/referrerLedger.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0109",
+      "path": "clients/ts/src/generated/api/index.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0110",
+      "path": "clients/ts/src/generated/canonical.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0111",
+      "path": "clients/ts/src/generated/errors/flashpointMarket.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0112",
+      "path": "clients/ts/src/generated/errors/index.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0113",
+      "path": "clients/ts/src/generated/events/admissionExtended.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0114",
+      "path": "clients/ts/src/generated/events/bought.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0115",
+      "path": "clients/ts/src/generated/events/configChanged.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0116",
+      "path": "clients/ts/src/generated/events/index.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0117",
+      "path": "clients/ts/src/generated/events/marketCreated.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0118",
+      "path": "clients/ts/src/generated/events/paused.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0119",
+      "path": "clients/ts/src/generated/events/referralClaimed.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0120",
+      "path": "clients/ts/src/generated/events/referralSwept.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0121",
+      "path": "clients/ts/src/generated/events/resolved.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0122",
+      "path": "clients/ts/src/generated/events/resumed.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0123",
+      "path": "clients/ts/src/generated/events/settled.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0124",
+      "path": "clients/ts/src/generated/events/treasuryWithdrawn.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0125",
+      "path": "clients/ts/src/generated/events/voided.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0126",
+      "path": "clients/ts/src/generated/exact.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0127",
+      "path": "clients/ts/src/generated/index.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0128",
+      "path": "clients/ts/src/generated/instructions/buy.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0129",
+      "path": "clients/ts/src/generated/instructions/claimReferral.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0130",
+      "path": "clients/ts/src/generated/instructions/createMarket.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0131",
+      "path": "clients/ts/src/generated/instructions/extendAdmission.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0132",
+      "path": "clients/ts/src/generated/instructions/index.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0133",
+      "path": "clients/ts/src/generated/instructions/initConfig.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0134",
+      "path": "clients/ts/src/generated/instructions/openPosition.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0135",
+      "path": "clients/ts/src/generated/instructions/openReferralAccrual.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0136",
+      "path": "clients/ts/src/generated/instructions/openReferrerLedger.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0137",
+      "path": "clients/ts/src/generated/instructions/pause.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0138",
+      "path": "clients/ts/src/generated/instructions/probeProgramData.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0139",
+      "path": "clients/ts/src/generated/instructions/resolve.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0140",
+      "path": "clients/ts/src/generated/instructions/resume.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0141",
+      "path": "clients/ts/src/generated/instructions/setAuthorities.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0142",
+      "path": "clients/ts/src/generated/instructions/settlePosition.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0143",
+      "path": "clients/ts/src/generated/instructions/smoke.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0144",
+      "path": "clients/ts/src/generated/instructions/sweepReferral.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0145",
+      "path": "clients/ts/src/generated/instructions/void.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0146",
+      "path": "clients/ts/src/generated/instructions/withdrawTreasury.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0147",
+      "path": "clients/ts/src/generated/inventory.json",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0148",
+      "path": "clients/ts/src/generated/pdas/config.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0149",
+      "path": "clients/ts/src/generated/pdas/index.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0150",
+      "path": "clients/ts/src/generated/pdas/openPositionPosition.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0151",
+      "path": "clients/ts/src/generated/pdas/position.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0152",
+      "path": "clients/ts/src/generated/pdas/referralAccrual.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0153",
+      "path": "clients/ts/src/generated/pdas/referralVault.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0154",
+      "path": "clients/ts/src/generated/pdas/referrerLedger.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0155",
+      "path": "clients/ts/src/generated/pdas/vault.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0156",
+      "path": "clients/ts/src/generated/programs/flashpointMarket.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0157",
+      "path": "clients/ts/src/generated/programs/index.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0158",
+      "path": "clients/ts/src/generated/types/createMarketArgs.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0159",
+      "path": "clients/ts/src/generated/types/globalEnvelope.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0160",
+      "path": "clients/ts/src/generated/types/index.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0161",
+      "path": "clients/ts/src/generated/types/initAuthorities.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0162",
+      "path": "clients/ts/src/generated/types/marketEnvelope.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0163",
+      "path": "clients/ts/src/generated/types/outcome.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0164",
+      "path": "clients/ts/src/generated/types/setAuthoritiesArgs.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0165",
+      "path": "clients/ts/src/generated/types/settlementKind.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0166",
+      "path": "clients/ts/src/index.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0167",
+      "path": "clients/ts/src/journal.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0168",
+      "path": "clients/ts/src/quote.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0169",
+      "path": "clients/ts/src/read-api.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0170",
+      "path": "clients/ts/src/reconcile.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0171",
+      "path": "clients/ts/src/sender.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0172",
+      "path": "clients/ts/src/simulation.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0173",
+      "path": "clients/ts/src/social-api.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0174",
+      "path": "clients/ts/src/transaction.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0175",
+      "path": "clients/ts/src/wallet.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0176",
+      "path": "clients/ts/tsconfig.json",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0177",
+      "path": "clients/ts/tsconfig.test.json",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0178",
+      "path": "crates/curve-math/Cargo.toml",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0179",
+      "path": "crates/curve-math/src/core.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0180",
+      "path": "crates/curve-math/src/lib.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0181",
+      "path": "crates/curve-math/tests/curve_invariants.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0182",
+      "path": "crates/curve-math/tests/fp005_lower_payout.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0183",
+      "path": "crates/curve-math/tests/money_math.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0184",
+      "path": "crates/curve-math/tests/parity.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0185",
+      "path": "crates/keeper/Cargo.toml",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0186",
+      "path": "crates/keeper/examples/web_projection_fixture.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0187",
+      "path": "crates/keeper/src/api.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0188",
+      "path": "crates/keeper/src/auth.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0189",
+      "path": "crates/keeper/src/events.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0190",
+      "path": "crates/keeper/src/indexer/accounting.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0191",
+      "path": "crates/keeper/src/indexer/census.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0192",
+      "path": "crates/keeper/src/indexer/codec.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0193",
+      "path": "crates/keeper/src/indexer/history.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0194",
+      "path": "crates/keeper/src/indexer/mod.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0195",
+      "path": "crates/keeper/src/indexer/origin_artifact.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0196",
+      "path": "crates/keeper/src/indexer/read_api.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0197",
+      "path": "crates/keeper/src/indexer/reconcile.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0198",
+      "path": "crates/keeper/src/indexer/run.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0199",
+      "path": "crates/keeper/src/indexer/store.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0200",
+      "path": "crates/keeper/src/indexer/transaction.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0201",
+      "path": "crates/keeper/src/lib.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0202",
+      "path": "crates/keeper/src/local_rehearsal.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0203",
+      "path": "crates/keeper/src/local_run.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0204",
+      "path": "crates/keeper/src/main.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0205",
+      "path": "crates/keeper/src/model.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0206",
+      "path": "crates/keeper/src/native_main_process.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0207",
+      "path": "crates/keeper/src/native_public_hash.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0208",
+      "path": "crates/keeper/src/planner.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0209",
+      "path": "crates/keeper/src/public_replay.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0210",
+      "path": "crates/keeper/src/reconcile.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0211",
+      "path": "crates/keeper/src/reducer.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0212",
+      "path": "crates/keeper/src/replay.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0213",
+      "path": "crates/keeper/src/rpc.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0214",
+      "path": "crates/keeper/src/sender.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0215",
+      "path": "crates/keeper/src/social/mod.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0216",
+      "path": "crates/keeper/src/social/profile.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0217",
+      "path": "crates/keeper/src/social/share.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0218",
+      "path": "crates/keeper/src/social/x_link.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0219",
+      "path": "crates/keeper/src/social/x_provider.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0220",
+      "path": "crates/keeper/src/store.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0221",
+      "path": "crates/keeper/src/txline.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0222",
+      "path": "crates/keeper/tests/api_projection.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0223",
+      "path": "crates/keeper/tests/common/external_origin.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0224",
+      "path": "crates/keeper/tests/common/localhost_validator.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0225",
+      "path": "crates/keeper/tests/common/web_projection.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0226",
+      "path": "crates/keeper/tests/demo_api.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0227",
+      "path": "crates/keeper/tests/demo_control.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0228",
+      "path": "crates/keeper/tests/devnet_admission.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0229",
+      "path": "crates/keeper/tests/fixtures/indexer_rpc/legacy.json",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0230",
+      "path": "crates/keeper/tests/fixtures/indexer_rpc/v0.json",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0231",
+      "path": "crates/keeper/tests/fixtures/indexer_rpc/v1.json",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0232",
+      "path": "crates/keeper/tests/indexer_accounting.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0233",
+      "path": "crates/keeper/tests/indexer_api.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0234",
+      "path": "crates/keeper/tests/indexer_codec.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0235",
+      "path": "crates/keeper/tests/indexer_conservation.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0236",
+      "path": "crates/keeper/tests/indexer_history.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0237",
+      "path": "crates/keeper/tests/indexer_origin_artifact.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0238",
+      "path": "crates/keeper/tests/indexer_origin_source.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0239",
+      "path": "crates/keeper/tests/indexer_restart.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0240",
+      "path": "crates/keeper/tests/indexer_runner.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0241",
+      "path": "crates/keeper/tests/indexer_store.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0242",
+      "path": "crates/keeper/tests/k2_characterization.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0243",
+      "path": "crates/keeper/tests/localhost_restart.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0244",
+      "path": "crates/keeper/tests/public_replay.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0245",
+      "path": "crates/keeper/tests/replay_engine.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0246",
+      "path": "crates/keeper/tests/rpc_transport.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0247",
+      "path": "crates/keeper/tests/sender_recovery.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0248",
+      "path": "crates/keeper/tests/social_auth.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0249",
+      "path": "crates/keeper/tests/social_http.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0250",
+      "path": "crates/keeper/tests/social_profile.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0251",
+      "path": "crates/keeper/tests/social_share.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0252",
+      "path": "crates/keeper/tests/social_x_link.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0253",
+      "path": "crates/keeper/tests/store_transactions.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0254",
+      "path": "crates/keeper/tests/txline_normalizer.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0255",
+      "path": "crates/keeper/tests/wallet_auth.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0256",
+      "path": "crates/local-harness/Cargo.toml",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0257",
+      "path": "crates/local-harness/src/bin/web_fixture.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0258",
+      "path": "crates/local-harness/src/cu.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0259",
+      "path": "crates/local-harness/src/lib.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0260",
+      "path": "crates/local-harness/src/localhost.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0261",
+      "path": "crates/local-harness/src/program_fixture.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0262",
+      "path": "crates/local-harness/src/token_fixture.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0263",
+      "path": "crates/local-harness/tests/buy.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0264",
+      "path": "crates/local-harness/tests/buy_matrix.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0265",
+      "path": "crates/local-harness/tests/client_accounts.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0266",
+      "path": "crates/local-harness/tests/common/corpus_acceptance.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0267",
+      "path": "crates/local-harness/tests/common/fp005_fixture.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0268",
+      "path": "crates/local-harness/tests/common/fp005_native_setup.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "normal-module-fp005_normal_actions",
+      "path": "crates/local-harness/tests/common/fp005_normal_actions.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "normal-module-fp005_normal_native_artifacts",
+      "path": "crates/local-harness/tests/common/fp005_normal_native_artifacts.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "normal-module-fp005_sbf_numeric",
+      "path": "crates/local-harness/tests/common/fp005_sbf_numeric.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0269",
+      "path": "crates/local-harness/tests/common/indexer_fixture.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0270",
+      "path": "crates/local-harness/tests/common/keeper_fixture.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0271",
+      "path": "crates/local-harness/tests/common/public_corpus.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0272",
+      "path": "crates/local-harness/tests/config.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0273",
+      "path": "crates/local-harness/tests/create.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0274",
+      "path": "crates/local-harness/tests/cu_profile.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0275",
+      "path": "crates/local-harness/tests/events_cp5.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0276",
+      "path": "crates/local-harness/tests/financial_properties.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0277",
+      "path": "crates/local-harness/tests/fp003_abi_vectors.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0278",
+      "path": "crates/local-harness/tests/fp003_money_cycle.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0279",
+      "path": "crates/local-harness/tests/fp003_quote.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0280",
+      "path": "crates/local-harness/tests/fp003_terms_manifest.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0281",
+      "path": "crates/local-harness/tests/fp005_demo.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0282",
+      "path": "crates/local-harness/tests/idl_contract.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0283",
+      "path": "crates/local-harness/tests/indexer_direct_e2e.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0284",
+      "path": "crates/local-harness/tests/keeper_e2e.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0285",
+      "path": "crates/local-harness/tests/keeper_fence.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0286",
+      "path": "crates/local-harness/tests/ledger_parity.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0287",
+      "path": "crates/local-harness/tests/lifecycle.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0288",
+      "path": "crates/local-harness/tests/lifecycle_matrix.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0289",
+      "path": "crates/local-harness/tests/local_demo_void.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0290",
+      "path": "crates/local-harness/tests/master_resolved.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0291",
+      "path": "crates/local-harness/tests/master_void.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0292",
+      "path": "crates/local-harness/tests/money_out_substitution.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0293",
+      "path": "crates/local-harness/tests/o5_token.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0294",
+      "path": "crates/local-harness/tests/open.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0295",
+      "path": "crates/local-harness/tests/positive_matrix.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0296",
+      "path": "crates/local-harness/tests/referral_claim.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0297",
+      "path": "crates/local-harness/tests/referral_master.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0298",
+      "path": "crates/local-harness/tests/referral_parity.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0299",
+      "path": "crates/local-harness/tests/referral_substitution.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0300",
+      "path": "crates/local-harness/tests/referral_sweep.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0301",
+      "path": "crates/local-harness/tests/referral_void_real.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0302",
+      "path": "crates/local-harness/tests/referrer_changes.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0303",
+      "path": "crates/local-harness/tests/referrer_ledger_open.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0304",
+      "path": "crates/local-harness/tests/resolve.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0305",
+      "path": "crates/local-harness/tests/role_cp5.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0306",
+      "path": "crates/local-harness/tests/role_matrix.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0307",
+      "path": "crates/local-harness/tests/sbf_buy_parity.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0308",
+      "path": "crates/local-harness/tests/send_helper.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0309",
+      "path": "crates/local-harness/tests/settle_resolved.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0310",
+      "path": "crates/local-harness/tests/smoke_o1.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0311",
+      "path": "crates/local-harness/tests/source_manifest.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0312",
+      "path": "crates/local-harness/tests/token_fixture_option.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0313",
+      "path": "crates/local-harness/tests/treasury.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0314",
+      "path": "crates/local-harness/tests/void_negative.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0315",
+      "path": "crates/market-client/Cargo.toml",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0316",
+      "path": "crates/market-client/src/cu.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0317",
+      "path": "crates/market-client/src/lib.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0318",
+      "path": "crates/market-client/src/templates.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0319",
+      "path": "crates/market-client/src/transaction.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0320",
+      "path": "crates/market-client/tests/anchor_builder.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0321",
+      "path": "crates/market-client/tests/identity_vectors.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0322",
+      "path": "crates/market-client/tests/referral_builders.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0323",
+      "path": "crates/market-client/tests/template_vectors.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0324",
+      "path": "crates/market-client/tests/transaction_builder.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0325",
+      "path": "crates/wallet-auth/Cargo.toml",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0326",
+      "path": "crates/wallet-auth/src/challenge.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0327",
+      "path": "crates/wallet-auth/src/lib.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0328",
+      "path": "crates/wallet-auth/src/session.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0329",
+      "path": "crates/wallet-auth/tests/auth_contract.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0330",
+      "path": "package-lock.json",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0331",
+      "path": "package.json",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0332",
+      "path": "programs/market/Cargo.toml",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0333",
+      "path": "programs/market/src/buy.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0334",
+      "path": "programs/market/src/events.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0335",
+      "path": "programs/market/src/identity.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0336",
+      "path": "programs/market/src/instructions/config.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0337",
+      "path": "programs/market/src/instructions/create.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0338",
+      "path": "programs/market/src/instructions/mod.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0339",
+      "path": "programs/market/src/instructions/open.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0340",
+      "path": "programs/market/src/instructions/prefunded_pda.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0341",
+      "path": "programs/market/src/lib.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0342",
+      "path": "programs/market/src/lifecycle.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0343",
+      "path": "programs/market/src/math.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0344",
+      "path": "programs/market/src/referral_claim.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0345",
+      "path": "programs/market/src/referral_sweep.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0346",
+      "path": "programs/market/src/state.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0347",
+      "path": "programs/market/src/treasury.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "acceptance-input",
+      "path": "research/fp005/acceptance-cases.json",
+      "kind": "input",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0349",
+      "path": "research/fp005/bundle-contract.json",
+      "kind": "input",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0350",
+      "path": "research/fp005/catalog.json",
+      "kind": "input",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0351",
+      "path": "research/fp005/reconstructions/england-argentina-2026.json",
+      "kind": "input",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0352",
+      "path": "research/fp005/replay-expectations.json",
+      "kind": "input",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0353",
+      "path": "research/fp005/scenario-map.json",
+      "kind": "input",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0354",
+      "path": "research/v13/fixtures/alpha2_582.tsv",
+      "kind": "input",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0355",
+      "path": "research/v13/fixtures/quote_budget_1307.tsv",
+      "kind": "input",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0356",
+      "path": "research/v13/fixtures/stress_1746.tsv",
+      "kind": "input",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0357",
+      "path": "apps/web/src/api/market-queries.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0358",
+      "path": "apps/web/src/components/brand/brand-mark.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0359",
+      "path": "apps/web/src/display/roi-display.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0360",
+      "path": "apps/web/src/display/tokens.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0361",
+      "path": "apps/web/src/home/hub-view.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0362",
+      "path": "apps/web/src/home/market-question.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0363",
+      "path": "apps/web/src/home/match-clock.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0364",
+      "path": "apps/web/src/home/replay-goal.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0365",
+      "path": "apps/web/src/markets/chart-replay-motion.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0366",
+      "path": "apps/web/src/markets/market-activity.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0367",
+      "path": "apps/web/src/markets/market-chart.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0368",
+      "path": "apps/web/src/markets/market-chips.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0369",
+      "path": "apps/web/src/markets/market-comments.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0370",
+      "path": "apps/web/src/markets/market-preferences.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0371",
+      "path": "apps/web/src/markets/market-results.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0372",
+      "path": "apps/web/src/markets/market-tabs.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0373",
+      "path": "apps/web/src/markets/market-tools.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0374",
+      "path": "apps/web/src/markets/match-markets.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0375",
+      "path": "apps/web/src/markets/match-scrubber.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0376",
+      "path": "apps/web/src/markets/match-timeline.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0377",
+      "path": "apps/web/src/markets/scrub-model.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0378",
+      "path": "apps/web/src/markets/time-control.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0379",
+      "path": "apps/web/src/purchases/celebrated-purchases.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0380",
+      "path": "apps/web/src/purchases/model-position.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0381",
+      "path": "apps/web/src/purchases/model-ticket.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0382",
+      "path": "apps/web/src/purchases/pnl-card.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0383",
+      "path": "apps/web/src/purchases/position-text.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0384",
+      "path": "apps/web/src/purchases/your-position.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0385",
+      "path": "apps/web/src/social/leaderboard-view.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0386",
+      "path": "apps/web/src/social/profile-rail.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0387",
+      "path": "apps/web/src/social/wallet-profile.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0388",
+      "path": "apps/web/src/styles/ds33-chart.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0389",
+      "path": "apps/web/src/styles/ds33-hub.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0390",
+      "path": "apps/web/src/styles/ds33-layout.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0391",
+      "path": "apps/web/src/styles/ds33-profile.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0392",
+      "path": "apps/web/src/styles/ds33-social.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0393",
+      "path": "apps/web/src/styles/ds33-tabs.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0394",
+      "path": "apps/web/src/styles/ds33-ticket.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0395",
+      "path": "apps/web/src/styles/ds33-timeline.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0396",
+      "path": "apps/web/src/styles/ds33.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0397",
+      "path": "apps/web/src/styles/ds35-pnl.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0398",
+      "path": "apps/web/src/styles/ds35-results.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0399",
+      "path": "apps/web/src/styles/ds35-scrubber.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0400",
+      "path": "apps/web/src/styles/ds35-timecontrol.css",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0401",
+      "path": "crates/keeper/src/indexer/outcome.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0402",
+      "path": "crates/keeper/src/store/schema.sql",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0403",
+      "path": "apps/web/src/markets/live-markets.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0404",
+      "path": "apps/web/src/markets/live-time-bar.tsx",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0405",
+      "path": "apps/web/src/markets/live-time-source.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0406",
+      "path": "apps/web/src/markets/chart-price-scale.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0407",
+      "path": "clients/ts/src/bonus.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0408",
+      "path": "clients/ts/src/generated/accounts/bonusPass.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0409",
+      "path": "clients/ts/src/generated/accounts/claimCursor.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0410",
+      "path": "clients/ts/src/generated/events/bonusBatchApplied.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0411",
+      "path": "clients/ts/src/generated/events/bonusFallback.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0412",
+      "path": "clients/ts/src/generated/events/bonusPassClosed.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0413",
+      "path": "clients/ts/src/generated/events/claimCursorClosed.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0414",
+      "path": "clients/ts/src/generated/events/claimCursorFed.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0415",
+      "path": "clients/ts/src/generated/events/lateBonusEnabled.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0416",
+      "path": "clients/ts/src/generated/instructions/bonusBatch.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0417",
+      "path": "clients/ts/src/generated/instructions/bonusFallback.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0418",
+      "path": "clients/ts/src/generated/instructions/closeBonusPass.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0419",
+      "path": "clients/ts/src/generated/instructions/closeClaimCursor.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0420",
+      "path": "clients/ts/src/generated/instructions/enableLateBonus.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0421",
+      "path": "clients/ts/src/generated/instructions/feedClaimCursor.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0422",
+      "path": "clients/ts/src/generated/instructions/settleBonus.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0423",
+      "path": "clients/ts/src/generated/instructions/settleBonusValve.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0424",
+      "path": "clients/ts/src/generated/pdas/claimCursor.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0425",
+      "path": "clients/ts/src/generated/pdas/pass.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0426",
+      "path": "clients/ts/src/generated/types/buyRecord.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0427",
+      "path": "crates/keeper/src/bonus/cli.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0428",
+      "path": "crates/keeper/src/bonus/cli_tests.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0429",
+      "path": "crates/keeper/src/bonus/crank.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0430",
+      "path": "crates/keeper/src/bonus/crank_tests.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0431",
+      "path": "crates/keeper/src/bonus/driver.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0432",
+      "path": "crates/keeper/src/bonus/driver_tests.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0433",
+      "path": "crates/keeper/src/bonus/mod.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0434",
+      "path": "crates/keeper/src/bonus/tests.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0435",
+      "path": "programs/market/src/bonus.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0436",
+      "path": "programs/market/src/bonus/tests.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0437",
+      "path": "programs/market/src/late_bonus.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-source-0438",
+      "path": "programs/market/src/late_bonus/tests.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-000",
+      "path": "clients/ts/examples/direct.ts",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-001",
+      "path": "clients/ts/tools/run-tests.mjs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-002",
+      "path": "clients/ts/dist/examples/direct.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-003",
+      "path": "clients/ts/dist/src/accounts.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-004",
+      "path": "clients/ts/dist/src/amounts.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-005",
+      "path": "clients/ts/dist/src/auth.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-006",
+      "path": "clients/ts/dist/src/config.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-007",
+      "path": "clients/ts/dist/src/demo-api.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-008",
+      "path": "clients/ts/dist/src/generated/accounts/activeSlot.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-009",
+      "path": "clients/ts/dist/src/generated/accounts/config.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-010",
+      "path": "clients/ts/dist/src/generated/accounts/index.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-011",
+      "path": "clients/ts/dist/src/generated/accounts/market.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-012",
+      "path": "clients/ts/dist/src/generated/accounts/position.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-013",
+      "path": "clients/ts/dist/src/generated/accounts/referralAccrual.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-014",
+      "path": "clients/ts/dist/src/generated/accounts/referrerLedger.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-015",
+      "path": "clients/ts/dist/src/generated/api/index.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-016",
+      "path": "clients/ts/dist/src/generated/canonical.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-017",
+      "path": "clients/ts/dist/src/generated/errors/flashpointMarket.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-018",
+      "path": "clients/ts/dist/src/generated/errors/index.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-019",
+      "path": "clients/ts/dist/src/generated/events/admissionExtended.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-020",
+      "path": "clients/ts/dist/src/generated/events/bought.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-021",
+      "path": "clients/ts/dist/src/generated/events/configChanged.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-022",
+      "path": "clients/ts/dist/src/generated/events/index.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-023",
+      "path": "clients/ts/dist/src/generated/events/marketCreated.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-024",
+      "path": "clients/ts/dist/src/generated/events/paused.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-025",
+      "path": "clients/ts/dist/src/generated/events/referralClaimed.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-026",
+      "path": "clients/ts/dist/src/generated/events/referralSwept.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-027",
+      "path": "clients/ts/dist/src/generated/events/resolved.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-028",
+      "path": "clients/ts/dist/src/generated/events/resumed.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-029",
+      "path": "clients/ts/dist/src/generated/events/settled.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-030",
+      "path": "clients/ts/dist/src/generated/events/treasuryWithdrawn.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-031",
+      "path": "clients/ts/dist/src/generated/events/voided.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-032",
+      "path": "clients/ts/dist/src/generated/exact.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-033",
+      "path": "clients/ts/dist/src/generated/index.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-034",
+      "path": "clients/ts/dist/src/generated/instructions/buy.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-035",
+      "path": "clients/ts/dist/src/generated/instructions/claimReferral.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-036",
+      "path": "clients/ts/dist/src/generated/instructions/createMarket.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-037",
+      "path": "clients/ts/dist/src/generated/instructions/extendAdmission.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-038",
+      "path": "clients/ts/dist/src/generated/instructions/index.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-039",
+      "path": "clients/ts/dist/src/generated/instructions/initConfig.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-040",
+      "path": "clients/ts/dist/src/generated/instructions/openPosition.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-041",
+      "path": "clients/ts/dist/src/generated/instructions/openReferralAccrual.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-042",
+      "path": "clients/ts/dist/src/generated/instructions/openReferrerLedger.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-043",
+      "path": "clients/ts/dist/src/generated/instructions/pause.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-044",
+      "path": "clients/ts/dist/src/generated/instructions/probeProgramData.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-045",
+      "path": "clients/ts/dist/src/generated/instructions/resolve.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-046",
+      "path": "clients/ts/dist/src/generated/instructions/resume.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-047",
+      "path": "clients/ts/dist/src/generated/instructions/setAuthorities.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-048",
+      "path": "clients/ts/dist/src/generated/instructions/settlePosition.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-049",
+      "path": "clients/ts/dist/src/generated/instructions/smoke.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-050",
+      "path": "clients/ts/dist/src/generated/instructions/sweepReferral.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-051",
+      "path": "clients/ts/dist/src/generated/instructions/void.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-052",
+      "path": "clients/ts/dist/src/generated/instructions/withdrawTreasury.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-053",
+      "path": "clients/ts/dist/src/generated/pdas/config.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-054",
+      "path": "clients/ts/dist/src/generated/pdas/index.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-055",
+      "path": "clients/ts/dist/src/generated/pdas/openPositionPosition.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-056",
+      "path": "clients/ts/dist/src/generated/pdas/position.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-057",
+      "path": "clients/ts/dist/src/generated/pdas/referralAccrual.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-058",
+      "path": "clients/ts/dist/src/generated/pdas/referralVault.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-059",
+      "path": "clients/ts/dist/src/generated/pdas/referrerLedger.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-060",
+      "path": "clients/ts/dist/src/generated/pdas/vault.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-061",
+      "path": "clients/ts/dist/src/generated/programs/flashpointMarket.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-062",
+      "path": "clients/ts/dist/src/generated/programs/index.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-063",
+      "path": "clients/ts/dist/src/generated/types/createMarketArgs.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-064",
+      "path": "clients/ts/dist/src/generated/types/globalEnvelope.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-065",
+      "path": "clients/ts/dist/src/generated/types/index.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-066",
+      "path": "clients/ts/dist/src/generated/types/initAuthorities.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-067",
+      "path": "clients/ts/dist/src/generated/types/marketEnvelope.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-068",
+      "path": "clients/ts/dist/src/generated/types/outcome.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-069",
+      "path": "clients/ts/dist/src/generated/types/setAuthoritiesArgs.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-070",
+      "path": "clients/ts/dist/src/generated/types/settlementKind.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-071",
+      "path": "clients/ts/dist/src/index.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-072",
+      "path": "clients/ts/dist/src/journal.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-073",
+      "path": "clients/ts/dist/src/quote.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-074",
+      "path": "clients/ts/dist/src/read-api.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-075",
+      "path": "clients/ts/dist/src/reconcile.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-076",
+      "path": "clients/ts/dist/src/sender.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-077",
+      "path": "clients/ts/dist/src/simulation.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-078",
+      "path": "clients/ts/dist/src/social-api.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-079",
+      "path": "clients/ts/dist/src/transaction.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-080",
+      "path": "clients/ts/dist/src/wallet.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-081",
+      "path": "clients/ts/dist/src/bonus.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-082",
+      "path": "clients/ts/dist/src/generated/accounts/bonusPass.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-083",
+      "path": "clients/ts/dist/src/generated/accounts/claimCursor.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-084",
+      "path": "clients/ts/dist/src/generated/events/bonusBatchApplied.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-085",
+      "path": "clients/ts/dist/src/generated/events/bonusFallback.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-086",
+      "path": "clients/ts/dist/src/generated/events/bonusPassClosed.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-087",
+      "path": "clients/ts/dist/src/generated/events/claimCursorClosed.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-088",
+      "path": "clients/ts/dist/src/generated/events/claimCursorFed.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-089",
+      "path": "clients/ts/dist/src/generated/events/lateBonusEnabled.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-090",
+      "path": "clients/ts/dist/src/generated/instructions/bonusBatch.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-091",
+      "path": "clients/ts/dist/src/generated/instructions/bonusFallback.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-092",
+      "path": "clients/ts/dist/src/generated/instructions/closeBonusPass.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-093",
+      "path": "clients/ts/dist/src/generated/instructions/closeClaimCursor.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-094",
+      "path": "clients/ts/dist/src/generated/instructions/enableLateBonus.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-095",
+      "path": "clients/ts/dist/src/generated/instructions/feedClaimCursor.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-096",
+      "path": "clients/ts/dist/src/generated/instructions/settleBonus.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-097",
+      "path": "clients/ts/dist/src/generated/instructions/settleBonusValve.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-098",
+      "path": "clients/ts/dist/src/generated/pdas/claimCursor.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-099",
+      "path": "clients/ts/dist/src/generated/pdas/pass.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "sdk-runtime-100",
+      "path": "clients/ts/dist/src/generated/types/buyRecord.js",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-model-owner",
+      "path": "tools/fp005/evidence.py",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "public-model-assessment-input",
+      "path": "reports/fp005/arb-assessment.json",
+      "kind": "input",
+      "maxBytes": 65536
+    },
+    {
+      "id": "public-model-replay-input",
+      "path": "reports/fp005/public_replay.json",
+      "kind": "input",
+      "maxBytes": 65536
+    },
+    {
+      "id": "normal-module-fp005_sbf_void",
+      "path": "crates/local-harness/tests/common/fp005_sbf_void.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    },
+    {
+      "id": "normal-module-fp005_sbf_family_mechanisms",
+      "path": "crates/local-harness/tests/common/fp005_sbf_family_mechanisms.rs",
+      "kind": "source",
+      "maxBytes": 4194304
+    }
+  ]
+}

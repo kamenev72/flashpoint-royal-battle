@@ -1,0 +1,136 @@
+/* DS3.3 hub — owned by the FP-029 hub worker; tokens/rem only. */
+/* Live hub (screens/desktop/01-live-hub.png, states/hub-*.png, mobile-web/01). Surfaces: canvas for
+   scoreboard/timeline/side lists; ds-panel only for "Your open positions" and other-match cards. */
+.hub-view {display:flex;flex-direction:column;gap:1.5rem;min-width:0;color:var(--ds-text);font-family:var(--ds-font-body);}
+.hub-view h1,.hub-view h2,.hub-view h3,.hub-view p {margin:0;}
+
+/* Heading: LIVE NOW + feed badge */
+.hub-view-head {display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;}
+.hub-view-head h1 {font:italic 800 clamp(1.75rem,3vw,2.5rem)/1 var(--ds-font-display);text-transform:uppercase;letter-spacing:.01em;}
+.hub-view .hub-view-badge {display:inline-flex;align-items:center;gap:.4rem;min-height:1.5rem;padding:0 .5rem;border:var(--ds-border-1) solid transparent;border-radius:var(--ds-radius-1);font:600 .6875rem/1.2 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;white-space:normal;text-align:left;}
+.hub-view .hub-view-badge--live {background:var(--ds-lava);border-color:var(--ds-lava);color:var(--ds-ink);}
+.hub-view .hub-view-badge--stale {border-color:var(--ds-warning);border-style:dashed;color:var(--ds-warning);}
+.hub-view .hub-view-badge--archive {border-color:var(--ds-control-border);background:var(--ds-band);color:var(--ds-text-strong-2);}
+.hub-view .hub-view-badge--unknown {border-color:var(--ds-divider);color:var(--ds-text-2);}
+
+/* Grid: match card + 22rem side column */
+.hub-view-grid {display:grid;grid-template-columns:minmax(0,1fr) 22rem;gap:1.5rem;align-items:start;}
+.hub-view-match {display:flex;flex-direction:column;min-width:0;}
+
+/* Scoreboard on the canvas with pitch lines */
+.hub-view-scoreboard {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) fit-content(40%) minmax(0,1fr);align-items:center;gap:1.5rem;padding:1rem 0;border-bottom:var(--ds-border-1) solid var(--ds-divider);}
+.hub-view-pitch {position:absolute;inset:0;z-index:-1;inline-size:100%;block-size:100%;pointer-events:none;fill:none;stroke:var(--ds-pitch-line);stroke-width:var(--ds-border-2);opacity:.32;}
+.hub-view-team {display:flex;align-items:center;gap:.9rem;min-width:0;}
+.hub-view-team--0 {grid-column:1;grid-row:1;flex-direction:row-reverse;justify-content:flex-start;text-align:right;}
+.hub-view-team--1 {grid-column:3;grid-row:1;justify-content:flex-start;text-align:left;}
+.hub-view-team-name {min-width:0;font:italic 800 clamp(1.375rem,2.4vw,2.25rem)/.95 var(--ds-font-display);text-transform:uppercase;overflow-wrap:anywhere;}
+.hub-view-crest {display:grid;place-items:center;flex:none;inline-size:3rem;block-size:3rem;border-radius:var(--ds-radius-pill);background:var(--ds-raised);border:var(--ds-border-2) solid var(--ds-divider);overflow:hidden;}
+.hub-view-crest svg {inline-size:1.75rem;block-size:1.75rem;}
+.hub-view-mid {grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:center;gap:.4rem;min-width:0;text-align:center;}
+.hub-view-mid .ds3-score-stage {display:flex;flex-direction:column;align-items:center;gap:.4rem;overflow:visible;}
+.hub-view-mid .ds3-score-value {display:flex;align-items:baseline;gap:.08em;margin:0;font:italic 800 clamp(3.25rem,6vw,5rem)/.86 var(--ds-font-display);color:var(--ds-lava);font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap;}
+.hub-view-mid .ds3-score-value>span:nth-child(2) {font-size:.8em;}
+.hub-view-mid .score-label {margin:0;font:500 var(--ds-fs-micro)/1.4 var(--ds-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-text-3);}
+.hub-view-mid .match-clock {max-inline-size:100%;}
+.hub-view-mid .match-clock-age {max-width:none;}
+/* reference archive/stale plate: "● 58′ REPLAY" — no period, state word in text-2 (word kept for tests/AT) */
+.hub-view-mid .match-clock[data-state=replay] .match-clock-period {display:none;}
+.hub-view-mid .match-clock .clock-replay {color:var(--ds-text-2);}
+
+/* MATCH TIMELINE row + MODEL preview */
+.hub-view-row-head {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;padding:1.25rem 0 .4rem;}
+.hub-view-label {font:600 var(--ds-fs-label)/1.2 var(--ds-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-text-2);}
+/* MODEL PREVIEW · Replay goal (src/home/replay-goal.tsx) — reusable on the market page; tokens only. */
+.replay-goal {display:contents;}
+.ui-button.replay-goal-trigger {display:inline-flex;align-items:center;min-height:var(--ds-target);padding:0 .25rem;border:0;background:none;color:var(--ds-text-2);font:600 var(--ds-fs-label)/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transform:none;}
+.ui-button.replay-goal-trigger .ui-button-label {display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem;transform:none;overflow-wrap:normal;text-align:left;}
+.ui-button.replay-goal-trigger:hover:not([aria-disabled=true]) {background:none;color:var(--ds-text);}
+.ui-button.replay-goal-trigger:active:not([aria-disabled=true]) {color:var(--ds-lava-soft);}
+.ui-button.replay-goal-trigger:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+.ui-button.replay-goal-trigger[aria-disabled=true] {color:var(--ds-text-disabled);cursor:not-allowed;}
+.replay-goal-model {display:inline-flex;align-items:center;min-height:1.5rem;padding:0 .5rem;border:var(--ds-border-1) dashed var(--ds-lava-soft);border-radius:var(--ds-radius-1);color:var(--ds-lava-soft);font:600 .6875rem/1 var(--ds-font-mono);letter-spacing:.1em;white-space:nowrap;}
+.replay-goal-trigger[aria-disabled=true] .replay-goal-model {border-color:var(--ds-text-disabled);color:var(--ds-text-disabled);}
+/* Score change over the scoring side's digit: the real digit is only hidden visually while the MODEL digit plays. */
+.replay-goal[data-replay-side="0"] .ds3-score-value>span:first-child,.replay-goal[data-replay-side="1"] .ds3-score-value>span:last-child {visibility:hidden;}
+.replay-goal[data-replay-goal] .ds3-score-stage {overflow:visible;}
+.replay-goal-score {position:absolute;left:var(--replay-left);top:var(--replay-top);inline-size:var(--replay-width);block-size:var(--replay-height);z-index:2;pointer-events:none;font-size:var(--replay-digit-size);}
+.replay-goal-score .ds3-score-model {position:absolute;inset:0;font-size:inherit;}
+.replay-goal-score .ds3-score-model>p {position:absolute;left:50%;bottom:calc(100% + .35rem);transform:translateX(-50%);margin:0;padding:.15rem .4rem;white-space:nowrap;border:var(--ds-border-1) dashed var(--ds-lava-soft);background:var(--ds-canvas);color:var(--ds-lava-soft);font:600 .625rem/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;}
+.replay-goal-score .ds3-score-model .ds3-score-stage {position:absolute;inset:0;inline-size:100%;block-size:100%;max-inline-size:none;overflow:visible;}
+.replay-goal-score .ds3-score-model-final {inline-size:100%;block-size:100%;font-size:inherit;}
+.replay-goal-score .ds3-score-change {block-size:100%;font-size:inherit;}
+.replay-goal-score .ds3-score-glyphs,.replay-goal-score .ds3-score-change[data-side="1"] .ds3-score-glyphs {inset:0;inline-size:100%;}
+@media (prefers-reduced-motion:reduce) {.replay-goal-score {display:none;}}
+.hub-view-timeline {padding:0 0 .75rem;min-width:0;}
+/* hub: no "you are here" outline on the featured lane (market page keeps it); hover/focus rings stay */
+.hub-view-timeline .ds3-mtl-lane[data-current]:not(:hover):not(:focus-visible) .ds3-mtl-bar {box-shadow:none;}
+.hub-view-markets {min-width:0;border-top:var(--ds-border-1) solid var(--ds-divider);padding-top:1.25rem;}
+.hub-view-markets .ds3-mm {margin-block-start:0;}
+.hub-view-markets .ds3-mm-head {flex-wrap:wrap;}
+.hub-view-markets .ds3-mm-head>span {white-space:normal;}
+
+/* Side column */
+.hub-view-side {display:flex;flex-direction:column;gap:1.5rem;min-width:0;}
+.hub-view-block {display:flex;flex-direction:column;gap:.5rem;min-width:0;}
+.hub-view-block-head {display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;}
+.hub-view-block-head h2 {font:italic 700 var(--ds-fs-h3)/1.05 var(--ds-font-display);text-transform:uppercase;}
+.hub-view-positions {gap:.75rem;padding:1rem;background:var(--ds-panel);border:var(--ds-border-1) solid var(--ds-divider);}
+.hub-view-all {display:inline-flex;align-items:center;min-height:var(--ds-target);padding:0 .25rem;color:var(--ds-text-2);font:600 var(--ds-fs-label)/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;}
+.hub-view-all:hover {color:var(--ds-text);}
+.hub-view-all:focus-visible {outline:none;box-shadow:var(--ds-shadow-focus);}
+/* DS3.3 DataState (compact): label line + one reason line; on the canvas it opens with a divider, inside the panel it does not. */
+.hub-view-state {display:flex;flex-direction:column;gap:var(--ds-space-2);padding:0;border-top:0;}
+/* reference side heads: no rule, the state micro sits on the right of the heading row (fp.css .micro) */
+.hub-view-block {position:relative;}
+.hub-view-block:has(> .hub-view-state) > .hub-view-block-head {padding-right:7.5rem;}
+.hub-view-block .hub-view-state-label {position:absolute;top:.35rem;right:0;font:500 .75rem/1 var(--ds-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-text-3);}
+.hub-view-positions .hub-view-state-label {top:1.4rem;right:1rem;}
+.hub-view-state-line {margin:0;font:500 .875rem/1.4 var(--ds-font-body);color:var(--ds-text);}
+
+/* How it works: three columns on the canvas */
+.how-steps {border-top:var(--ds-border-1) solid var(--ds-divider);padding-top:1.25rem;}
+.how-steps-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:0;padding:0;list-style:none;}
+.how-step {display:flex;flex-direction:column;gap:.35rem;min-width:0;}
+.how-step-key {font:600 var(--ds-fs-label)/1.2 var(--ds-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-lava);}
+.how-steps .how-step-title {margin:0;font:italic 700 var(--ds-fs-h3)/1.05 var(--ds-font-display);text-transform:uppercase;color:var(--ds-text);}
+.how-step-body {margin:0;font-size:.9375rem;line-height:1.5;color:var(--ds-text-2);}
+
+/* ── Compact first screen (operator 13.10 ~04:25): at 1440×900 / 1280×800 the scoreboard (≤7.5rem), timeline and the
+   first market card with "Open market" fit above the fold; the side column starts at the top beside the title. ── */
+.hub-view {gap:1.25rem;}
+.hub-view-main {display:flex;flex-direction:column;gap:.5rem;min-width:0;}
+.hub-view-head {gap:.6rem;}
+.hub-view-head h1 {font-size:clamp(1.5rem,2.2vw,2rem);}
+.hub-view-scoreboard {grid-template-columns:minmax(0,1fr) fit-content(60%) minmax(0,1fr);gap:1rem;padding:.375rem 0 .5rem;}
+.hub-view-team {gap:.75rem;}
+.hub-view-team-name {font-size:clamp(1.25rem,2vw,1.75rem);}
+.hub-view-crest {inline-size:2.5rem;block-size:2.5rem;}
+.hub-view-crest svg {inline-size:1.5rem;block-size:1.5rem;}
+/* score on its own row; clock plate + the as-of line form one group centred on the score axis (wraps to its own centred line when it does not fit) */
+.hub-view-mid .ds3-score-stage {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:.75rem;row-gap:.2rem;}
+.hub-view-mid .match-clock-plate {padding:.25rem .6rem;}
+.hub-view-mid .match-clock-value {font-size:1.125rem;}
+.hub-view-mid .ds3-score-value {flex:0 0 100%;justify-content:center;font-size:clamp(2.5rem,3.4vw,3rem);}
+.hub-view-mid .ds3-score-stage>.score-label {text-align:center;}
+.hub-view-row-head {padding:.5rem 0 0;}
+.hub-view-timeline {padding:0 0 .25rem;}
+.hub-view-markets {padding-top:.75rem;}
+.hub-view-side {gap:1.25rem;}
+@media (max-width:68.75rem) {
+ .hub-view-grid {grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:45rem) {
+ .replay-goal-m-hide {display:none;}
+ .hub-view-mid .ds3-score-stage {display:flex;flex-direction:column;align-items:center;gap:.4rem;}
+ .hub-view-mid .ds3-score-stage>.score-label {position:absolute;top:100%;left:50%;transform:translateX(-50%);inline-size:calc(100vw - 2rem);margin-top:.5rem;font-size:.6875rem;letter-spacing:.06em;text-align:center;}
+ .hub-view {gap:1.25rem;}
+ .hub-view-scoreboard {grid-template-columns:minmax(0,1fr) fit-content(50%) minmax(0,1fr);gap:.5rem;padding:.75rem 0 2.25rem;}
+ .hub-view-team,.hub-view-team--0,.hub-view-team--1 {flex-direction:column;justify-content:center;align-items:center;gap:.4rem;text-align:center;}
+ .hub-view-crest {inline-size:2.25rem;block-size:2.25rem;}
+ .hub-view-crest svg {inline-size:1.25rem;block-size:1.25rem;}
+ .hub-view-team-name {font-size:1.125rem;}
+ .hub-view-mid .ds3-score-value {font-size:3.25rem;}
+ .hub-view-mid .match-clock-value {font-size:1.125rem;}
+ .how-steps-list {grid-template-columns:minmax(0,1fr);gap:1.25rem;}
+}
+@media (max-width:22.5rem) {.hub-view-scoreboard {padding-bottom:2.875rem;}}

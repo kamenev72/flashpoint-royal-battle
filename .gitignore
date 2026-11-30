@@ -1,0 +1,37 @@
+.env
+.env.*
+!.env.example
+*keypair*.json
+*-wallet.json
+target/
+/target
+node_modules/
+.venv/
+.svm-venv/
+__pycache__/
+*.pyc
+.DS_Store
+test-ledger/
+.local/
+
+# FP-001 CP3 imports only compact text fixtures from the owner-authored v13 study.
+/research/v13/*.json
+/research/v13/**/*.json
+
+# secrets — never commit (added by txline-studio)
+.txline_creds.json
+.txline_creds.json.*
+*.keypair.json
+id.json
+wallet*.json
+.txline_record/
+
+# Flashpoint workflow private artifacts
+.fp/
+.claude/settings.local.json
+
+# FP-003 local compiled SDK and browser test output.
+/clients/ts/dist/
+/apps/web/dist/
+/apps/web/test-results/
+/apps/web/playwright-report/

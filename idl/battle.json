@@ -1,0 +1,2407 @@
+{
+  "address": "CjRZ9JiX4wp7MtTFnSdHszFJSV7kZpC1Kyapxp1xpfsk",
+  "metadata": {
+    "name": "flashpoint_battle",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "add_tickets",
+      "docs": [
+        "Buy `tickets` more tickets for a joined entry before the join deadline."
+      ],
+      "discriminator": [
+        91,
+        52,
+        137,
+        117,
+        164,
+        88,
+        20,
+        147
+      ],
+      "accounts": [
+        {
+          "name": "battle",
+          "writable": true
+        },
+        {
+          "name": "entry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  110,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "battle"
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              }
+            ]
+          }
+        },
+        {
+          "name": "player",
+          "signer": true
+        },
+        {
+          "name": "player_token",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "tickets",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "cancel",
+      "discriminator": [
+        232,
+        219,
+        223,
+        41,
+        219,
+        236,
+        220,
+        190
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "battle",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "reason",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "claim_prize",
+      "discriminator": [
+        157,
+        233,
+        139,
+        121,
+        246,
+        62,
+        234,
+        235
+      ],
+      "accounts": [
+        {
+          "name": "battle",
+          "writable": true
+        },
+        {
+          "name": "entry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  110,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "battle"
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              }
+            ]
+          }
+        },
+        {
+          "name": "player",
+          "signer": true
+        },
+        {
+          "name": "player_token",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_window",
+      "discriminator": [
+        254,
+        46,
+        169,
+        88,
+        40,
+        214,
+        216,
+        17
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "keeper",
+          "signer": true
+        },
+        {
+          "name": "battle",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "round",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "create_battle",
+      "discriminator": [
+        2,
+        249,
+        54,
+        216,
+        42,
+        99,
+        187,
+        102
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "keeper",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "battle",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  97,
+                  116,
+                  116,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "args.battle_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "battle"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "CreateBattleArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "end_match",
+      "discriminator": [
+        34,
+        116,
+        122,
+        191,
+        100,
+        222,
+        20,
+        117
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "keeper",
+          "signer": true
+        },
+        {
+          "name": "battle",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "finalize",
+      "discriminator": [
+        171,
+        61,
+        218,
+        56,
+        127,
+        115,
+        12,
+        217
+      ],
+      "accounts": [
+        {
+          "name": "battle",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "halftime",
+      "discriminator": [
+        229,
+        222,
+        234,
+        159,
+        69,
+        158,
+        203,
+        170
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "keeper",
+          "signer": true
+        },
+        {
+          "name": "battle",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_config",
+      "discriminator": [
+        23,
+        235,
+        115,
+        232,
+        168,
+        96,
+        1,
+        231
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "upgrade_authority",
+          "signer": true
+        },
+        {
+          "name": "program_data"
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "treasury"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "admin",
+          "type": "pubkey"
+        },
+        {
+          "name": "keeper",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "join",
+      "docs": [
+        "Enter with `tickets` tickets at `entry_amount` each."
+      ],
+      "discriminator": [
+        206,
+        55,
+        2,
+        106,
+        113,
+        220,
+        17,
+        163
+      ],
+      "accounts": [
+        {
+          "name": "battle",
+          "writable": true
+        },
+        {
+          "name": "entry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  110,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "battle"
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              }
+            ]
+          }
+        },
+        {
+          "name": "player",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "player_token",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tickets",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "open_round",
+      "discriminator": [
+        66,
+        235,
+        123,
+        240,
+        8,
+        35,
+        185,
+        159
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "keeper",
+          "signer": true
+        },
+        {
+          "name": "battle",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "OpenRoundArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "refund",
+      "discriminator": [
+        2,
+        96,
+        183,
+        251,
+        63,
+        208,
+        46,
+        46
+      ],
+      "accounts": [
+        {
+          "name": "battle",
+          "writable": true
+        },
+        {
+          "name": "entry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  110,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "battle"
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              }
+            ]
+          }
+        },
+        {
+          "name": "player",
+          "signer": true
+        },
+        {
+          "name": "player_token",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "resolve_round",
+      "discriminator": [
+        165,
+        114,
+        237,
+        158,
+        1,
+        36,
+        70,
+        254
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "keeper",
+          "signer": true
+        },
+        {
+          "name": "battle",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "round",
+          "type": "u8"
+        },
+        {
+          "name": "winner",
+          "type": "u8"
+        },
+        {
+          "name": "event_ts",
+          "type": "i64"
+        },
+        {
+          "name": "answer_half",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "set_config",
+      "docs": [
+        "The admin rotates admin, keeper and treasury. The admin after the call signs too (an",
+        "unchanged admin signs both roles), so a mistyped key cannot lock Config for good."
+      ],
+      "discriminator": [
+        108,
+        158,
+        154,
+        175,
+        212,
+        98,
+        52,
+        66
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "new_admin",
+          "docs": [
+            "The admin after this call, equal to the `admin` argument."
+          ],
+          "signer": true
+        },
+        {
+          "name": "treasury"
+        }
+      ],
+      "args": [
+        {
+          "name": "admin",
+          "type": "pubkey"
+        },
+        {
+          "name": "keeper",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "start_battle",
+      "discriminator": [
+        87,
+        12,
+        31,
+        196,
+        33,
+        191,
+        140,
+        147
+      ],
+      "accounts": [
+        {
+          "name": "battle",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "submit_pick",
+      "discriminator": [
+        253,
+        40,
+        90,
+        222,
+        41,
+        24,
+        188,
+        121
+      ],
+      "accounts": [
+        {
+          "name": "battle",
+          "writable": true
+        },
+        {
+          "name": "entry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  110,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "battle"
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              }
+            ]
+          }
+        },
+        {
+          "name": "player",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "round",
+          "type": "u8"
+        },
+        {
+          "name": "outcome",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "withdraw_fee",
+      "docs": [
+        "The admin moves fees and dust to the Config treasury, once, after finalization."
+      ],
+      "discriminator": [
+        14,
+        122,
+        231,
+        218,
+        31,
+        238,
+        223,
+        150
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "battle",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "treasury",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Battle",
+      "discriminator": [
+        81,
+        148,
+        121,
+        71,
+        63,
+        166,
+        116,
+        24
+      ]
+    },
+    {
+      "name": "Config",
+      "discriminator": [
+        155,
+        12,
+        170,
+        224,
+        30,
+        250,
+        204,
+        130
+      ]
+    },
+    {
+      "name": "Entry",
+      "discriminator": [
+        63,
+        18,
+        152,
+        113,
+        215,
+        246,
+        221,
+        250
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "BattleCancelled",
+      "discriminator": [
+        52,
+        123,
+        54,
+        137,
+        90,
+        187,
+        138,
+        60
+      ]
+    },
+    {
+      "name": "BattleCreated",
+      "discriminator": [
+        33,
+        66,
+        118,
+        96,
+        130,
+        0,
+        113,
+        218
+      ]
+    },
+    {
+      "name": "BattleFinalized",
+      "discriminator": [
+        88,
+        137,
+        30,
+        134,
+        131,
+        73,
+        223,
+        25
+      ]
+    },
+    {
+      "name": "BattleStarted",
+      "discriminator": [
+        235,
+        52,
+        57,
+        175,
+        248,
+        203,
+        38,
+        226
+      ]
+    },
+    {
+      "name": "FeeWithdrawn",
+      "discriminator": [
+        167,
+        107,
+        0,
+        35,
+        67,
+        79,
+        125,
+        118
+      ]
+    },
+    {
+      "name": "HalftimeApplied",
+      "discriminator": [
+        117,
+        124,
+        202,
+        197,
+        43,
+        173,
+        124,
+        216
+      ]
+    },
+    {
+      "name": "Joined",
+      "discriminator": [
+        16,
+        20,
+        44,
+        48,
+        132,
+        189,
+        68,
+        98
+      ]
+    },
+    {
+      "name": "MatchEnded",
+      "discriminator": [
+        13,
+        110,
+        70,
+        20,
+        143,
+        199,
+        207,
+        66
+      ]
+    },
+    {
+      "name": "PickSubmitted",
+      "discriminator": [
+        126,
+        34,
+        14,
+        69,
+        91,
+        212,
+        26,
+        173
+      ]
+    },
+    {
+      "name": "PrizeClaimed",
+      "discriminator": [
+        213,
+        150,
+        192,
+        76,
+        199,
+        33,
+        212,
+        38
+      ]
+    },
+    {
+      "name": "Refunded",
+      "discriminator": [
+        35,
+        103,
+        149,
+        246,
+        196,
+        123,
+        221,
+        99
+      ]
+    },
+    {
+      "name": "RoundApplied",
+      "discriminator": [
+        11,
+        57,
+        200,
+        246,
+        49,
+        174,
+        239,
+        49
+      ]
+    },
+    {
+      "name": "RoundOpened",
+      "discriminator": [
+        99,
+        173,
+        228,
+        72,
+        142,
+        57,
+        109,
+        178
+      ]
+    },
+    {
+      "name": "TicketsAdded",
+      "discriminator": [
+        44,
+        223,
+        162,
+        253,
+        86,
+        216,
+        8,
+        190
+      ]
+    },
+    {
+      "name": "WindowClosed",
+      "discriminator": [
+        121,
+        79,
+        118,
+        86,
+        121,
+        66,
+        96,
+        11
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "ForeignProgramData",
+      "msg": "ProgramData does not belong to this program"
+    },
+    {
+      "code": 6001,
+      "name": "WrongUpgradeAuthority",
+      "msg": "Signer is not the upgrade authority"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidMint",
+      "msg": "Mint must be the configured six-decimal mint"
+    },
+    {
+      "code": 6003,
+      "name": "NotAdmin",
+      "msg": "Only the admin may change Config"
+    },
+    {
+      "code": 6004,
+      "name": "NotKeeper",
+      "msg": "Only the keeper may do this"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidVault",
+      "msg": "Vault does not belong to this battle"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidTreasury",
+      "msg": "Treasury differs from Config"
+    },
+    {
+      "code": 6007,
+      "name": "NotOwnWallet",
+      "msg": "Payouts go only to the player's own token account"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidEntryAmount",
+      "msg": "Entry amount must be positive"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidMinPlayers",
+      "msg": "Minimum players out of range"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidDeadline",
+      "msg": "Join deadline must be in the future"
+    },
+    {
+      "code": 6011,
+      "name": "InvalidWindow",
+      "msg": "Window or delta out of range"
+    },
+    {
+      "code": 6012,
+      "name": "NotJoining",
+      "msg": "Battle is not taking entries"
+    },
+    {
+      "code": 6013,
+      "name": "JoinClosed",
+      "msg": "Join deadline has passed"
+    },
+    {
+      "code": 6014,
+      "name": "JoinStillOpen",
+      "msg": "Join deadline has not passed yet"
+    },
+    {
+      "code": 6015,
+      "name": "BattleFull",
+      "msg": "Battle is full"
+    },
+    {
+      "code": 6016,
+      "name": "NotLive",
+      "msg": "Battle is not live"
+    },
+    {
+      "code": 6017,
+      "name": "InvalidOutcomes",
+      "msg": "A round has two or three outcomes"
+    },
+    {
+      "code": 6018,
+      "name": "TooManyRounds",
+      "msg": "No more rounds in this battle"
+    },
+    {
+      "code": 6019,
+      "name": "TooManyOpenRounds",
+      "msg": "Too many rounds open at once"
+    },
+    {
+      "code": 6020,
+      "name": "RoundNotOpen",
+      "msg": "Round is not open"
+    },
+    {
+      "code": 6021,
+      "name": "WindowClosed",
+      "msg": "Pick window is closed"
+    },
+    {
+      "code": 6022,
+      "name": "WindowOpen",
+      "msg": "Pick window is still open"
+    },
+    {
+      "code": 6023,
+      "name": "InvalidOutcome",
+      "msg": "Outcome out of range"
+    },
+    {
+      "code": 6024,
+      "name": "PlayerOut",
+      "msg": "Player is out"
+    },
+    {
+      "code": 6025,
+      "name": "AlreadyPicked",
+      "msg": "Player already picked in this round"
+    },
+    {
+      "code": 6026,
+      "name": "WrongHalf",
+      "msg": "Answer half differs from the current half"
+    },
+    {
+      "code": 6027,
+      "name": "EventTimeOutOfOrder",
+      "msg": "Event time is in the future, or (event time, round) does not follow the last applied round"
+    },
+    {
+      "code": 6028,
+      "name": "FirstHalfRoundOpen",
+      "msg": "A first-half round is still open"
+    },
+    {
+      "code": 6029,
+      "name": "RoundsStillOpen",
+      "msg": "Rounds are still open"
+    },
+    {
+      "code": 6030,
+      "name": "NotEnded",
+      "msg": "Full time is not recorded"
+    },
+    {
+      "code": 6031,
+      "name": "NoSurvivors",
+      "msg": "No survivors"
+    },
+    {
+      "code": 6032,
+      "name": "MoneyNotConserved",
+      "msg": "Payouts and fees do not add up to the entries"
+    },
+    {
+      "code": 6033,
+      "name": "NotFinal",
+      "msg": "Battle is not finalized"
+    },
+    {
+      "code": 6034,
+      "name": "AlreadyClaimed",
+      "msg": "Prize already claimed"
+    },
+    {
+      "code": 6035,
+      "name": "CannotCancel",
+      "msg": "Battle cannot be cancelled now"
+    },
+    {
+      "code": 6036,
+      "name": "InvalidCancelReason",
+      "msg": "Keeper must cancel with a match reason"
+    },
+    {
+      "code": 6037,
+      "name": "NotCancelled",
+      "msg": "Battle is not cancelled"
+    },
+    {
+      "code": 6038,
+      "name": "AlreadyRefunded",
+      "msg": "Entry already refunded"
+    },
+    {
+      "code": 6039,
+      "name": "FeeAlreadyWithdrawn",
+      "msg": "Fee already withdrawn"
+    },
+    {
+      "code": 6040,
+      "name": "Overflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6041,
+      "name": "NewAdminSignatureRequired",
+      "msg": "The admin after set_config must sign it"
+    },
+    {
+      "code": 6042,
+      "name": "InvalidTickets",
+      "msg": "Buy at least one ticket"
+    }
+  ],
+  "types": [
+    {
+      "name": "Battle",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle_id",
+            "type": "u64"
+          },
+          {
+            "name": "entry_amount",
+            "type": "u64"
+          },
+          {
+            "name": "pot",
+            "docs": [
+              "Entries minus fees taken so far."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "fee_total",
+            "type": "u64"
+          },
+          {
+            "name": "prize",
+            "type": "u64"
+          },
+          {
+            "name": "dust",
+            "type": "u64"
+          },
+          {
+            "name": "join_deadline",
+            "type": "i64"
+          },
+          {
+            "name": "started_at",
+            "type": "i64"
+          },
+          {
+            "name": "ended_at",
+            "type": "i64"
+          },
+          {
+            "name": "last_event_ts",
+            "type": "i64"
+          },
+          {
+            "name": "window_secs",
+            "type": "i64"
+          },
+          {
+            "name": "delta_secs",
+            "type": "i64"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "match_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "rules_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "players",
+            "docs": [
+              "Players (wallets) joined."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "alive",
+            "docs": [
+              "Alive tickets."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "min_players",
+            "type": "u32"
+          },
+          {
+            "name": "claimed",
+            "docs": [
+              "Tickets paid a prize."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "refunded",
+            "docs": [
+              "Tickets refunded."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "alive_wallets",
+            "docs": [
+              "Alive players (wallets); the lone survivor is one player, whatever its tickets."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "tickets",
+            "docs": [
+              "Tickets bought, at `entry_amount` each."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "_pad32",
+            "type": "u32"
+          },
+          {
+            "name": "state",
+            "type": "u8"
+          },
+          {
+            "name": "phase",
+            "docs": [
+              "1 = first half, 2 = second half (0 before the start)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "rounds_len",
+            "type": "u8"
+          },
+          {
+            "name": "steps_len",
+            "type": "u8"
+          },
+          {
+            "name": "open_count",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "fee_withdrawn",
+            "type": "u8"
+          },
+          {
+            "name": "steps",
+            "docs": [
+              "Applied rounds by index, and `HALFTIME_STEP`, in application order."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "slots",
+            "docs": [
+              "Round index occupying each histogram slot, or `FREE_SLOT`."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                4
+              ]
+            }
+          },
+          {
+            "name": "cancel_reason",
+            "type": "u8"
+          },
+          {
+            "name": "last_round_plus_one",
+            "docs": [
+              "1 + index of the last applied round, 0 before the first; with `last_event_ts` it is the",
+              "position `engine::in_canonical_order` checks."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "_pad8",
+            "type": {
+              "array": [
+                "u8",
+                2
+              ]
+            }
+          },
+          {
+            "name": "rounds",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "Round"
+                  }
+                },
+                24
+              ]
+            }
+          },
+          {
+            "name": "hist",
+            "docs": [
+              "Alive tickets per (lives, pick in each open slot); see `engine`."
+            ],
+            "type": {
+              "array": [
+                "u32",
+                512
+              ]
+            }
+          },
+          {
+            "name": "hist_wallets",
+            "docs": [
+              "Alive players (wallets) in the same cells, moved with `hist`."
+            ],
+            "type": {
+              "array": [
+                "u32",
+                512
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "BattleCancelled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "reason",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BattleCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "battle_id",
+            "type": "u64"
+          },
+          {
+            "name": "match_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "entry_amount",
+            "type": "u64"
+          },
+          {
+            "name": "min_players",
+            "type": "u32"
+          },
+          {
+            "name": "join_deadline",
+            "type": "i64"
+          },
+          {
+            "name": "window_secs",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BattleFinalized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "survivors",
+            "docs": [
+              "Surviving tickets; `prize` is per ticket."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "prize",
+            "type": "u64"
+          },
+          {
+            "name": "dust",
+            "type": "u64"
+          },
+          {
+            "name": "fee_total",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BattleStarted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "started",
+            "type": "bool"
+          },
+          {
+            "name": "players",
+            "type": "u32"
+          },
+          {
+            "name": "tickets",
+            "type": "u32"
+          },
+          {
+            "name": "pot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Config",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "keeper",
+            "docs": [
+              "Opens battles and rounds, posts answers, halftime and full time, may cancel with a reason."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury",
+            "docs": [
+              "Classic SPL token account of `mint` that receives fees and dust."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreateBattleArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle_id",
+            "type": "u64"
+          },
+          {
+            "name": "match_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "rules_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "entry_amount",
+            "type": "u64"
+          },
+          {
+            "name": "min_players",
+            "type": "u32"
+          },
+          {
+            "name": "join_deadline",
+            "type": "i64"
+          },
+          {
+            "name": "window_secs",
+            "type": "i64"
+          },
+          {
+            "name": "delta_secs",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Entry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "lives",
+            "docs": [
+              "Lives as of `cursor` applied steps; 0 = out."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "cursor",
+            "type": "u8"
+          },
+          {
+            "name": "claimed",
+            "type": "bool"
+          },
+          {
+            "name": "refunded",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "picks",
+            "docs": [
+              "Pick per round index (1-based outcome), 0 = no pick."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                24
+              ]
+            }
+          },
+          {
+            "name": "tickets",
+            "docs": [
+              "Tickets held, at least one; every pick and life of the entry is every ticket's."
+            ],
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FeeWithdrawn",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "HalftimeApplied",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "alive",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Joined",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "tickets",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MatchEnded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "alive",
+            "type": "u32"
+          },
+          {
+            "name": "pot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OpenRoundArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "kind",
+            "docs": [
+              "0 next goal, 1 equaliser, 2 red card (informational, shown by clients)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "team",
+            "docs": [
+              "0 none, 1 home, 2 away."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "outcomes",
+            "type": "u8"
+          },
+          {
+            "name": "crosses_half",
+            "type": "bool"
+          },
+          {
+            "name": "cause_seq",
+            "docs": [
+              "Journal sequence number of the event that caused the round (informational)."
+            ],
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PickSubmitted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "round",
+            "type": "u8"
+          },
+          {
+            "name": "outcome",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PrizeClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Refunded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Round",
+      "docs": [
+        "One flash round. `slot` indexes the histogram while the round is open."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "open_ts",
+            "type": "i64"
+          },
+          {
+            "name": "window_end",
+            "docs": [
+              "Starts at open_ts + window; the keeper may move it earlier (early close)."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "event_ts",
+            "docs": [
+              "Match time of the answering event (unix seconds), as posted by the keeper."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "fee",
+            "type": "u64"
+          },
+          {
+            "name": "tally",
+            "docs": [
+              "Tickets per outcome (index outcome - 1): each pick adds its entry's tickets."
+            ],
+            "type": {
+              "array": [
+                "u32",
+                3
+              ]
+            }
+          },
+          {
+            "name": "kind",
+            "type": "u8"
+          },
+          {
+            "name": "team",
+            "type": "u8"
+          },
+          {
+            "name": "outcomes",
+            "type": "u8"
+          },
+          {
+            "name": "crosses_half",
+            "type": "u8"
+          },
+          {
+            "name": "slot",
+            "type": "u8"
+          },
+          {
+            "name": "status",
+            "type": "u8"
+          },
+          {
+            "name": "majority",
+            "docs": [
+              "Effective majority (1-based), 0 when nobody picked."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "winner",
+            "docs": [
+              "Effective answer (1-based), 0 when void."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "reason",
+            "docs": [
+              "`engine::Reason` as u8, 0 while open."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "answer_half",
+            "type": "u8"
+          },
+          {
+            "name": "_pad",
+            "type": {
+              "array": [
+                "u8",
+                2
+              ]
+            }
+          },
+          {
+            "name": "cause_seq",
+            "docs": [
+              "Journal sequence number of the match event that caused the round, as the keeper posts",
+              "it; informational, no rule reads it."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "open_half",
+            "docs": [
+              "Half the window opened in (Battle.phase at open_round): only a round opened in the second half",
+              "(2) can give a bonus life (s1_h2); one opened in the first gives none, even past halftime."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "bonus",
+            "docs": [
+              "1 when the applied, counted round gave its answer's pickers a life: opened in the second half,",
+              "answer under a third of tally (tickets). A picker at two lives stays at two; entries replay it."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "docs": [
+              "Reserved for later per-round fields; zero."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                4
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoundApplied",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "round",
+            "type": "u8"
+          },
+          {
+            "name": "winner",
+            "type": "u8"
+          },
+          {
+            "name": "majority",
+            "type": "u8"
+          },
+          {
+            "name": "reason",
+            "type": "u8"
+          },
+          {
+            "name": "knocked_out",
+            "docs": [
+              "Tickets knocked out and alive; `alive_wallets` counts players."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "alive",
+            "type": "u32"
+          },
+          {
+            "name": "alive_wallets",
+            "type": "u32"
+          },
+          {
+            "name": "fee",
+            "type": "u64"
+          },
+          {
+            "name": "pot",
+            "type": "u64"
+          },
+          {
+            "name": "bonus",
+            "docs": [
+              "The pickers of the answer got a life (s1_h2: a counted round opened in the second half, answer",
+              "under a third of the ticket tally; a picker at two lives stays at two)."
+            ],
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoundOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "round",
+            "type": "u8"
+          },
+          {
+            "name": "kind",
+            "type": "u8"
+          },
+          {
+            "name": "team",
+            "type": "u8"
+          },
+          {
+            "name": "outcomes",
+            "type": "u8"
+          },
+          {
+            "name": "cause_seq",
+            "type": "u16"
+          },
+          {
+            "name": "open_ts",
+            "type": "i64"
+          },
+          {
+            "name": "window_end",
+            "type": "i64"
+          },
+          {
+            "name": "open_half",
+            "docs": [
+              "Half the window opened in; 2 means a right pick, in a counted round, of an answer with under a",
+              "third of the round's tally (picks weighted by tickets) gives a life (at most two)."
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TicketsAdded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "added",
+            "type": "u32"
+          },
+          {
+            "name": "tickets",
+            "docs": [
+              "Tickets the entry holds now."
+            ],
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WindowClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "battle",
+            "type": "pubkey"
+          },
+          {
+            "name": "round",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

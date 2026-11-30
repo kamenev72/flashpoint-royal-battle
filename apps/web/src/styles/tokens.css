@@ -1,0 +1,186 @@
+/* Flashpoint DS3 "Night Match" — единственный источник визуальных значений.
+   Источник: Demo Day deck A (Claude, 12.10.2026), направление «Смелее · Ночной матч».
+   Спецификация: docs/research/FLASHPOINT_DESIGN_SYSTEM_V3.md. Компоненты используют
+   только var(--…); сырые hex/rgb и font-size в px вне этого файла запрещены (ds3-governance test). */
+
+/* ── Fonts: self-hosted OFL woff2, без CDN. Файлы и SHA-256: ds3/fonts-manifest.json ── */
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-display:swap;src:url(/fonts/barlow-condensed-800-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-display:swap;src:url(/fonts/barlow-condensed-800-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-700-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-700-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/barlow-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/barlow-400-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/barlow-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/barlow-500-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/barlow-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/barlow-600-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/barlow-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/barlow-700-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500 600;font-display:swap;src:url(/fonts/jetbrains-mono-var-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500 600;font-display:swap;src:url(/fonts/jetbrains-mono-var-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root {
+  color-scheme:dark;
+
+  /* ── Color: surfaces (matte, без glass) ── */
+  --ds-canvas:#0A0D0E;        /* фон страницы, «ночной стадион» */
+  --ds-panel:#14191B;         /* карточки, тикет, таблицы */
+  --ds-raised:#1A2023;        /* вложенные блоки, поля ввода, строки-hover */
+  --ds-raised-hover:#212A2E;  /* hover вторичных поверхностей */
+  --ds-band:#121718;          /* полосы, sticky-шапки таблиц */
+  --ds-divider:#2A3438;       /* разделители, рамки панелей (декоративные) */
+  --ds-control-border:#5D686C;/* рамки интерактивных контролов, ≥3:1 к panel */
+  --ds-pitch-line:rgba(255,255,255,.05); /* мотив разметки поля */
+
+  /* ── Color: text ── */
+  --ds-text:#F5F4EF;          /* основной, тёплый белый */
+  --ds-text-strong-2:#C9CECF; /* второй уровень на тёмном (ранги #2, вторичные цифры) */
+  --ds-text-2:#AAB1B2;        /* поддерживающий, mono-лейблы */
+  --ds-text-3:#7D878A;        /* третичный, сноски, ранг #3 (≥4.8:1 на panel) */
+  --ds-text-disabled:#5D686C; /* только disabled / неактивные оси */
+  --ds-ink:#101416;           /* текст на lava и светлых заливках */
+
+  /* ── Color: brand / action ── */
+  --ds-lava:#FF4500;          /* бренд, главное действие, «наш» механизм, live */
+  --ds-lava-hover:#FF6A2B;
+  --ds-lava-pressed:#F24100;  /* ink на нём 4.88:1 */
+  --ds-lava-soft:#FFA36B;     /* искры, вторичный акцент на тёмном */
+  --ds-spark-core:#FFF6EA;    /* ядро искры / светящейся точки */
+  --ds-star:#FFB27A;          /* звёзды-блики только у hero */
+  --ds-glow:rgba(255,69,0,.35);
+
+  /* ── Color: semantic (результаты и статусы) — роли отделены от исходов ── */
+  --ds-positive:#22E584;      /* прибыль, кэшбэк, успешный статус; насыщенный (DS3.1); всегда со знаком «+» */
+  --ds-negative:#FF7A8A;      /* убыток, ошибка; всегда со знаком «−» или словом */
+  --ds-warning:#F2C94C;       /* paused/stale; всегда со словом */
+  --ds-focus:#FFE296;         /* кольцо фокуса 3px + offset 3px */
+
+  /* ── Color: outcomes (по stable outcome ID, не по рангу) ── */
+  --ds-outcome-yes:#22E584;   /* бинарный Yes (насыщенный зелёный, DS3.1) */
+  --ds-outcome-no:#FF7A8A;    /* бинарный No (rose); ≠ lava, у кнопок обязательны подпись+check */
+  --ds-outcome-a:#B5E853;     /* multi: lime   · маркер ● · линия solid  */
+  --ds-outcome-b:#22D3EE;     /* multi: cyan   · маркер ■ · линия dash   */
+  --ds-outcome-c:#C77DFF;     /* multi: orchid · маркер ▲ · линия dot    */
+  --ds-outcome-d:#8A9497;     /* нейтральный исход (Abandoned, No goal) · маркер ◆ · dash-dot */
+  --ds-outcome-tint:12%;      /* доля цвета исхода в фоне selected-кнопки */
+
+  /* ── Color: data-viz roles ── */
+  --ds-viz-grid:#2A3438;
+  --ds-viz-axis:#AAB1B2;
+  --ds-viz-reference:#5D686C; /* «другие платформы», базовая линия сравнения */
+  --ds-viz-ours:#FF4500;      /* наш механизм / выделенная серия */
+  --ds-viz-platform:#5D686C;  /* доля платформы в сплите комиссии */
+  --ds-viz-creator:#FF4500;   /* доля креатора */
+  --ds-viz-cashback:#22E584;  /* кэшбэк трейдера */
+  --ds-podium-1:#FF4500; --ds-podium-2:#C9CECF; --ds-podium-3:#7D878A;
+  --ds-compare-polymarket:#2E5CFF; /* только маркетинговые сравнения, не продуктовый UI */
+
+  /* ── Typography ── */
+  --ds-font-display:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif; /* italic 700/800, UPPERCASE */
+  --ds-font-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;                         /* 400–700 */
+  --ds-font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;                /* 500/600, лейблы/ID/время */
+  --ds-fs-hero:clamp(3rem,7vw,6rem);        /* счёт, герой-число */
+  --ds-fs-display:clamp(2.25rem,4.5vw,4rem);/* крупные цифры (выплата, множитель) */
+  --ds-fs-h1:clamp(1.75rem,2.6vw,2.75rem);  /* вопрос рынка (single h1) */
+  --ds-fs-h2:clamp(1.375rem,1.8vw,1.75rem); /* заголовки секций/вкладок */
+  --ds-fs-h3:1.25rem;                        /* заголовки карточек */
+  --ds-fs-body:1rem; --ds-fs-body-sm:.9375rem; --ds-fs-mono:.875rem; /* mono-data: адреса, tx, mm:ss */
+  --ds-fs-label:.8125rem;                    /* mono UPPERCASE лейблы */
+  --ds-fs-micro:.75rem;                      /* сноски, as-of, оси графика */
+  --ds-lh-tight:.92; --ds-lh-display:1.0; --ds-lh-body:1.5;
+  --ds-track-display:.01em; --ds-track-label:.12em; --ds-track-micro:.08em; --ds-track-wordmark:.02em;
+
+  /* ── Spacing (4/8), sizing ── */
+  --ds-space-1:.25rem; --ds-space-2:.5rem; --ds-space-3:.75rem; --ds-space-4:1rem;
+  --ds-space-5:1.25rem; --ds-space-6:1.5rem; --ds-space-8:2rem; --ds-space-10:2.5rem;
+  --ds-space-12:3rem; --ds-space-16:4rem;
+  --ds-target:2.75rem;        /* 44px минимальная цель */
+  --ds-target-cta:3rem;       /* 48px главный CTA */
+  --ds-content-max:90rem;     /* 1440px */
+  --ds-ticket-w:clamp(20rem,26vw,23.75rem); /* 320–380px */
+
+  /* ── Shape ── */
+  --ds-radius-0:0;            /* панели, карточки, таблицы — острые углы, как в деке */
+  --ds-radius-1:.25rem;       /* поля ввода, чипы, тултипы */
+  --ds-radius-2:.375rem;      /* бейджи статуса */
+  --ds-radius-pill:999px;     /* аватары, live-точки */
+  --ds-border-1:1px; --ds-border-2:2px; --ds-border-hero:6px;
+  --ds-slant:-12deg;          /* фирменный наклон: CTA skewX, параллелограммы баров */
+  --ds-slant-tan:.2126;       /* tan(12°) для SVG/canvas-параллелограммов */
+  --ds-tilt-card:4deg;        /* наклон карточек подиума (#2 −4°, #3 +4°, #1 +2°) */
+
+  /* ── Elevation / effects (ограниченно) ── */
+  --ds-shadow-card:0 16px 40px rgba(0,0,0,.6);
+  --ds-shadow-hero:0 0 90px 10px var(--ds-glow); /* только один hero-элемент на экран */
+  --ds-shadow-focus:0 0 0 3px var(--ds-canvas),0 0 0 6px var(--ds-focus);
+
+  /* ── Motion ── */
+  --ds-dur-instant:80ms; --ds-dur-hover:120ms; --ds-dur-state:220ms;
+  --ds-dur-build:380ms;      /* появление элемента (rise/fade/pop) */
+  --ds-dur-count:600ms;      /* count-up числа при первом показе (не для денег в тикете) */
+  --ds-dur-draw:1200ms;      /* прорисовка линии/бара */
+  --ds-dur-stamp:180ms;      /* «припечатывание» */
+  --ds-ease-out:cubic-bezier(.33,1,.68,1);   /* = 1-(1-u)^3 в деке */
+  --ds-ease-inout:cubic-bezier(.65,0,.35,1); /* smoothstep для баров */
+  --ds-ease-back:cubic-bezier(.34,1.56,.64,1); /* slam/pop с перелётом */
+  --ds-rise-distance:3rem;   /* 48px, как build «rise» в деке */
+  --ds-stagger:520ms;        /* шаг последовательных появлений (как авто-шаги деки) */
+  /* Approved DS3.2 Score change values; one motion owner. */
+  --ds-score-fall:210ms; --ds-score-old-exit:190ms; --ds-score-impact:480ms;
+  --ds-score-shake:360ms; --ds-score-glow:1100ms; --ds-score-ring:650ms;
+  --ds-score-ring-delay:110ms; --ds-score-sparks:750ms; --ds-score-cool:950ms;
+  --ds-score-old-distance:.27em; --ds-score-squash:.2; --ds-score-shake-distance:.045em;
+  --ds-score-trails:3; --ds-score-spark-count:24;
+
+
+  /* ── Layers ── */
+  --ds-z-base:0; --ds-z-sticky:20; --ds-z-header:30; --ds-z-popover:40; --ds-z-dialog:50; --ds-z-toast:60;
+
+  /* ══ Compatibility: существующие имена FP-020/DS2 → DS3 (атомарная миграция, без двух владельцев) ══ */
+  --surface-0:var(--ds-canvas); --surface-1:var(--ds-panel); --surface-2:var(--ds-raised);
+  --surface-raised:var(--ds-raised-hover);
+  --text-1:var(--ds-text); --text-2:var(--ds-text-2); --text-3:var(--ds-text-3);
+  --border:var(--ds-divider);
+  --accent:var(--ds-lava); --accent-ink:var(--ds-ink); --accent-hover:var(--ds-lava-hover);
+  --profit:var(--ds-positive); --loss:var(--ds-negative); --paused:var(--ds-warning); --focus:var(--ds-focus);
+  --team-eng-fill:#FFFFFF; --team-eng-ink:var(--ds-ink);      /* данные команд: цвета клубов/сборных из data, не бренд */
+  --team-arg-fill:#75B5E8; --team-arg-ink:var(--ds-ink);
+  --team-neutral-fill:var(--ds-raised); --team-neutral-ink:var(--ds-text);
+  --glass-bg:var(--ds-panel); --glass-border:var(--ds-divider); --glass-blur:0px; /* DS3 матовый: glass выключен */
+  --radius-sm:var(--ds-radius-1); --radius-md:var(--ds-radius-1); --radius-lg:var(--ds-radius-0);
+  --space-1:var(--ds-space-1); --space-2:var(--ds-space-2); --space-3:var(--ds-space-3); --space-4:var(--ds-space-4);
+  --space-5:var(--ds-space-5); --space-6:var(--ds-space-6); --space-7:1.75rem; --space-8:var(--ds-space-8);
+  --font-body:var(--ds-font-body); --font-question:var(--ds-font-display);
+  --canvas:var(--surface-0); --surface:var(--surface-1);
+  --text:var(--text-1); --muted:var(--text-2); --action:var(--accent);
+  --positive:var(--profit); --warning:var(--paused); --danger:var(--loss);
+  /* Remaining DS2 consumers resolve to the same DS3 owner. */
+  --surface-hover:var(--ds-raised-hover); --panel-border:var(--ds-divider);
+  --accent-pressed:var(--ds-lava-pressed); --font-data:var(--ds-font-mono);
+  --outcome-yes:var(--ds-outcome-yes); --outcome-no:var(--ds-outcome-no);
+  --outcome-a:var(--ds-outcome-a); --outcome-b:var(--ds-outcome-b);
+  --outcome-c:var(--ds-outcome-c); --outcome-d:var(--ds-outcome-d);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ds-dur-instant:0ms; --ds-dur-hover:0ms; --ds-dur-state:0ms; --ds-dur-build:0ms; --ds-dur-count:0ms; --ds-dur-draw:0ms; --ds-dur-stamp:0ms; --ds-stagger:0ms; --ds-score-fall:0ms; --ds-score-old-exit:0ms; --ds-score-impact:0ms; --ds-score-shake:0ms; --ds-score-glow:0ms; --ds-score-ring:0ms; --ds-score-ring-delay:0ms; --ds-score-sparks:0ms; --ds-score-cool:0ms; }
+}
+
+/* DS3.5 MODEL density: the root and production targets remain unchanged. */
+[data-ds-density=compact] {
+ --ds-target:max(2.75rem,44px);
+ --ds-target-cta:max(3rem,48px);
+ --ds-tc-shell:4.25rem;
+ --ds-tc-scoreboard:3.5rem;
+ --ds-tc-scrubber:5.5rem;
+ --ds-tc-chips:2.75rem;
+ --ds-tc-question:3.5rem;
+ --ds-tc-position:10rem;
+ --ds-tc-chart-clearance:26rem;
+ --ds-tc-ticket-clearance:15.5rem;
+ --ds-tc-chart-max:28rem;
+ --ds-tc-chart-min:15rem;
+ --ds-tc-score-size:2.5rem;
+ --ds-tc-question-size:1.75rem;
+ --ds-tc-model-label-width:13rem;
+}

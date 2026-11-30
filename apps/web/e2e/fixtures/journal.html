@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Journal browser fixture</title>
+<body><p id="ready">Loading journal fixture</p><script type="module">
+import {address,blockhash,generateKeyPairSigner,createTransactionMessage,setTransactionMessageFeePayerSigner,setTransactionMessageLifetimeUsingBlockhash,appendTransactionMessageInstruction,compileTransaction,signTransaction,getTransactionDecoder,getTransactionEncoder,getBase58Decoder,getCompiledTransactionMessageDecoder} from '@solana/kit';
+import {prepareOperation,encodeBase64,decodeBase64} from '@flashpoint/client';
+import {createIndexedDbJournal} from '../../src/wallet/indexeddb-journal.ts';
+import {createTransactionController} from '../../src/wallet/transaction-controller.ts';
+const key=n=>address(getBase58Decoder().decode(new Uint8Array(32).fill(n)));
+const name=new URL(location.href).searchParams.get('db');
+if(!name) throw Error('A test-owned database name is required');
+let journal=await createIndexedDbJournal({name}),prepared=null,identity=null,wallet=null;
+let mode='accepted',status=null,receipt=false,failPersist=false,releasePrompt=null,promptGate=null,pending=null,outcome=null;
+const counts={wallet:0,sends:[],statuses:[]};
+const rpc={getGenesisHash:async()=>key(4),sendTransaction:async bytes=>{
+  counts.sends.push(encodeBase64(bytes));
+  if(mode==='lost'||mode==='expired') throw Error(mode==='lost'?'Lost reply':'BlockhashNotFound');
+  const tx=getTransactionDecoder().decode(bytes);return getBase58Decoder().decode(Object.values(tx.signatures)[0]);
+},getSignatureStatus:async(sig,options)=>{counts.statuses.push({sig,history:options.searchTransactionHistory});return status;},
+getTransaction:async()=>{
+  if(!receipt) return null;
+  const row=(await journal.list()).find(r=>r.packet);if(!row) return null;
+  const packet=JSON.parse(row.packet),m=getCompiledTransactionMessageDecoder().decode(decodeBase64(packet.messageBase64));
+  return {slot:BigInt(status.slot),blockTime:null,version:m.version,transaction:[packet.wireBase64,'base64'],meta:{err:null,fee:1n,preBalances:m.staticAccounts.map(()=>10n),postBalances:m.staticAccounts.map(()=>9n),logMessages:null,rewards:null,innerInstructions:[]}};
+}};
+const port={reserve:(...a)=>journal.reserve(...a),get:(...a)=>journal.get(...a),list:()=>journal.list(),transition:(...a)=>journal.transition(...a),commitSigned:(...a)=>{
+  if(failPersist) journal.close();
+  return journal.commitSigned(...a);
+}};
+const controller=createTransactionController({journal:port,rpc,getIdentity:()=>identity,getWallet:()=>wallet});
+window.journalFixture={
+  async initialize({version='legacy',defer=false}={}){
+    const signer=await generateKeyPairSigner();
+    const message=appendTransactionMessageInstruction({programAddress:key(3),accounts:[],data:new Uint8Array([1])},setTransactionMessageLifetimeUsingBlockhash({blockhash:blockhash(key(5)),lastValidBlockHeight:200n},setTransactionMessageFeePayerSigner(signer,createTransactionMessage({version}))));
+    const tx=compileTransaction(message);identity={payer:signer.address,genesisHash:key(4),reviewFingerprint:'a'.repeat(64)};
+    prepared=await prepareOperation({...identity,transaction:tx,reviewedMessageBytes:tx.messageBytes,requiredSigners:[signer.address],programAddress:key(3),blockhash:key(5),lastValidBlockHeight:200n});
+    if(defer) promptGate=new Promise(resolve=>releasePrompt=resolve);
+    wallet={address:signer.address,signTransaction:async wire=>{
+      counts.wallet++;if(promptGate) await promptGate;
+      return getTransactionEncoder().encode(await signTransaction([signer.keyPair],getTransactionDecoder().decode(wire)));
+    }};
+    return prepared;
+  },
+  attach(value){prepared=structuredClone(value);identity={payer:value.payer,genesisHash:value.genesisHash,reviewFingerprint:value.reviewFingerprint};wallet={address:value.payer,signTransaction:async()=>{counts.wallet++;throw Error('Second tab must never prompt');}};},
+  reserve(id,scope,value=prepared){return journal.reserve({id,scope,payer:value.payer,genesisHash:value.genesisHash,reviewFingerprint:value.reviewFingerprint,messageSha256:value.messageSha256});},
+  submit(id='operation',scope='buy'){return controller.submit({id,scope,prepared});},
+  startSubmit(id='operation',scope='buy'){outcome=null;pending=controller.submit({id,scope,prepared}).then(record=>outcome={ok:true,record},error=>outcome={ok:false,error:error.message});},
+  finish(){return pending;},
+  release(){releasePrompt?.();promptGate=null;},
+  track(id='operation'){return controller.track(id);},resend(id='operation'){return controller.resend(id);},
+  read(id='operation'){return journal.get(id);},list(){return journal.list();},
+  counters(){return structuredClone(counts);},outcome(){return outcome;},
+  mode(value){mode=value;},status(value,withReceipt=false){status=value;receipt=withReceipt;},
+  logout(){identity=null;wallet=null;},changeReview(){identity={...identity,reviewFingerprint:'b'.repeat(64)};},
+  failPersistence(){failPersist=true;},async reopen(){journal=await createIndexedDbJournal({name});},
+  async tamper(id){
+    const row=await journal.get(id);journal.close();
+    await new Promise((resolve,reject)=>{const request=indexedDB.open(name,1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{
+      const db=request.result,tx=db.transaction('operations','readwrite',{durability:'strict'});
+      tx.objectStore('operations').put({...row,packetSha256:'0'.repeat(64)});
+      tx.oncomplete=()=>{db.close();resolve();};tx.onabort=()=>{db.close();reject(tx.error);};
+    };});await this.reopen();
+  }
+};
+document.querySelector('#ready').textContent='Journal fixture ready';
+</script></body></html>

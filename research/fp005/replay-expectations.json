@@ -1,0 +1,72 @@
+{
+  "schema": "fp005-public-replay-expectations-v1",
+  "match_id": "england-argentina-2026",
+  "manifest_sha256": "1793590b8a8462841f37b8e55dadcb58aa58696f8d700c3f870a213b8d8b2c89",
+  "evidence_class": "model",
+  "n": 1,
+  "rows": 12,
+  "goals": 3,
+  "witnesses": 2,
+  "final_score": [
+    1,
+    2
+  ],
+  "counters": {
+    "candidate": 15,
+    "duplicate": 9,
+    "stale": 8,
+    "unhealthy": 0
+  },
+  "births": [
+    {
+      "predicate": "next-goal",
+      "side": 0,
+      "period": 2,
+      "action_id": 100,
+      "seq": 6,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "predicate": "equalizer",
+      "side": 2,
+      "period": 2,
+      "action_id": 100,
+      "seq": 6,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "predicate": "equalizer",
+      "side": 1,
+      "period": 2,
+      "action_id": 102,
+      "seq": 10,
+      "score": [
+        1,
+        2
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "index": 1,
+      "reference_seq": 8
+    },
+    {
+      "index": 0,
+      "reference_seq": 8
+    },
+    {
+      "index": 1,
+      "reference_seq": 12
+    }
+  ],
+  "canonical_fixture": 9223372036854775808,
+  "canonical_prefix_digest": "0030fd80ec29361308dad5fc84998d0aaa472a38135501591ae193ea20b8c43e",
+  "canonical_projection_digest": "83243a1f3aa8f8f618bd80f59c5cbf40bfb206e523934f52da2593ce2c60b1a9"
+}

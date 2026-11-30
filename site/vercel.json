@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    { "source": "/markets", "destination": "/demo/app.html" },
+    { "source": "/markets/:id", "destination": "/demo/app.html" },
+    { "source": "/leaderboard", "destination": "/demo/app.html" },
+    { "source": "/profile", "destination": "/demo/app.html" },
+    { "source": "/profile/:id", "destination": "/demo/app.html" },
+    { "source": "/profiles/:id", "destination": "/demo/app.html" }
+  ],
+  "headers": [
+    { "source": "/demo/app.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}

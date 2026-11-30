@@ -1,0 +1,31 @@
+{
+  "delivery_limits_ms": {
+    "main": 180000,
+    "technical": 300000
+  },
+  "devnet_contract": null,
+  "domain_format": "fp005.numeric-selection/v1",
+  "limitations": [
+    "Format acceptance is not source admission or Goal acceptance.",
+    "The local producer bridge is NOT-ADMITTED; actual local/demo outcomes remain UNKNOWN.",
+    "Missing independently admitted devnet public profile and new run namespaces; devnet_contract remains null."
+  ],
+  "local_format": "fp005.local-selection/v1",
+  "local_owner": "fp005.cp6.checked/v1",
+  "required_families": [
+    "accounting_referral_void",
+    "contextual_export_privacy",
+    "direct_ingestion_version",
+    "indexer_completeness_rebuild",
+    "journal_unknown_reload",
+    "map_broken_branches",
+    "model_clock_ttl_once",
+    "quote_minshares_range",
+    "real_sbf_buy_lifecycle_claim",
+    "replay_2026_date_prefix",
+    "role_operator_intent",
+    "source_fault_pause_restart"
+  ],
+  "schema": "fp005.bundle-contract/v1",
+  "scope": "source-format-only"
+}

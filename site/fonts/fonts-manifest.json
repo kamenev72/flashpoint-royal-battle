@@ -1,0 +1,183 @@
+{
+ "schema": "flashpoint.ds3.fonts/v1",
+ "observed_utc": "2026-10-12",
+ "license": "SIL Open Font License 1.1 (Barlow, Barlow Condensed: The Barlow Project Authors; JetBrains Mono: The JetBrains Mono Project Authors)",
+ "license_files": [
+  "https://raw.githubusercontent.com/google/fonts/main/ofl/barlow/OFL.txt",
+  "https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/OFL.txt",
+  "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt"
+ ],
+ "target_dir": "apps/web/public/fonts/",
+ "note": "URL и SHA-256 наблюдались 12.10.2026 через Google Fonts CSS2 API (браузер Chrome). Перед admission скачать один раз, сверить SHA-256 побайтно; при несовпадении — STOP и новый manifest, не подменять.",
+ "files": [
+  {
+   "file": "barlow-condensed-800-italic-latin.woff2",
+   "family": "Barlow Condensed",
+   "style": "italic",
+   "weight": 800,
+   "subset": "latin",
+   "source_url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrf3fmu4kGQLhExw.woff2",
+   "bytes": 16284,
+   "sha256": "73f94496e81036581ab82705e9691e68e11e8682a32e36df898824cac71106c2",
+   "preload": true,
+   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+  },
+  {
+   "file": "barlow-condensed-800-italic-latin-ext.woff2",
+   "family": "Barlow Condensed",
+   "style": "italic",
+   "weight": 800,
+   "subset": "latin-ext",
+   "source_url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrf3fmtYkGQLhEx6A5.woff2",
+   "bytes": 9928,
+   "sha256": "34f700a0f27311650ecebf553a4f133342d1e17160cb2f2fc2b95ac180938ef4",
+   "preload": false,
+   "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+  },
+  {
+   "file": "barlow-condensed-700-italic-latin.woff2",
+   "family": "Barlow Condensed",
+   "style": "italic",
+   "weight": 700,
+   "subset": "latin",
+   "source_url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrY3Tmu4kGQLhExw.woff2",
+   "bytes": 16348,
+   "sha256": "d55f5f9f9adf4928557a328efd8cdfd9acf21e72f9dd0ed9c8d1a3538df1418b",
+   "preload": false,
+   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+  },
+  {
+   "file": "barlow-condensed-700-italic-latin-ext.woff2",
+   "family": "Barlow Condensed",
+   "style": "italic",
+   "weight": 700,
+   "subset": "latin-ext",
+   "source_url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrY3TmtYkGQLhEx6A5.woff2",
+   "bytes": 9988,
+   "sha256": "241d0840af819ac18027933c98a818e5afbdbcb81b288c977fe017d6b30e5cfe",
+   "preload": false,
+   "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+  },
+  {
+   "file": "barlow-400-latin.woff2",
+   "family": "Barlow",
+   "style": "normal",
+   "weight": 400,
+   "subset": "latin",
+   "source_url": "https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7E_DMs5ynghnQ.woff2",
+   "bytes": 15656,
+   "sha256": "7a686e76312866b7d506c103e51a829d4c96a0b4576835128d3b7b53801c095a",
+   "preload": false,
+   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+  },
+  {
+   "file": "barlow-400-latin-ext.woff2",
+   "family": "Barlow",
+   "style": "normal",
+   "weight": 400,
+   "subset": "latin-ext",
+   "source_url": "https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7E_Ass5ynghnQci.woff2",
+   "bytes": 9632,
+   "sha256": "bac411df68fa3d93ee4b12309c4df075c791d0390b536ca8d803890f889b76b4",
+   "preload": false,
+   "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+  },
+  {
+   "file": "barlow-500-latin.woff2",
+   "family": "Barlow",
+   "style": "normal",
+   "weight": 500,
+   "subset": "latin",
+   "source_url": "https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E3_-gs51ostz0rdg.woff2",
+   "bytes": 15640,
+   "sha256": "80e7dc5605dd451bb9b092d7f46704f08bf39d2866cb981aa8caddc016716aed",
+   "preload": true,
+   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+  },
+  {
+   "file": "barlow-500-latin-ext.woff2",
+   "family": "Barlow",
+   "style": "normal",
+   "weight": 500,
+   "subset": "latin-ext",
+   "source_url": "https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E3_-gs6Vostz0rdom9.woff2",
+   "bytes": 9712,
+   "sha256": "7985f1abf1d07b81181090dffaa1f7c3dde03eaa524d41e5bebd39ea5d3090de",
+   "preload": false,
+   "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+  },
+  {
+   "file": "barlow-600-latin.woff2",
+   "family": "Barlow",
+   "style": "normal",
+   "weight": 600,
+   "subset": "latin",
+   "source_url": "https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E30-8s51ostz0rdg.woff2",
+   "bytes": 15832,
+   "sha256": "488b58098126c00b8fa77f4d58b0a4bc982e81e4c83323c1a73d9f1a67c15971",
+   "preload": false,
+   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+  },
+  {
+   "file": "barlow-600-latin-ext.woff2",
+   "family": "Barlow",
+   "style": "normal",
+   "weight": 600,
+   "subset": "latin-ext",
+   "source_url": "https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E30-8s6Vostz0rdom9.woff2",
+   "bytes": 9888,
+   "sha256": "67dfa555a72fdd7506b4e9a97e2b0307b6b15e3d689ef4c372ef47a0597d94db",
+   "preload": false,
+   "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+  },
+  {
+   "file": "barlow-700-latin.woff2",
+   "family": "Barlow",
+   "style": "normal",
+   "weight": 700,
+   "subset": "latin",
+   "source_url": "https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E3t-4s51ostz0rdg.woff2",
+   "bytes": 15744,
+   "sha256": "98aa8b5c2582107d73a6f1254f08b152b0c037ae5626a902dd44af8c781e0e6d",
+   "preload": false,
+   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+  },
+  {
+   "file": "barlow-700-latin-ext.woff2",
+   "family": "Barlow",
+   "style": "normal",
+   "weight": 700,
+   "subset": "latin-ext",
+   "source_url": "https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E3t-4s6Vostz0rdom9.woff2",
+   "bytes": 9888,
+   "sha256": "2b0e32435d0c87bc0d68f2522c6a7dceb8a2ac9cd0f8d9df7e5c162f778416c4",
+   "preload": false,
+   "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+  },
+  {
+   "file": "jetbrains-mono-var-latin.woff2",
+   "family": "JetBrains Mono",
+   "style": "normal",
+   "weight": "500 600",
+   "subset": "latin",
+   "source_url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "bytes": 31340,
+   "sha256": "2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4",
+   "preload": true,
+   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+  },
+  {
+   "file": "jetbrains-mono-var-latin-ext.woff2",
+   "family": "JetBrains Mono",
+   "style": "normal",
+   "weight": "500 600",
+   "subset": "latin-ext",
+   "source_url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "bytes": 11596,
+   "sha256": "9c38cb2d0d2d93c1ee6e21fa78db76f13ea7e15e15cc64214c7ca89b6aaa35c4",
+   "preload": false,
+   "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+  }
+ ],
+ "total_bytes": 197476
+}
