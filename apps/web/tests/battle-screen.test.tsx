@@ -525,14 +525,17 @@ describe('eliminations store follows every published state', () => {
 
 describe('MODEL flags and money discipline', () => {
   it('speed, scenario and seed come from the URL; anything invalid keeps the default', () => {
-    expect(modelFlags('?model')).toEqual({seed: 39, speed: 1, latencyS: 0.7, scenario: 'match'});
-    expect(modelFlags('?model&speed=4&scenario=cancel&seed=7&latency=6')).toEqual({seed: 7, speed: 4, latencyS: 6, scenario: 'cancel'});
+    expect(modelFlags('?model')).toEqual({seed: 39, speed: 1, latencyS: 0.7, scenario: 'match', kop: true});
+    expect(modelFlags('?model&speed=4&scenario=cancel&seed=7&latency=6')).toEqual({seed: 7, speed: 4, latencyS: 6, scenario: 'cancel', kop: true});
     expect([modelFlags('?latency=0').latencyS, modelFlags('?latency=31').latencyS, modelFlags('?latency=-1').latencyS, modelFlags('?latency=2.5').latencyS]).toEqual([0, 0.7, 0.7, 2.5]);
     expect(modelOptions(modelFlags('?speed=4&latency=6'))).toMatchObject({latencyMs: 1500});
     expect([modelFlags('?speed=0.1').speed, modelFlags('?speed=61').speed, modelFlags('?speed=1e2').speed, modelFlags('?speed=0.25').speed]).toEqual([1, 1, 1, 0.25]);
     expect(modelFlags('?scenario=watch').scenario).toBe('watch');
     expect(modelFlags('?scenario=other').scenario).toBe('match');
-    expect(modelOptions(modelFlags('?speed=4&scenario=cancel'))).toEqual({seed: 39, speed: 4, latencyMs: 175, players: 0});
+    expect(modelOptions(modelFlags('?speed=4&scenario=cancel'))).toEqual({seed: 39, speed: 4, latencyMs: 175, players: 0, kop: true, entryAmount: 9_000_000n});
+    // The piggy bank is on by default (decision 2026-12-07); ?kop=0 plays the program's rule alone.
+    expect(modelFlags('').kop).toBe(true);
+    expect(modelOptions(modelFlags('?kop=0&scenario=cancel'))).toEqual({seed: 39, speed: 1, latencyMs: 700, players: 0});
     expect(modelOptions(modelFlags('?scenario=watch'))).toMatchObject({player: null});
   });
 

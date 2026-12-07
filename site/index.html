@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Flashpoint · Every goal opens a new market</title>
-<meta name="description" content="In-play football markets on Solana, in development. Every goal opens a new market: buy early, get more tokens for the same money. Try the demo.">
-<meta property="og:title" content="Flashpoint · Every goal opens a new market">
-<meta property="og:description" content="For two centuries, a house wrote the questions. On Flashpoint, the match does. In-play football markets on Solana, in development. Try the demo.">
-<meta property="og:image" content="https://ffflash.trade/assets/og-v2.png">
+<title>Flashpoint: Royal Battle · Survive the match, split the pot</title>
+<meta name="description" content="A battle royale inside one football match. Every goal throws a new question at the room: call it right or you're out. The last ones standing split the pot. On Solana devnet.">
+<meta property="og:title" content="Flashpoint: Royal Battle · Survive the match, split the pot">
+<meta property="og:description" content="A battle royale inside one football match: call every big moment, one wrong call and you're out, the last ones standing split the pot.">
+<meta property="og:image" content="https://ffflash.trade/assets/og-v3.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0D0E">
@@ -72,7 +72,7 @@ header.top .btn{margin-left:auto;font-size:18px;padding:10px 22px}
 section{padding:clamp(56px,11vh,120px) 0;position:relative;scroll-margin-top:56px}
 section.tight{padding:clamp(44px,8vh,80px) 0}
 .hero{padding:clamp(20px,4.5vh,72px) 0 clamp(24px,4vh,40px);overflow:hidden}
-.hero .live{display:inline-flex;align-items:center;gap:10px;margin-bottom:clamp(12px,2.4vh,26px)}
+.hero .eyeline{display:inline-flex;align-items:center;gap:10px;margin-bottom:clamp(12px,2.4vh,26px)}
 .hero .lead{margin-top:clamp(12px,2.2vh,22px)}
 .hero .cta-row{margin-top:clamp(14px,2.6vh,28px)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--lava)}
@@ -110,6 +110,7 @@ section.tight{padding:clamp(44px,8vh,80px) 0}
 .feat{border-top:2px solid var(--lava);padding-top:18px}
 .feat h3{font-size:clamp(20px,min(2vw,4vh),26px)}
 .feat p{color:#C9CECF;font-size:clamp(14.5px,1.15vw,16px);margin-top:10px}
+.feat .mono{display:block;margin-bottom:8px;font-size:clamp(10.5px,.85vw,12px);letter-spacing:.1em}
 /* demo */
 .demo-box{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3vw,44px);align-items:start;margin-top:clamp(24px,4.4vh,44px)}
 .demo-box .feats{grid-template-columns:1fr;margin-top:0;gap:clamp(14px,2vh,20px)}
@@ -117,17 +118,7 @@ section.tight{padding:clamp(44px,8vh,80px) 0}
 .disc .mono{color:var(--lava)}
 .disc p{color:#C9CECF;font-size:clamp(14.5px,1.15vw,16px);margin-top:10px}
 .disc .cta-row{margin-top:clamp(16px,2.6vh,24px)}
-/* progress */
-.prog{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.4vw,56px);margin-top:clamp(24px,4.4vh,44px);align-items:start}
-.plab{display:block;margin-bottom:12px}
-.road{list-style:none;margin:0;padding:0;counter-reset:r;border-top:2px solid var(--lava)}
-.road li{counter-increment:r;display:grid;grid-template-columns:clamp(34px,3.4vw,46px) 1fr;gap:10px;align-items:baseline;padding:clamp(10px,1.6vh,15px) 0;border-bottom:1px solid var(--divider)}
-.road li:before{content:counter(r,decimal-leading-zero);font:italic 800 clamp(22px,2.2vw,30px)/1 var(--display);color:var(--lava)}
-.road.done li:before{content:"00";color:transparent;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14'%3E%3Cpath d='M2 7l5 5L18 2' fill='none' stroke='%2322E584' stroke-width='3'/%3E%3C/svg%3E") no-repeat 0 65%/20px 14px}
-.road b{display:block;font:italic 800 clamp(18px,1.6vw,22px)/1.05 var(--display);text-transform:uppercase}
-.road span{display:block;color:#C9CECF;font-size:clamp(14px,1.1vw,15.5px);margin-top:4px}
-.plinks{margin-top:clamp(20px,3.4vh,32px);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
-.plinks a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--lava)}
+.facts.pfacts{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(24px,4.4vh,40px)}
 /* mobile visuals */
 .mtl,.mcrops{display:none}
 .mtl{position:relative;margin:24px 0 0;height:clamp(230px,64vw,300px)}
@@ -149,7 +140,7 @@ section.tight{padding:clamp(44px,8vh,80px) 0}
 .mtl .q3{top:93.75%;width:calc(72% - 8px)}
 .mtl .res{position:absolute;display:block;font:500 clamp(8px,2.2vw,10px)/1.3 var(--mono);letter-spacing:0;text-transform:uppercase;transform:translateY(-50%)}
 .mtl .r1{left:calc(55.3% + 6px);top:52.5%;width:20%;color:var(--pos)}
-.mtl .r2{left:calc(76% + 8px);top:73.75%;right:0;color:var(--cy)}
+.mtl .r2{left:calc(76% + 8px);top:73.75%;right:0;color:var(--muted)}
 .mtl .res strong{font:inherit;display:block}
 .mtl .outcomes{position:absolute;left:0;top:80%;width:calc(52% - 8px);text-align:right;font:500 clamp(7px,1.8vw,9px)/1 var(--mono);color:var(--muted);white-space:nowrap}
 .mtl .outcomes i{font-style:normal;color:var(--cy)}
@@ -182,28 +173,6 @@ section.tight{padding:clamp(44px,8vh,80px) 0}
 }
 @media (prefers-reduced-motion:reduce){.js .mtl .reveal,.js .mtl .bolt,.js .mtl .growth,.js .mtl .head,.js .mtl .tail,.js .mtl .cut-flash{animation:none}.js .mtl .tail,.js .mtl .cut-flash{opacity:0}}
 @media (max-width:400px){.eyebrow{letter-spacing:.07em;font-size:11.5px}}
-/* who */
-.who{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,18px);margin-top:clamp(24px,5vh,52px)}
-.card{background:var(--raised);padding:clamp(16px,2.6vh,28px) clamp(16px,1.9vw,26px) clamp(18px,2.8vh,30px);border-left:4px solid var(--ctl);display:flex;flex-direction:column;gap:clamp(8px,1.2vh,12px)}
-.card.l{border-left-color:var(--lava)}.card.b{border-left-color:var(--poly)}.card.g{border-left-color:var(--pos)}.card.c{border-left-color:var(--cy)}
-.card .mono{font-size:clamp(10.5px,.85vw,12px);letter-spacing:.1em}
-.card h3{font-size:clamp(21px,min(2.2vw,4.4vh),30px)}
-.card p{color:#C9CECF;font-size:clamp(14.5px,1.15vw,16px)}
-/* versus */
-.versus{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,18px);margin-top:clamp(12px,1.4vw,18px)}
-.vs{padding:clamp(18px,3vh,34px) clamp(18px,2.4vw,34px) clamp(20px,3.2vh,36px);background:var(--panel);border:1px solid var(--divider)}
-.vs .mono{font-size:clamp(10.5px,.85vw,12px);letter-spacing:.1em}
-.vs h3{font-size:clamp(22px,min(2.6vw,4.8vh),40px);margin:clamp(8px,1.4vh,14px) 0}
-.vs ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:clamp(6px,1vh,10px)}
-.vs li{padding-left:24px;position:relative;color:#C9CECF;font-size:clamp(14.5px,1.2vw,17px)}
-.vs li:before{content:"";position:absolute;left:0;top:.62em;width:14px;height:4px;background:var(--lava);transform:skewX(-20deg)}
-/* fee */
-.fee{margin-top:clamp(22px,4vh,40px);max-width:760px}
-.feebar{display:flex;height:clamp(22px,3.4vh,34px);transform:skewX(-12deg);margin:14px 0 12px}
-.feebar div{height:100%}
-.feelab{display:grid;grid-template-columns:1fr 1fr 2fr;gap:12px}
-.feelab b{font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(28px,min(3vw,5.5vh),40px);line-height:1;display:block}
-.feelab span{font-size:clamp(13px,1.1vw,15px);color:#C9CECF}
 /* founder */
 .founder{display:grid;grid-template-columns:minmax(260px,min(420px,34vw)) 1fr;gap:clamp(28px,4vw,56px);align-items:center}
 .founder img{width:100%;aspect-ratio:4/5;max-height:min(560px,72vh);object-fit:cover;object-position:74% 34%;filter:saturate(1.05)}
@@ -233,9 +202,9 @@ footer{padding:44px 0 56px;border-top:1px solid var(--divider)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-start;justify-content:space-between}
 footer p.small{font-size:13px;color:var(--dim);max-width:720px;line-height:1.6}
 /* reveal */
-.hero h1,.hero .cta-row{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.hero .cta-row{animation-delay:.16s}
+.hero h1,.hero .lead,.hero .cta-row{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.hero .lead{animation-delay:.08s}.hero .cta-row{animation-delay:.16s}
 @keyframes rise{from{transform:translateY(18px)}to{transform:none}}
-@media (prefers-reduced-motion:reduce){.hero h1,.hero .cta-row{animation:none}.dot{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.hero h1,.hero .lead,.hero .cta-row{animation:none}.dot{animation:none}html{scroll-behavior:auto}}
 /* responsive */
 @media (max-width:1000px){
  nav.links{display:none}
@@ -243,15 +212,13 @@ footer p.small{font-size:13px;color:var(--dim);max-width:720px;line-height:1.6}
  .step{padding:26px 20px 8px 0}
  .step+.step{padding-left:20px}
  .feats{gap:20px}
- .who{grid-template-columns:1fr 1fr}
  .founder{grid-template-columns:minmax(200px,34%) 1fr;align-items:start}
 }
 @media (max-width:760px){
- .demo-box,.prog{grid-template-columns:1fr}
+ .demo-box{grid-template-columns:1fr}
  .steps{grid-template-columns:1fr}
  .step,.step+.step{padding:24px 0;border-right:0;border-bottom:1px solid var(--divider)}
  .feats{grid-template-columns:1fr}
- .versus{grid-template-columns:1fr}
 }
 @media (max-height:640px) and (min-width:601px){
  header.top .wrap{height:56px}
@@ -266,38 +233,32 @@ footer p.small{font-size:13px;color:var(--dim);max-width:720px;line-height:1.6}
  .founder img{aspect-ratio:16/11;max-height:46vh;object-position:70% 30%}
  header.top .btn{font-size:15px;padding:9px 16px}
  .brand b{font-size:24px}
- .who{grid-template-columns:1fr}
  .btn{font-size:18px;padding:13px 22px}
- .feelab{grid-template-columns:1fr 1fr}
- .feelab div:last-child{grid-column:1 / -1}
+ .facts.pfacts{grid-template-columns:1fr;gap:14px}
 }
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
  <a class="brand" href="#top" aria-label="Flashpoint home"><img src="assets/mark.png" alt=""><b>FLASHPOINT</b></a>
- <nav class="links" aria-label="Sections"><a href="#how">How it works</a><a href="#payouts">Payouts</a><a href="#demo">Demo</a><a href="#progress">Progress</a><a href="#faq">FAQ</a></nav>
- <a class="btn btn-p" href="/demo/"><span>Try the demo</span></a>
+ <nav class="links" aria-label="Sections"><a href="#why">Why it hits</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#faq">FAQ</a></nav>
+ <a class="btn btn-p" href="/battle/?model"><span>Try the demo</span></a>
 </div></header>
 
 <main id="top">
 <section class="hero"><div class="wrap">
- <div class="live"><span class="dot"></span><span class="eyebrow">In-play football markets · on Solana</span></div>
- <h1 class="d">Every goal opens<br><span class="lava">a new market.</span></h1>
+ <div class="eyeline"><span class="dot"></span><span class="eyebrow">Flashpoint: Royal Battle</span></div>
+ <h1 class="d">Survive the match.<br><span class="lava">Split the pot.</span></h1>
+ <p class="lead">A battle royale inside one football match. Every goal throws a new question at the room: call it right or you're out. The last ones standing take the pot.</p>
  <div class="hero-viz"><div class="vscroll"><div class="viz" data-crop="100,440,1520,540" style="aspect-ratio:1520/540" aria-hidden="true"><div class="stage">
 <iframe class="xe" title="" tabindex="-1" src="anim/market-0.html" style="position:absolute;left:112px;top:424px;width:1486px;height:538px;border:0"></iframe>
-
-
-
-
 <p style="position:absolute;left:128px;top:520px;width:300px;font:500 20px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Kickoff</p>
 <p style="position:absolute;left:691px;top:520px;width:240px;text-align:center;font:500 20px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Halftime</p>
 <p style="position:absolute;right:427px;top:520px;width:300px;text-align:right;font:500 20px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Full-time</p>
 <p style="position:absolute;left:128px;top:556px;width:400px;font:500 22px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Other platforms</p>
 <p style="position:absolute;left:128px;top:577px;width:600px;font:italic 700 36px/1 'Barlow Condensed', Arial, sans-serif;text-transform:uppercase;color:#f5f4ef">Who wins the match?</p>
-
 </div></div></div></div>
- <div class="mtl" role="group" aria-label="Match timeline: goals create new markets">
+ <div class="mtl" role="group" aria-label="Match timeline: match events open new rounds">
   <div class="mtl-axis-labels">
    <span class="tick">Kickoff</span><span class="tick">Halftime</span><span class="tick">Full-time</span>
    <span class="score s1 reveal" style="--at:1.7s">Goal 1–0</span><span class="score s2 reveal" style="--at:4.5s">Goal 1–1</span><span class="score s3 reveal" style="--at:7.3s">Goal 1–2</span>
@@ -307,7 +268,7 @@ footer p.small{font-size:13px;color:var(--dim);max-width:720px;line-height:1.6}
   <b class="question q2 reveal" style="--at:4.9s">Who scores next?</b>
   <b class="question q3 reveal" style="--at:7.7s">Will Team A equalize <span style="white-space:nowrap">before full-time?</span></b>
   <span class="res r1 reveal" style="--at:5.1s"><svg width="0.9em" height="0.9em" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-0.05em"><path d="M1.5 6.5 4.5 9.5 10.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Resolved<strong>Yes</strong></span>
-  <span class="res r2 reveal" style="--at:7.95s">■ Resolved<strong>Team B</strong></span>
+  <span class="res r2 reveal" style="--at:6.75s"><svg width="0.75em" height="0.75em" viewBox="0 0 10 10" aria-hidden="true" style="vertical-align:-0.02em"><path d="M5 0 10 5 5 10 0 5Z" fill="currentColor"/></svg> Resolved<strong>No one</strong></span>
   <span class="outcomes reveal" style="--at:4.9s"><i>●</i> Team A &nbsp; <i>■</i> Team B &nbsp; <span class="diamond" aria-hidden="true"></span> No one</span>
   <svg class="mtl-drawing" viewBox="0 0 340 240" preserveAspectRatio="none" aria-hidden="true">
    <path d="M0 27H340 M0 23V31 M238 23V31 M340 23V31" fill="none" stroke="#5d686c" stroke-width="1" vector-effect="non-scaling-stroke"/>
@@ -322,84 +283,46 @@ footer p.small{font-size:13px;color:var(--dim);max-width:720px;line-height:1.6}
     <rect class="tail" data-market="1" style="--at:4.95s" x="176.8" y="123" width="61.2" height="6" fill="#ff4500"/>
    </g>
    <g class="growth" style="--at:5.1s;--dur:1.3s">
-    <rect class="head" data-market="2" style="--at:7.9s;--result:var(--cy)" x="176.8" y="174" width="68" height="6"/>
-    <rect class="tail" data-market="2" style="--at:7.8s" x="244.8" y="174" width="95.2" height="6" fill="#ff4500"/>
+    <rect class="head" data-market="2" style="--at:6.65s;--result:var(--muted)" x="176.8" y="174" width="61.2" height="6"/>
    </g>
    <rect class="growth" style="--at:7.9s;--dur:1.8s" x="244.8" y="222" width="95.2" height="6" fill="#ff4500"/>
    <path class="bolt" style="--at:1.85s" pathLength="1" d="M163.2 27 L143 63 L154 66 L133 91 L144 94 L129.2 126"/>
    <path class="bolt" style="--at:4.65s" pathLength="1" d="M217.6 27 L193 80 L205 84 L176.8 126 L188 130 L176.8 177"/>
    <path class="bolt" style="--at:7.45s" pathLength="1" d="M285.6 27 L262.6 101 L274.6 105 L244.8 177 L256.8 181 L244.8 225"/>
    <path class="reveal" style="--at:5.05s" d="M176.8 121V131" stroke="#22e584" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-   <path class="reveal" style="--at:7.9s" d="M244.8 172V182" stroke="#22d3ee" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+   <path class="reveal" style="--at:6.65s" d="M238 172V182" stroke="#aab1b2" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
    <path class="reveal" style="--at:9.7s" d="M340 220V230" stroke="#ff4500" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
    <g class="cut-flash" style="--at:4.95s" stroke="#fff6ea" stroke-width="1.5"><path d="M176.8 118V134 M169.6 121L172.6 123 M181.6 129L184.6 131"/></g>
-   <g class="cut-flash" style="--at:7.8s" stroke="#fff6ea" stroke-width="1.5"><path d="M244.8 169V185 M237.6 172L240.6 174 M249.6 180L252.6 182"/></g>
+   <g class="cut-flash" style="--at:6.55s" stroke="#fff6ea" stroke-width="1.5"><path d="M238 169V185 M230.8 172L233.8 174 M242.8 180L245.8 182"/></g>
   </svg>
  </div>
- <div class="cta-row"><a class="btn btn-p" href="/demo/"><span>Try the demo</span></a><a class="btn btn-s" href="#how"><span>How it works</span></a><span class="note">Demo: scripted match, test money</span></div>
+ <div class="cta-row"><a class="btn btn-p" href="/battle/?model"><span>Try the demo</span></a><a class="btn btn-s" href="/battle/"><span>Devnet battles</span></a><a class="btn btn-s" href="#how"><span>How it works</span></a><span class="note">On Solana devnet · test tokens</span></div>
 </div></section>
 
-<section id="house"><div class="wrap">
- <div class="shead rv">
-  <div><div class="kick"><i></i><span class="mono">The old model</span></div>
-  <h2 class="d">Since 1795, the house<br><span class="grey">writes the questions.</span></h2></div>
-  <p class="body">Bookmakers set the questions. Prediction markets kept them and swapped odds for a $1 share. <b>On Flashpoint, the match asks them.</b></p>
+<section id="why" class="tight"><div class="wrap">
+ <div class="rv"><div class="kick"><i></i><span class="mono">Why it hits</span></div>
+ <h2 class="d">Every minute counts.<br><span class="lava">Not just the final whistle.</span></h2>
+ <p class="body">A normal bet is settled at full time, and the ninety minutes before it are just waiting. In Royal Battle every goal, every equaliser chance, every red card is a moment you have to survive.</p></div>
+ <div class="feats">
+  <div class="feat rv"><span class="mono">The format</span><h3 class="d">A survivor pool in 90 minutes</h3><p>Survivor pools are a sports classic: one pick a week, all season, last one standing wins. Royal Battle plays a whole one inside a single match, and the tension never lets up.</p></div>
+  <div class="feat rv"><span class="mono">The money</span><h3 class="d">No bookmaker against you</h3><p>The pot is the players' tickets. We take a flat 2% for each round that counts and never take a side, so nobody gets limited for winning.</p></div>
+  <div class="feat rv"><span class="mono">The payout</span><h3 class="d">Straight to your wallet</h3><p>The pot sits in a Solana program, not in our account. Survivors claim their share straight to their own wallet. Match called off? Every ticket comes back.</p></div>
  </div>
- <div class="vfull rv" style="max-width:1040px"><div class="vscroll"><div class="viz" data-crop="112,446,1290,430" data-mcrops="112,456,590,310;797,456,580,310" data-mjoin="=" style="aspect-ratio:1290/430" aria-hidden="true"><div class="stage">
-
-
-
-<iframe class="xe" title="" tabindex="-1" src="anim/house-0.html" style="position:absolute;left:120px;top:446px;width:1270px;height:430px;border:0"></iframe>
-
-</div></div></div></div>
 </div></section>
 
 <section id="how" class="tight"><div class="wrap">
  <div class="rv"><div class="kick"><i></i><span class="mono">How it works</span></div>
- <h2 class="d">The match writes<br><span class="lava">its own markets.</span></h2></div>
+ <h2 class="d">Ticket. Call.<br><span class="lava">Survive.</span></h2></div>
  <div class="steps">
-  <div class="step rv"><div class="n">01</div><h3 class="d">A goal opens a market</h3><p>Right after a goal, a new question goes live. Its rules are fixed at opening.</p><span class="q">Will they equalize by halftime?</span></div>
-  <div class="step rv"><div class="n">02</div><h3 class="d">Buy early, get more</h3><p>The price starts low and rises with every buy. First in gets the most tokens for the money.</p></div>
-  <div class="step rv"><div class="n">03</div><h3 class="d">Right call splits the pool</h3><p>When the answer is known, winning tokens split the market's pool. The next goal opens the next market.</p></div>
+  <div class="step rv"><div class="n">01</div><h3 class="d">Grab your tickets</h3><p>One price for everyone, bought before kickoff. More tickets, a bigger share when you survive.</p></div>
+  <div class="step rv"><div class="n">02</div><h3 class="d">Call the moment</h3><p>A goal goes in and a flash question drops for the whole room. Seconds to call it.</p><span class="q">Who scores next?</span></div>
+  <div class="step rv"><div class="n">03</div><h3 class="d">Stay alive</h3><p>One wrong call and you're out. Call it right and you ride on. Everyone still standing at full time splits the pot.</p></div>
  </div>
-</div></section>
-
-<section id="early"><div class="wrap">
- <div class="shead rv">
-  <div><div class="kick"><i></i><span class="mono">Buy fast. Get more.</span></div>
-   <h2 class="d">Early buyers get<br><span class="lava">more tokens.</span></h2></div>
-  <div><p class="body">At the opening, $100 buys nearly 15× more tokens than after the crowd. <b>Your entry shapes your payout.</b></p>
-   <p class="note" style="margin-top:18px">Simulation of our pricing model</p></div>
+ <div class="feats">
+  <div class="feat rv"><span class="mono">Second half</span><h3 class="d">Call the upset, get a second life</h3><p>Back an answer that fewer than a third of the room picked. If it lands, you earn an extra life.</p></div>
+  <div class="feat rv"><span class="mono">Every round</span><h3 class="d">Watch the room split</h3><p>Picks are public the moment they land. See who rides with the crowd and who goes alone.</p></div>
+  <div class="feat rv"><span class="mono">Full time</span><h3 class="d">Last ones standing take it</h3><p>Surviving tickets split the pot equally. The fewer survivors, the bigger each share.</p></div>
  </div>
- <div class="vfull rv"><div class="vscroll"><div class="viz" data-crop="90,340,1730,600" data-mcrops="90,340,1040,600;1350,340,450,350" style="aspect-ratio:1730/600" aria-hidden="true"><div class="stage">
-<iframe class="xe" title="" tabindex="-1" src="anim/early-0.html" style="position:absolute;left:108px;top:380px;width:1692px;height:520px;border:0"></iframe>
-
-
-
-
-<p style="position:absolute;left:128px;top:352px;width:500px;font:500 24px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Tokens for 100$</p>
-<div style="position:absolute;left:1360px;top:352px;width:432px;height:30px;display:flex;flex-direction:row;justify-content:space-between"><p style="font:500 24px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Simulated buys</p><p style="font:500 24px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Tokens</p></div>
-<p style="position:absolute;left:128px;top:896px;width:500px;font:600 24px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#ff4500">Goal · market opens</p>
-<p style="position:absolute;left:624px;top:896px;width:400px;text-align:center;font:500 24px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Buy order →</p>
-<p style="position:absolute;left:1020px;top:896px;width:500px;text-align:right;font:500 24px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Halftime · market closes</p>
-
-</div></div></div></div>
-</div></section>
-
-<section id="payouts" class="tight"><div class="wrap">
- <div class="shead rv">
-  <div><div class="kick"><i></i><span class="mono">Different math</span></div>
-   <h2 class="d">Your multiple<br><span class="lava">comes from timing.</span></h2></div>
-  <div><p class="body">Elsewhere a big multiple means backing a long shot. Here, <b>if you're right and early</b>, you split a pool that kept growing after you bought.</p>
-   <p class="note" style="margin-top:18px">≈20× = one winning simulation (early $100 → ≈$2,030). Not typical, not guaranteed.</p></div>
- </div>
- <div class="vfull rv" style="max-width:1100px"><div class="vscroll"><div class="viz" data-crop="90,370,1480,620" data-mcrops="90,400,950,260;90,695,950,240;1080,720,460,250" style="aspect-ratio:1480/620" aria-hidden="true"><div class="stage">
-<iframe class="xe" title="" tabindex="-1" src="anim/math-0.html" style="position:absolute;left:100px;top:380px;width:1460px;height:600px;border:0"></iframe>
-
-
-
-
-</div></div></div></div>
 </div></section>
 
 <section id="demo"><div class="wrap">
@@ -417,97 +340,20 @@ footer p.small{font-size:13px;color:var(--dim);max-width:720px;line-height:1.6}
  </div>
 </div></section>
 
-<section id="who" class="tight"><div class="wrap">
- <div class="rv"><div class="kick"><i></i><span class="mono">Built for</span></div>
- <h2 class="d">People who<br><span class="lava">read the game.</span></h2></div>
- <div class="who">
-  <div class="card l rv"><span class="mono">In-play bettors</span><h3 class="d">No house against you</h3><p>You trade against other fans. The market's money sits with the program.</p></div>
-  <div class="card b rv"><span class="mono">Prediction-market traders</span><h3 class="d">Early, not lucky</h3><p>The multiple comes from getting in first, not from a long shot.</p></div>
-  <div class="card g rv"><span class="mono">Memecoin traders</span><h3 class="d">The rush, with an outcome</h3><p>Get in first. A real match decides: won, lost or refunded.</p></div>
-  <div class="card c rv"><span class="mono">Streamers &amp; clippers</span><h3 class="d">Earn from the moment</h3><p>Share the live market. Earn 0.5% of buys through your link in markets that settle.</p></div>
- </div>
-</div></section>
-
-<section id="creators"><div class="wrap">
- <div class="shead rv" style="align-items:start">
-  <div><div class="kick"><i></i><span class="mono">For creators</span></div>
-   <h2 class="d">Ads buy views.<br><span class="lava">We want fans.</span></h2></div>
-  <div><p class="body">The match opens the market. A creator shares it while the stadium is still roaring, and fans jump in.</p>
-   <div class="fee">
-    <span class="mono">One 2% buy fee · the split through a creator's link</span>
-    <div class="feebar"><div style="flex:1;background:var(--lava)"></div><div style="flex:1;background:var(--pos);margin-left:4px"></div><div style="flex:2;background:#5D686C;margin-left:4px"></div></div>
-    <div class="feelab"><div><b class="lava">0.5%</b><span>to the creator</span></div><div><b class="pos">0.5%</b><span>back to the trader</span></div><div><b style="color:#C9CECF">1%</b><span>platform · 2% without a link</span></div></div>
-    <p class="note" style="margin-top:14px;text-transform:none;letter-spacing:.02em;font-size:clamp(12px,1vw,13px)">Winners split the pool, so we have no stake in who wins.</p>
-   </div>
-   <div class="cta-row"><a class="btn btn-p" href="https://t.me/RomanKamenev" target="_blank" rel="noopener"><span>Become a creator partner</span></a></div>
-  </div>
- </div>
- <div class="vfull rv"><div class="vscroll"><div class="viz" data-crop="110,280,1700,580" data-mcrops="110,280,585,575;845,455,395,225;1335,375,460,345" data-mjoin="↓" style="aspect-ratio:1700/580" aria-hidden="true"><div class="stage">
-<iframe class="xe" title="" tabindex="-1" src="anim/creators-0.html" style="position:absolute;left:680px;top:380px;width:680px;height:430px;border:0"></iframe>
-
-
-
-<p style="position:absolute;left:128px;top:296px;width:560px;font:500 22px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Where fans already watch</p>
-<div style="position:absolute;left:128px;top:340px;width:560px;height:150px;padding:24px;background:#1a2023;border-left:6px solid #ff4500;display:flex;flex-direction:row;align-items:center;gap:24px"><div style="width:102px;height:102px;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="width:58px;height:100px;background:#ff4500;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center"><p style="font:italic 800 30px/1 'Barlow Condensed', Arial, sans-serif;color:#101416">1–0</p></div></div><div style="display:flex;flex-direction:column;gap:10px"><p style="font:italic 800 44px/1 'Barlow Condensed', Arial, sans-serif;text-transform:uppercase;color:#f5f4ef">Short video</p><p style="font:500 20px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Reels · TikTok · Shorts</p></div></div>
-<div style="position:absolute;left:128px;top:518px;width:560px;height:150px;padding:24px;background:#1a2023;border-left:6px solid #ff4500;display:flex;flex-direction:row;align-items:center;gap:24px"><div style="width:102px;height:102px;background:#0a0d0e;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><p style="font:600 18px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;color:#f5f4ef;background:#e5383b;padding:6px 10px;border-radius:6px">● LIVE</p></div><div style="display:flex;flex-direction:column;gap:10px"><p style="font:italic 800 44px/1 'Barlow Condensed', Arial, sans-serif;text-transform:uppercase;color:#f5f4ef">Live streams</p><p style="font:500 20px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Big streamers' channels</p></div></div>
-<div style="position:absolute;left:128px;top:696px;width:560px;height:150px;padding:24px;background:#1a2023;border-left:6px solid #ff4500;display:flex;flex-direction:row;align-items:center;gap:24px"><div style="width:102px;height:102px;display:flex;flex-direction:column;justify-content:center;gap:8px"><p style="font:600 15px/1 'JetBrains Mono', 'Courier New', monospace;color:#f5f4ef;background:#2a3438;padding:8px 10px;border-radius:10px">GOAL 1–0</p><p style="font:600 15px/1 'JetBrains Mono', 'Courier New', monospace;color:#101416;background:#ff4500;padding:8px 10px;border-radius:10px">→ trade</p></div><div style="display:flex;flex-direction:column;gap:10px"><p style="font:italic 800 44px/1 'Barlow Condensed', Arial, sans-serif;text-transform:uppercase;color:#f5f4ef">X · Telegram · Discord</p><p style="font:500 20px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Channels &amp; groups</p></div></div>
-<p style="position:absolute;left:856px;top:464px;width:380px;font:italic 800 44px/1 'Barlow Condensed', Arial, sans-serif;text-transform:uppercase;color:#f5f4ef">Creator shares</p>
-<div style="position:absolute;left:856px;top:518px;width:380px;height:150px;padding:24px;background:#1a2023;border:2px solid #ff4500;display:flex;flex-direction:row;align-items:center;gap:20px"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ff4500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><div style="display:flex;flex-direction:column;gap:8px"><p style="font:500 24px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">Creator's link</p><p style="font:700 30px/1.1 'Barlow', Arial, sans-serif;color:#f5f4ef">Opens the live market</p></div></div>
-<p style="position:absolute;left:1344px;top:383px;width:448px;font:italic 800 44px/1 'Barlow Condensed', Arial, sans-serif;text-transform:uppercase;color:#f5f4ef">Fan trades</p>
-<div style="position:absolute;left:1344px;top:437px;width:448px;height:274px;padding:28px;background:#1a2023;border:2px solid #2a3438;display:flex;flex-direction:column;gap:14px"><p style="font:700 28px/1.2 'Barlow', Arial, sans-serif;color:#f5f4ef">Will Team B equalize before halftime?</p><div style="display:flex;flex-direction:row;justify-content:space-between;align-items:baseline"><p style="font:500 24px/1 'JetBrains Mono', 'Courier New', monospace;letter-spacing:2px;text-transform:uppercase;color:#aab1b2">One simulation</p><p style="font:italic 800 48px/1 'Barlow Condensed', Arial, sans-serif;color:#ff4500">≈20×</p></div><div style="background:#ff4500;padding:14px 20px;transform:skewX(-12deg)"><p style="font:italic 800 32px/1 'Barlow Condensed', Arial, sans-serif;text-transform:uppercase;text-align:center;color:#101416">Buy</p></div></div>
-
-</div></div></div></div>
-</div></section>
-
-<section id="social" class="tight"><div class="wrap">
- <div class="shead rv">
-  <div><div class="kick"><i></i><span class="mono">SocialFi · on the roadmap</span></div>
-   <h2 class="d">Copy the<br><span class="lava">sharpest callers.</span></h2></div>
-  <div><p class="body">Planned: auto-copy the traders you trust, within a budget you set. Callers earn a share of the profit they make for followers.</p>
-   <p class="note" style="margin-top:18px">Mock-up · not built yet · fictional traders and numbers</p></div>
- </div>
- <div class="vfull rv" style="max-width:1100px"><div class="vscroll"><div class="viz" data-crop="90,300,1470,680" data-mcrops="130,330,710,450;1225,365,300,460" style="aspect-ratio:1470/680" aria-hidden="true"><div class="stage">
-<iframe class="xe" title="" tabindex="-1" src="anim/socialfi-0.html" style="position:absolute;left:100px;top:300px;width:1114px;height:663px;border:0"></iframe>
-<iframe class="xe" title="" tabindex="-1" src="anim/socialfi-1.html" style="position:absolute;left:1214px;top:368px;width:332px;height:476px;border:0"></iframe>
-
-
-
-
-
-
-</div></div></div></div>
-</div></section>
-
 <section id="progress" class="tight"><div class="wrap">
- <div class="rv"><div class="kick"><i></i><span class="mono">Where we are</span></div>
-  <h2 class="d">Built and tested.<br><span class="lava">Not launched yet.</span></h2>
-  <p class="body">The money flow and the match bot run on a local Solana test chain, and the demo plays a full match. No users and no real money yet.</p></div>
- <div class="prog">
-  <div class="rv"><span class="mono plab">Done</span>
-   <ul class="road done">
-    <li><div><b>A vault per market</b><span>Only the program pays out, by rules fixed at opening. A voided market refunds every buy.</span></div></li>
-    <li><div><b>Math checked twice</b><span>Payouts match an independent model over 4,056 simulated buys.</span></div></li>
-    <li><div><b>Match bot</b><span>Opens and settles markets from replayed matches.</span></div></li>
-   </ul>
-  </div>
-  <div class="rv"><span class="mono plab">Next, in order</span>
-   <ol class="road">
-    <li><div><b>App on the program</b><span>On-chain buys and claims with test USDC.</span></div></li>
-    <li><div><b>Public devnet</b><span>Anyone can try it.</span></div></li>
-    <li><div><b>Live match data</b><span>A live feed instead of replays.</span></div></li>
-    <li><div><b>Security review</b><span>Before any real money.</span></div></li>
-    <li><div><b>Copy trading</b><span>Follow the traders who read games best.</span></div></li>
-   </ol>
-  </div>
+ <div class="shead rv">
+  <div><div class="kick"><i></i><span class="mono">Where we are</span></div>
+   <h2 class="d">Already played<br><span class="lava">on Solana.</span></h2></div>
+  <div><p class="body">Full test battles have already run on Solana devnet, from the first ticket to the payout. Royal Battle is our entry for the Solana Foundation's Perps &amp; Prediction Markets hackathon.</p></div>
  </div>
- <div class="plinks rv"><span class="mono">Pitched at Superteam Ukraine Demo Day · 10 Oct 2026</span><a class="mono" href="https://colosseum.com/arena/projects/flashpoint" target="_blank" rel="noopener">Project page on Colosseum ↗</a></div>
+ <div class="facts pfacts rv"><div><b>2</b><span>full test battles on devnet, kickoff to payout</span></div><div><b>30 s</b><span>to make each call</span></div><div><b>0</b><span>bookmakers between you and the pot</span></div></div>
 </div></section>
 
 <section id="founder"><div class="wrap founder">
  <img class="rv" src="assets/founder.webp" alt="Roman Kamenev, founder of Flashpoint" width="900" height="935" loading="lazy">
  <div class="rv"><div class="kick"><i></i><span class="mono">Who's building it</span></div>
   <h2 class="d">A degen<br><span class="lava">who builds.</span></h2>
-  <p class="body">I'm Roman Kamenev, solo founder, full time in Kyiv. I've launched memecoins, built trading infrastructure on Polymarket and grown audiences for the accounts I promote. I know this audience because I'm one of them.</p>
+  <p class="body">I'm Roman Kamenev, solo founder, full time in Kyiv. I build with a team of AI agents: Claude and Codex write, test and review the code under my direction.</p>
   <div class="facts"><div><b>800+</b><span>memecoin launches</span></div><div><b>1 yr</b><span>full time building on Polymarket</span></div><div><b>1st</b><span>place · <a href="https://superteam.fun/earn/listing/trading-tools-and-agents" target="_blank" rel="noopener">Trading Tools &amp; Agents track, TxODDS World Cup Hackathon ↗</a></span></div><div><b>500k+</b><span>followers grown · promoted accounts</span></div></div>
   <div class="cta-row"><a class="btn btn-s" href="https://t.me/RomanKamenev" target="_blank" rel="noopener"><span>Telegram @RomanKamenev</span></a></div>
  </div>
@@ -516,28 +362,28 @@ footer p.small{font-size:13px;color:var(--dim);max-width:720px;line-height:1.6}
 <section id="faq" class="tight"><div class="wrap">
  <div class="rv"><div class="kick"><i></i><span class="mono">FAQ</span></div><h2 class="d">Questions</h2></div>
  <div class="faq rv">
-  <details><summary>Can I trade today?</summary><p>Not yet. Flashpoint isn't launched. You can <a href="/demo/">try the demo</a> now: a scripted match with test money. Real trading comes after a public test network, live match data and a security review.</p></details>
-  <details><summary>Does the demo use real money?</summary><p>No. The demo plays a scripted match with invented events. Prices and other traders come from our model, the wallet is simulated and amounts are in test USDC. Nothing moves on-chain.</p></details>
-  <details><summary>Where does my payout come from?</summary><p>Every buy, after the 2% fee, goes into the market's pool. When the market settles, winning tokens split that final pool. The ticket shows what your tokens would pay if the market settled now; it updates as others trade, and the final payout is set at settlement.</p></details>
-  <details><summary>Who decides the result?</summary><p>Our match bot reads the match events and posts the result to the program, then winners claim. Today it runs on replayed matches on a local test chain. If a market can't be settled, it's voided and every buy is refunded in full, fee included.</p></details>
-  <details><summary>What are the fees?</summary><p>One 2% fee on every buy. Through a creator's link, 0.5% comes back to you as cashback and 0.5% goes to the creator who shared it. Winners split the pool, so we have no stake in who wins.</p></details>
-  <details><summary>Is it available where I live?</summary><p>Not everywhere. Flashpoint won't be offered where this kind of market is prohibited; check your local rules before you trade.</p></details>
+  <details><summary>Can I play right now?</summary><p>Play a scripted match in the <a href="/battle/?model">Battle demo</a> or browse the <a href="/battle/">devnet battles</a>. Battles run on Solana devnet with test tokens; follow us on Telegram for what's next.</p></details>
+  <details><summary>Is it real money?</summary><p>Not yet. Devnet and test tokens only.</p></details>
+  <details><summary>What if the match is called off?</summary><p>Every entry gets its tickets back in full.</p></details>
+  <details><summary>Who decides the answers?</summary><p>Our match keeper posts each answer with the minute it happened. Picks and answers are public on chain, so anyone can check a round.</p></details>
+  <details><summary>How do you make money?</summary><p>A flat 2% of the pot for each round that counts. We never bet against you, so we don't care who wins.</p></details>
  </div>
 </div></section>
 
 <section class="final"><div class="wrap">
- <p class="k rv">pump.fun gave memecoins a format. Flashpoint is built to be that format for live football.</p>
- <h2 class="d rv">For two centuries, a house wrote the questions.</h2>
- <p class="d big rv">On Flashpoint,<br><span>the match does.</span></p>
- <div class="cta-row rv"><a class="btn btn-p" href="/demo/"><span>Try the demo</span></a><a class="note" href="https://t.me/RomanKamenev" target="_blank" rel="noopener" style="text-decoration:none">Questions? Telegram ↗</a></div>
+ <p class="k rv">Flashpoint: Royal Battle</p>
+ <h2 class="d rv">Every goal, a question.<br>Every miss, you're out.</h2>
+ <p class="d big rv">Survive.<br><span>Split the pot.</span></p>
+ <div class="cta-row rv"><a class="btn btn-p" href="/battle/?model"><span>Try the demo</span></a><a class="note" href="https://t.me/RomanKamenev" target="_blank" rel="noopener" style="text-decoration:none">Questions? Telegram ↗</a></div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
  <a class="brand" href="#top" aria-label="Flashpoint home"><img src="assets/mark.png" alt=""><b>FLASHPOINT</b></a>
- <p class="small">© 2026 Flashpoint. In-play football markets on Solana, in development and not launched. The demo is not a live product: a scripted match with invented events, test USDC and a simulated wallet; prices and other traders come from our model and no real money moves. Teams, prices and traders shown on this page are illustrations. Figures marked as simulations come from our pricing model and are not typical or guaranteed returns. Not available where prohibited. Nothing here is financial advice.</p>
- <div style="display:flex;gap:22px"><a class="mono" href="https://t.me/RomanKamenev" target="_blank" rel="noopener" style="text-decoration:none">Telegram ↗</a><a class="mono" href="https://colosseum.com/arena/projects/flashpoint" target="_blank" rel="noopener" style="text-decoration:none">Colosseum ↗</a></div>
+ <p class="small">© 2026 Flashpoint. Royal Battle runs on Solana devnet with test tokens, no real money. The match timeline at the top is an illustration. Nothing here is financial advice.</p>
+ <div style="display:flex;gap:22px;flex-wrap:wrap"><a class="mono" href="https://t.me/RomanKamenev" target="_blank" rel="noopener" style="text-decoration:none">Telegram ↗</a><a class="mono" href="https://colosseum.com/arena/projects/flashpoint" target="_blank" rel="noopener" style="text-decoration:none">Colosseum ↗</a><a class="mono" href="https://explorer.solana.com/address/CjRZ9JiX4wp7MtTFnSdHszFJSV7kZpC1Kyapxp1xpfsk?cluster=devnet" target="_blank" rel="noopener" style="text-decoration:none">Program on Solana ↗</a><a class="mono" href="https://github.com/kamenev72/flashpoint-royal-battle" target="_blank" rel="noopener" style="text-decoration:none">Code on GitHub ↗</a></div>
 </div></footer>
+
 <script>
 (function(){
  var root=document.documentElement,hv=document.querySelector('.hero-viz .viz'),hc=document.querySelector('.hero .cta-row');

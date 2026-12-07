@@ -13,11 +13,15 @@
 
 ---
 
-> **Status, 28 November 2026.** The Battle program is on Solana devnet and two battles were played there
-> on 20 November 2026, with the founder's own wallets and scripted match events. It is played
-> through a command-line tool. Not there yet: a browser screen, a match-data feed and any
-> outside player. Everything below is tied to code, tests or a recorded run in
-> [docs/submission/facts.md](docs/submission/facts.md).
+> **Status, 7 December 2026.** The Battle program is on Solana devnet and two battles were played there
+> on 20 November 2026, with the founder's own wallets and scripted match events. On devnet it is
+> played through a command-line tool. In the browser, [the Battle page](https://ffflash.trade/battle/)
+> shows the devnet battles read-only, and [its demo](https://ffflash.trade/battle/?model) plays a
+> scripted match with simulated players, off chain; the demo also models a comeback rule the
+> program does not have yet ([the piggy bank](#in-the-demo-only-the-piggy-bank)). Not there yet: wallet play in the browser, a
+> match-data feed and any outside player. What was built before the hackathon and what during it:
+> [see below](#built-before-the-hackathon-and-during-the-week). Everything here is tied to code,
+> tests or a recorded run in [docs/submission/facts.md](docs/submission/facts.md).
 
 ## What it is
 
@@ -52,6 +56,21 @@ survivor claims. One key, the keeper, publishes the facts of the match and opens
 
 The full rules, each with its code reference: [docs/submission/RULES.md](docs/submission/RULES.md).
 
+## In the demo only: the piggy bank
+
+A comeback rule for players who are knocked out early, added to the demo during the hackathon
+(7 December 2026). It is a model: the program does not have it, and nothing of it is on chain.
+
+- A tenth of every ticket goes to the match piggy bank; the rest is the battle seat.
+- Out players keep answering every round, for points only: their answers no longer change the
+  battle. A right answer scores per ticket `min(10, tickets that answered / tickets right)`, so a
+  rare right answer scores more; a wrong answer or none scores nothing.
+- At full time the piggy bank is split by points into a boost on the player's next ticket at the
+  same table, at most one ticket price per ticket. The boost is paid only through a win.
+
+Code and tests: `apps/web/src/battle/model/kop.ts`, `apps/web/tests/battle-kop.test.ts`; try it at
+[ffflash.trade/battle/?model](https://ffflash.trade/battle/?model).
+
 ## On devnet
 
 | | |
@@ -79,7 +98,7 @@ are covered by the tests below. Full report: [reports/battle/devnet-runs.md](rep
 
 Host tests of the rules (43, including a property test of 2,000 random cases that checks the
 on-chain histogram against a per-player model), with the pinned Rust 1.89.0. `cargo test` reports
-44: Anchor adds a generated test of the program id. Last green run: 28 November 2026.
+44: Anchor adds a generated test of the program id. Last green run of every command below: 7 December 2026, inside this public snapshot.
 
 ```bash
 cargo test --locked -p flashpoint_battle --lib
@@ -150,7 +169,8 @@ The full text: [docs/submission/trust-model.md](docs/submission/trust-model.md).
 
 ## What is not done
 
-- No browser screen for Battle yet; it is played through the command-line tool.
+- No wallet in the browser yet: on devnet, Battle is played through the command-line tool. The
+  Battle page watches devnet battles read-only, and its demo is a simulation, off chain.
 - No match-data feed: the keeper replays a recorded match.
 - No outside player yet: every devnet wallet so far is the founder's.
 - No bot SDK. What exists is the command-line tool and a TypeScript client generated from the
@@ -163,10 +183,18 @@ The full text: [docs/submission/trust-model.md](docs/submission/trust-model.md).
 
 ## Built before the hackathon and during the week
 
-The Battle program, its devnet deployment and its command-line tool were built before the Solana
-Foundation's Perps and Prediction Markets hackathon, which opens on 1 December 2026. The public repository
-for judges is a snapshot without history, so the dates (UTC, when the work landed in our main
-branch) are listed here:
+The Battle program, its devnet deployment, its command-line tool and the Battle page were built
+before the Solana Foundation's Perps and Prediction Markets hackathon, which opened on 1 December
+2026 at 13:30 UTC.
+
+This public repository is built from snapshots of our private main branch, not from its history.
+Its first commit, tagged `pre-hackathon`, is the code as of 30 November 2026 and carries that date;
+each later commit is a snapshot made during the hackathon. So
+[`pre-hackathon...main`](https://github.com/kamenev72/flashpoint-royal-battle/compare/pre-hackathon...main)
+shows exactly what changed during the hackathon. The dates below are UTC days when the work
+landed in our main branch.
+
+Before the hackathon:
 
 | Date | What |
 |---|---|
@@ -178,10 +206,20 @@ branch) are listed here:
 | 19 Nov 2026 | The keeper runner, the command-line tool, a full local-validator cycle through it; the program's devnet address and the pinned build that runs on devnet |
 | 20 Nov 2026 | Deployed to devnet; two battles played there |
 | 25 Nov 2026 | A fallback RPC for the command-line tool |
+| 30 Nov 2026 | The Battle page: the screen with the current rules, a demo that plays a scripted match with simulated players, and a read-only viewer of the devnet battles (`apps/web/src/battle`, published as `site/battle`) |
 
-During the week of the hackathon (1–8 December 2026) this table gets the work that landed after the
-start, from the repository history; the plan for the week is in
-[docs/submission/timeline.md](docs/submission/timeline.md).
+During the hackathon (1–8 December 2026):
+
+| Date | What |
+|---|---|
+| 1 Dec 2026 | Submission texts checked against the hackathon rules published at the start |
+| 2 Dec 2026 | The landing page [ffflash.trade](https://ffflash.trade) rewritten for Battle |
+| 7 Dec 2026 | The landing's demo buttons open the Battle page; a link to this code; this public repository |
+| 7 Dec 2026 | The demo's piggy bank: knocked-out players keep answering for points, and a tenth of every ticket becomes a boost on the next ticket at the same table, split by points ([above](#in-the-demo-only-the-piggy-bank); a model, not on chain) |
+
+The program, its client and the command-line tool did not change during the hackathon: we do not
+change the program or its devnet deployment until 15 December 2026. The same list with its
+sources: [docs/submission/timeline.md](docs/submission/timeline.md).
 
 ## Repository layout
 
@@ -190,6 +228,7 @@ start, from the repository history; the plan for the week is in
 | `programs/battle` | The Battle program (Anchor); interface in `idl/battle.json` |
 | `clients/ts/src/battle` | TypeScript client for Battle: generated instructions, keeper runner, match journal |
 | `tools/battle` | The command-line tool (keeper and player commands) and the demo match journals |
+| `apps/web/src/battle`, `site/battle` | The Battle page: its source and the published build served at `/battle/` |
 | `crates/local-harness` | LiteSVM harness that loads the built program; Battle tests in `tests/battle_*.rs` |
 | `docs/battle`, `reports/battle` | Runbook, compute-unit notes, the devnet run report |
 | `docs/submission` | Facts ledger, trust model and timeline of this submission |

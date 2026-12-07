@@ -46,7 +46,7 @@ if (!url) {
 }
 
 // Sections in page order; '' is the hero (desktop canvas, or the CSS timeline on phones).
-const SECTIONS = ['hero', 'house', 'early', 'payouts', 'creators', 'social'];
+const SECTIONS = ['hero']; // FP-077: the Battle landing keeps one animated section
 const browser = await pw[browserName].launch();
 const failures = [];
 let checked = 0;
@@ -109,9 +109,10 @@ for (const width of widths) for (let run = 0; run < runs; run++) {
     }
   }
   if (shots && run === 0) {
-    await page.evaluate(() => document.getElementById('progress').scrollIntoView({behavior: 'instant'}));
-    await page.locator('#progress').screenshot({path: join(shots, `${width}-progress.png`)});
-    for (const id of ['who', 'demo']) await page.locator('#' + id).screenshot({path: join(shots, `${width}-${id}.png`)});
+    for (const id of ['why', 'how', 'demo', 'progress', 'founder', 'faq']) {
+      await page.evaluate(sel => document.getElementById(sel).scrollIntoView({behavior: 'instant'}), id);
+      await page.locator('#' + id).screenshot({path: join(shots, `${width}-${id}.png`)});
+    }
   }
   if (errors.length) failures.push(`${width}px run ${run}: page errors ${errors.join('; ')}`);
   await context.close();

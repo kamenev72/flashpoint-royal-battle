@@ -286,11 +286,71 @@ test('MODEL spectator: no wallet, picks disabled with the reason', async ({page}
   expect(errors).toEqual([]);
 });
 
-test('MODEL slow signer: a pick landing after the window is refused with the reason; the majority knocks the one-life player out, who watches to full time', async ({page}) => {
+test('MODEL slow signer with the piggy bank: the majority knocks the one-life player out, who keeps answering for points and gets a boost for the next match', async ({page}, info) => {
   test.setTimeout(180_000);
   const errors = guard(page);
   // The fake signer takes 6 chain seconds: a pick sent just before the cutoff lands after window_end.
   await open(page, '&latency=6');
+  await page.getByRole('button', {name: 'Join the battle'}).click();
+  await run(page, 7);
+  await expect(page.getByText('You are in with 1 ticket and 1 life.')).toBeVisible();
+
+  await until(page, page.getByRole('heading', {level: 2, name: 'Flash round open: pick now'}), 60);
+  const first = round(page, 1);
+  await until(page, first.getByRole('timer', {name: /Pick closes in/}).filter({hasText: /^00:01$/}), 20);
+  await first.getByRole('radio', {name: 'England'}).click();
+  await first.getByRole('button', {name: 'Lock in England'}).click();
+  await expect(page.getByRole('heading', {level: 2, name: 'Sending your pick'})).toBeVisible();
+  await run(page, 7);
+  const refusal = page.locator('.battle-toast[data-status=failed]');
+  await expect(refusal).toContainText('Pick refused');
+  await expect(refusal).toContainText('Round 1: England · The pick window closed before it landed.');
+  await expect(first.getByText('Window closed: you take the round majority.')).toBeVisible();
+  await expect(page.getByRole('heading', {level: 2, name: 'Awaiting the answer'})).toBeVisible();
+
+  // Rounds 2 and 3 open 72 chain seconds (18 wall seconds) later: the refusal is still there.
+  await until(page, round(page, 3), 100);
+  await expect(refusal).toContainText('The pick window closed before it landed.');
+  await refusal.getByRole('button', {name: 'Dismiss'}).click();
+  await expect(refusal).toHaveCount(0);
+
+  // Round 1 counted on the majority the player was left with (Argentina; the answer was England):
+  // with one life (rule s1_h2) the player is out of the battle, but the piggy bank goes on.
+  await expect(settled(page, 1).getByText('Argentina (majority) · life lost')).toBeVisible();
+  await expect(page.getByRole('heading', {level: 2, name: 'Out of the battle: answer for the piggy bank'})).toBeVisible();
+  await expect(page.getByRole('note')).toHaveText('Out in round 1: the piggy bank goes on');
+  await expect(lives(page).first()).toHaveAccessibleName('Out: no lives left');
+  const piggy = page.getByRole('region', {name: 'Piggy bank', exact: true});
+  await expect(piggy).toContainText('Your boost if the match ended now');
+  // Round 2: the out player answers for points (no battle pick, no majority).
+  const second = round(page, 2);
+  await expect(second.getByText('Answer for points: a right answer grows your boost. No answer, no points.')).toBeVisible();
+  await second.getByRole('radio', {name: 'England'}).click();
+  await second.getByRole('button', {name: 'Lock in England for points'}).click();
+  await expect(second.getByText('Your answer: England · for the piggy bank')).toBeVisible();
+  for (const radio of await second.getByRole('radio').all()) await expect(radio).toBeDisabled();
+  await until(page, settled(page, 2), 200);
+  await expect(settled(page, 2).getByText('Out before this round')).toBeVisible();
+  await expect(piggy.getByText(/^Round \d+: (\+\d+\.\d points( · rare answer)?|no points)$/)).toBeVisible();
+  await shoot(page, info, 'kop-out');
+
+  // Full time: the out player sees the fixed prize per ticket, with the test-money note.
+  await until(page, page.getByRole('heading', {level: 2, name: 'Full time: you were knocked out'}), 700);
+  await expect(page.getByText('You were knocked out in round 1.')).toBeVisible();
+  await expect(page.getByText('Prize per ticket')).toBeVisible();
+  await expect(page.getByRole('region', {name: 'Prize', exact: true})).toContainText('MODEL · TEST USDC · NOT REAL MONEY');
+  await expect(page.getByText(MODEL_LABEL)).toBeVisible();
+  await expect(piggy).toContainText('Your boost for the next match');
+  await expect(piggy).toContainText('MODEL · TEST USDC · NOT REAL MONEY');
+  await shoot(page, info, 'kop-final');
+  expect(errors).toEqual([]);
+});
+
+test('MODEL without the piggy bank (?kop=0): a pick landing after the window is refused; the majority knocks the one-life player out, who watches to full time', async ({page}) => {
+  test.setTimeout(180_000);
+  const errors = guard(page);
+  // The fake signer takes 6 chain seconds: a pick sent just before the cutoff lands after window_end.
+  await open(page, '&latency=6&kop=0');
   await page.getByRole('button', {name: 'Join the battle'}).click();
   await run(page, 7);
   await expect(page.getByText('You are in with 1 ticket and 1 life.')).toBeVisible();

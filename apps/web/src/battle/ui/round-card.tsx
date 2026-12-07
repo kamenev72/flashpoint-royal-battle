@@ -22,8 +22,16 @@ export function outcomeRoles(kind: number, outcomes: number): readonly OutcomeRo
   return ['a', 'b', 'c'];
 }
 
-export function roundStatus(card: Card): string {
+export function roundStatus(card: Card, kop = false): string {
   const label = card.labels[card.myPick - 1] ?? '';
+  if (kop) {
+    // An out player answering for the piggy bank (model/kop.ts): no majority, no battle.
+    if (card.myPick) return copy.kop.picked(label);
+    if (card.blocked === 'closing') return copy.round.closing;
+    if (card.blocked === 'closed' || card.state === 'window_closed') return copy.kop.closedNoAnswer;
+    if (card.blocked === 'stale') return copy.round.stale;
+    return copy.kop.roundOpen;
+  }
   switch (card.blocked) {
     case 'picked': return copy.round.picked(label);
     case 'sending': return copy.round.sending;
@@ -44,9 +52,11 @@ export type RoundCardProps = Readonly<{
   sending: number | null;
   onPick: (k: number, outcome: 1 | 2 | 3) => void;
   guardS?: number;
+  /** An out player answering for the piggy bank (MODEL, model/kop.ts): its own texts. */
+  kop?: boolean;
 }>;
 
-export function RoundCard({card, clock, stale, sending, onPick, guardS = PICK_GUARD_S}: RoundCardProps) {
+export function RoundCard({card, clock, stale, sending, onPick, guardS = PICK_GUARD_S, kop = false}: RoundCardProps) {
   const [choice, setChoice] = useState('');
   const status = useRef<HTMLParagraphElement>(null);
   const k = card.k, id = `battle-round-${k}`;
@@ -60,7 +70,7 @@ export function RoundCard({card, clock, stale, sending, onPick, guardS = PICK_GU
     if (document.activeElement === event.currentTarget) status.current?.focus();
     onPick(k, chosen as 1 | 2 | 3);
   };
-  return <article className="battle-card battle-round" data-state={card.state} aria-labelledby={`${id}-title`}>
+  return <article className="battle-card battle-round" data-state={card.state} data-kop={kop ? '' : undefined} aria-labelledby={`${id}-title`}>
     <header className="battle-round-head">
       <p className="battle-card-label">{label}</p>
       {card.state === 'round_open' ? <Countdown deadline={card.windowEnd - BigInt(guardS)} clock={clock} stale={stale} label={copy.round.pickCloses} name={label} size="lg"/>
@@ -76,11 +86,11 @@ export function RoundCard({card, clock, stale, sending, onPick, guardS = PICK_GU
     {card.canPick || card.blocked === 'sending'
       ? <div className="battle-actions">
           <Button variant="primary" disabled={!card.canPick || !card.labels[chosen - 1]} loading={card.blocked === 'sending'} onClick={send}>
-            {card.blocked === 'sending' ? copy.round.sending : card.labels[chosen - 1] ? copy.round.lock(card.labels[chosen - 1]!) : copy.round.lockIdle}
+            {card.blocked === 'sending' ? copy.round.sending : card.labels[chosen - 1] ? (kop ? copy.kop.lock : copy.round.lock)(card.labels[chosen - 1]!) : copy.round.lockIdle}
           </Button>
         </div>
       : null}
-    <p ref={status} id={`${id}-status`} className="battle-round-status" tabIndex={-1} data-focus-rest="" data-blocked={card.blocked ?? undefined}>{roundStatus(card)}</p>
+    <p ref={status} id={`${id}-status`} className="battle-round-status" tabIndex={-1} data-focus-rest="" data-blocked={card.blocked ?? undefined}>{roundStatus(card, kop)}</p>
     {card.tally ? <p className="battle-tally"><span className="battle-card-label">{copy.round.tally}</span> {card.labels.map((text, i) => `${text} ${card.tally![i] ?? 0}`).join(' · ')}</p> : null}
   </article>;
 }

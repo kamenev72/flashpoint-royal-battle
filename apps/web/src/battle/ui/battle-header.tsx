@@ -10,7 +10,7 @@ import {RulesDialog} from './rules-dialog';
 
 export type WalletSlot = Readonly<{kind: 'model'; address: string | null} | {kind: 'devnet'}>;
 
-export function BattleHeader({wallet}: Readonly<{wallet: WalletSlot}>) {
+export function BattleHeader({wallet, kop = false}: Readonly<{wallet: WalletSlot; kop?: boolean}>) {
   const model = wallet.kind === 'model';
   return <>
     <header className="battle-header">
@@ -19,7 +19,7 @@ export function BattleHeader({wallet}: Readonly<{wallet: WalletSlot}>) {
       <h1 className="battle-title"><span className="ui-visually-hidden">{copy.titleBrand} </span>{copy.titleShort}</h1>
       <Badge variant="neutral" className="battle-model-badge">{model ? copy.modelBadge : copy.devnetBadge}</Badge>
       <div className="battle-header-tools">
-        <RulesDialog model={model}/>
+        <RulesDialog model={model} kop={kop}/>
         <p className="battle-wallet">
           {wallet.kind === 'devnet' ? copy.wallet.devnet
             : wallet.address === null ? copy.wallet.spectator

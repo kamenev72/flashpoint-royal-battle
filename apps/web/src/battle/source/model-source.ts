@@ -7,6 +7,7 @@
 // applied round must agree between the two, or the engine throws.
 import {BATTLE_DISCRIMINATOR, ENTRY_DISCRIMINATOR} from '@flashpoint/client/battle/generated';
 import {deriveBirths, parseJournal, schedule, type DriverAction, type TimedBirth} from '@flashpoint/client/battle/journal';
+import {KOP_DEFAULTS, KopLedger, type KopRoundResult} from '../model/kop';
 import {syncLives} from '../model/lives';
 import {CELLS, MAX_LIVES, MAX_OPEN, MAX_OUTCOMES, REASON, START_LIVES, applyRound, bonusEligible, cell, inCanonicalOrder, majority, roundFee, split, type Reason} from '../model/rules';
 import {
@@ -530,6 +531,14 @@ export type ModelOptions = Readonly<{
   startUnix?: number;
   /** The local player's address; null starts as a spectator. */
   player?: Address | null;
+  /**
+   * Piggy bank -> boost (model/kop.ts, decision 2026-12-07): `entryAmount` is the battle seat and the
+   * ticket costs seat / (1 - lam); out players keep answering for points. Off unless set; it never
+   * changes a battle result or a draw of the crowd stream (out answers use their own PRNG).
+   */
+  kop?: boolean;
+  /** Share of simulated knocked-out players who keep answering for the piggy bank (ASSUMPTION). */
+  kopStay?: number;
 }>;
 
 export const MODEL_DEFAULTS = Object.freeze({
@@ -550,8 +559,43 @@ export type ModelInspection = Readonly<{
   pendingEvents: number;
 }>;
 
+/** The piggy bank as the local player sees it (MODEL only), rebuilt at every publish. */
+export type KopState = Readonly<{
+  /** Ticket price, its seat and piggy-bank shares, micro USDC. */
+  ticketMicro: number;
+  seatMicro: number;
+  piggyPerTicket: number;
+  /** Piggy bank of the match so far, micro USDC. */
+  piggyMicro: number;
+  /** Full time reached: boosts are fixed. */
+  finished: boolean;
+  /** The battle was cancelled: the piggy-bank share is refunded with the seat. */
+  cancelled: boolean;
+  results: readonly KopRoundResult[];
+  /** The local player's points and boost; null for a spectator or before joining. */
+  me: Readonly<{
+    points: number;
+    roundPoints: ReadonlyMap<number, number>;
+    linePicks: ReadonlyMap<number, number>;
+    /** Boost now (the split if the match ended now) or at full time, micro USDC. */
+    boostMicro: number;
+    /** Piggy-bank share refunded after a cancel, micro USDC (0 otherwise). */
+    refundMicro: number;
+    alive: boolean;
+  }> | null;
+}>;
+
+export type KopHandle = Readonly<{
+  get(): KopState;
+  subscribe(listener: () => void): () => void;
+  /** An out player's answer to round k for the piggy bank; false when not allowed. */
+  linePick(k: number, outcome: number): boolean;
+}>;
+
 export type ModelBattle = Readonly<{
   source: BattleSource;
+  /** The piggy bank (null unless `kop` is set). */
+  kop: KopHandle | null;
   actions: BattleActions;
   /** Run every event due at the current clock (the only driver when `timers` is null). */
   advance(): void;
@@ -630,6 +674,14 @@ export function createModelBattle(options: ModelOptions): ModelBattle {
   const rand = prng(o.seed);
   const unit = () => rand() / 2 ** 32;
   const tieRand = () => BigInt(rand());
+  // Piggy bank: its own ledger and PRNG, so the crowd stream and every battle result stay the same.
+  const kopStay = o.kopStay ?? KOP_DEFAULTS.stay;
+  checkNumber('kopStay', kopStay, 0, 1, false);
+  const kop = o.kop ? new KopLedger(Math.round(Number(o.entryAmount) / (1 - KOP_DEFAULTS.lam))) : null;
+  const kopRand = prng((o.seed ^ 0x5bd1e995) >>> 0);
+  const kopUnit = () => kopRand() / 2 ** 32;
+  /** Simulated knocked-out players: do they keep answering (drawn once, at the knock-out)? */
+  const stays = new Map<Address, boolean>();
 
   // Event queue ordered by (chain second, insertion order).
   const queue: Ev[] = [];
@@ -654,7 +706,10 @@ export function createModelBattle(options: ModelOptions): ModelBattle {
   const simulated = Array.from({length: o.players}, (_, i) => `sim-${String(i + 1).padStart(3, '0')}`);
   for (const address of simulated) {
     const joinAt = startUnix + Math.floor(unit() * (o.joinLeadS - 1)), tickets = simulatedTickets(unit());
-    at(joinAt, t => attempt(t, address, 'join', () => engine.join(address, tickets, t)));
+    at(joinAt, t => attempt(t, address, 'join', () => {
+      engine.join(address, tickets, t);
+      kop?.join(address, tickets);
+    }));
   }
   /** Simulated survivors claim (entrants refund) a few seconds after the battle settles. */
   const afterSettle = (t: number, action: 'claim' | 'refund') => {
@@ -665,11 +720,23 @@ export function createModelBattle(options: ModelOptions): ModelBattle {
     }
   };
   at(kickoff, t => attempt(t, null, 'start', () => {
-    if (!engine.start(t)) afterSettle(t, 'refund');
+    if (!engine.start(t)) {
+      kop?.cancel();
+      afterSettle(t, 'refund');
+    }
   }));
 
   const simulatePicks = (k: number, t: number) => {
     const weights = crowdWeights(engine.rounds[k]!.outcomes);
+    if (kop) {
+      // Out players who stayed answer for the piggy bank only (hidden until the window closes).
+      for (const address of simulated) {
+        const p = engine.player(address);
+        // A stayer answers every round (as the research model: no misses after a knock-out).
+        if (!p || p.lives > 0 || !stays.get(address)) continue;
+        kop.linePick(address, k, weightedOutcome(weights, kopUnit()));
+      }
+    }
     for (const address of simulated) {
       const p = engine.player(address);
       if (!p || p.lives === 0) continue;
@@ -697,12 +764,20 @@ export function createModelBattle(options: ModelOptions): ModelBattle {
         // A batch (one keeper transaction on chain) is adjacent in the plan at one `at`, so its
         // resolves run back to back in ascending k within one chain second.
         applied.push(engine.resolveRound(a.k, a.winner, kickoff + a.event_at, a.answer_half, t, tieRand));
+        if (kop) {
+          kop.resolve(a.k, applied[applied.length - 1]!.winner, address => engine.player(address)?.picks[a.k] ?? 0);
+          for (const address of simulated) {
+            const p = engine.player(address);
+            if (p && p.lives === 0 && !stays.has(address)) stays.set(address, kopUnit() < kopStay);
+          }
+        }
         return;
       case 'halftime':
         engine.halftime();
         return;
       case 'end_match':
         engine.endMatch(t);
+        kop?.finish(address => (engine.player(address)?.lives ?? 0) > 0);
         at(t + o.autoFinalizeS, s => attempt(s, null, 'finalize', () => {
           if (engine.state === BATTLE_STATE.ended) finalize(s);
         }));
@@ -734,8 +809,23 @@ export function createModelBattle(options: ModelOptions): ModelBattle {
   const emit = () => {
     for (const l of [...listeners]) l();
   };
+  const isAlive = (address: string) => (engine.player(address)?.lives ?? 0) > 0;
+  const kopSnapshot = (): KopState => {
+    const ledger = kop!;
+    const view = player ? ledger.view(player) : null;
+    return Object.freeze({
+      ticketMicro: ledger.ticketMicro, seatMicro: ledger.seatPerTicket, piggyPerTicket: ledger.piggyPerTicket,
+      piggyMicro: ledger.piggyMicro, finished: ledger.finished, cancelled: ledger.cancelled, results: Object.freeze([...ledger.results]),
+      me: view && player ? Object.freeze({
+        points: ledger.points(player, isAlive), roundPoints: view.roundPoints, linePicks: view.linePicks,
+        boostMicro: ledger.boostOf(player, isAlive), refundMicro: ledger.refundOf(player), alive: isAlive(player),
+      }) : null,
+    });
+  };
+  let kopState: KopState | null = null;
   const publish = () => {
     state = Object.freeze({status: 'ready', snapshot: snapshot(), stale: false});
+    if (kop) kopState = kopSnapshot();
     emit();
   };
   const schedule_ = () => {
@@ -828,7 +918,10 @@ export function createModelBattle(options: ModelOptions): ModelBattle {
     },
   };
   const actions: BattleActions = {
-    join: () => act('join', null, null, (address, t) => engine.join(address, MODEL_PLAYER_TICKETS, t)),
+    join: () => act('join', null, null, (address, t) => {
+      engine.join(address, MODEL_PLAYER_TICKETS, t);
+      kop?.join(address, MODEL_PLAYER_TICKETS);
+    }),
     pick: (round, outcome) => act('pick', round, outcome, (address, t) => engine.submitPick(address, round, outcome, t)),
     claim: () => act('claim', null, null, address => engine.claimPrize(address)),
     refund: () => act('refund', null, null, address => engine.refund(address)),
@@ -837,9 +930,27 @@ export function createModelBattle(options: ModelOptions): ModelBattle {
     subscribe: source.subscribe,
   };
 
+  const kopHandle: KopHandle | null = kop ? Object.freeze({
+    get: () => kopState ?? (kopState = kopSnapshot()),
+    subscribe: source.subscribe,
+    linePick(k: number, outcome: number): boolean {
+      runDue();
+      const t = chainSec(), r = engine.rounds[k];
+      const p = player ? engine.player(player) : undefined;
+      // Only an out entry, in a round still open and before its window ends, with a valid outcome.
+      // An entry that already picked round k in the battle (before it was knocked out) keeps that pick.
+      if (!player || !p || p.lives > 0 || p.picks[k] !== 0 || !r || r.status !== ROUND_STATUS.open || t >= r.windowEnd) return false;
+      if (!(Number.isInteger(outcome) && outcome >= 1 && outcome <= r.outcomes)) return false;
+      const ok = kop.linePick(player, k, outcome);
+      publish();
+      schedule_();
+      return ok;
+    },
+  }) : null;
+
   advance();
   return Object.freeze({
-    source, actions, advance, chainNow: chainSec, kickoffUnix: kickoff, births: derived.births,
+    source, kop: kopHandle, actions, advance, chainNow: chainSec, kickoffUnix: kickoff, births: derived.births,
     inspect: () => Object.freeze({
       players: engine.players.map(p => Object.freeze({address: p.address, tickets: p.tickets, lives: p.lives, picks: Object.freeze([...p.picks]), claimed: p.claimed, refunded: p.refunded})),
       vault: engine.vault, applied: Object.freeze([...applied]), refusals: Object.freeze([...refusals]), pendingEvents: queue.length,

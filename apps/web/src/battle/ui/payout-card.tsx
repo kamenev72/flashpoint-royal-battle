@@ -20,7 +20,8 @@ function Done({children}: Readonly<{children: string}>) {
   return <p className="battle-done"><CheckIcon/> <span>{children}</span></p>;
 }
 
-export function PayoutCard({ui, actions, model}: Readonly<{ui: PayoutState; actions: PayoutActions; model: boolean}>) {
+/** `kopRefund`: the MODEL piggy-bank share refunded after a cancel (model/kop.ts), null without the piggy bank. */
+export function PayoutCard({ui, actions, model, kopRefund = null}: Readonly<{ui: PayoutState; actions: PayoutActions; model: boolean; kopRefund?: bigint | null}>) {
   const v = ui.view, p = v.player;
   const outAt = p.kind === 'entered' ? p.outAtRound : null;
   let body;
@@ -69,6 +70,7 @@ export function PayoutCard({ui, actions, model}: Readonly<{ui: PayoutState; acti
             </>
           : ui.refunded ? <><Amount label={copy.payout.refundAmount} amount={p.kind === 'entered' ? v.entryAmount * BigInt(p.tickets) : v.entryAmount}/><Done>{copy.payout.refunded}</Done></>
           : <p className="battle-note">{copy.payout.refundWatch}</p>}
+        {kopRefund !== null && kopRefund > 0n ? <Amount label={copy.kop.refund} amount={kopRefund}/> : null}
       </>;
       break;
   }
