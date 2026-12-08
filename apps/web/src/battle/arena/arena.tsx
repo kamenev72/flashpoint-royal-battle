@@ -323,6 +323,9 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
   const kop = useKop(m);
   const [, setFrame] = useState(0);
   const [paused, setPaused] = useState(false);
+  /** The full-time window: closable, never over the Leaderboard or Profile page; the slot keeps its actions. */
+  const [finaleOpen, setFinaleOpen] = useState(true);
+  const closeFinale = useCallback(() => setFinaleOpen(false), []);
   /** The page the top bar shows: null is the match; a tab is its own page while the match runs on. */
   const [page, setPage] = useState<BoardTab | null>(null);
   /** The tab of the board under the questions on the match page, and the player the Profile page shows. */
@@ -517,7 +520,8 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
   };
   // Two questions on one goal: one at a time, the one the player can still answer first.
   const open = cards.filter(c => c.state !== 'window_closed');
-  const current = open.find(c => c.canPick && !skipped.has(c.k)) ?? open.find(c => c.canPick) ?? open[0] ?? null;
+  // Only a question you can still answer: once both are locked the slot shows your calls, never a locked card again.
+  const current = open.find(c => c.canPick && !skipped.has(c.k)) ?? open.find(c => c.canPick) ?? null;
   const later = open.find(c => c !== current && c.canPick) ?? null;
 
   return <>
@@ -562,6 +566,7 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
 
       <section className="arena-ring-wrap" aria-label="Players">
         <Ring players={players} me={MODEL_PLAYER}/>
+        {revealing.length > 0 ? <Verdict rows={revealing} titleOf={k => titles.current.get(k)} kop={kop} jump={reveal.current.from !== x100 ? [reveal.current.from, x100] : null}/> : null}
         <div className="arena-core">
           <span className="arena-core-label">{me && !out ? 'Your multiplier' : 'Multiplier'}</span>
           <span className="arena-x" key={String(x100)}>{formatX(x100)}</span>
@@ -573,26 +578,26 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
 
       <section className="arena-side" aria-label="Your game">
         <You me={me} lives={lives} shareMicro={shareMicro} kop={kop} out={out} x100={x100}/>
-        <div className="arena-cards">
-          {revealing.map(row => <ResultCard key={`r${row.k}`} row={row} title={titles.current.get(row.k) ?? row.title} points={kop?.me?.roundPoints.get(row.k) ?? 0} jump={reveal.current.from !== x100 ? [reveal.current.from, x100] : null}/>)}
-          {current ? <QuestionCard key={`q${current.k}`} card={current} hint={autoplay || boostCards ? 0 : journal.births[current.k]?.winner ?? 0} title={titleOf(current)} step={open.length > 1 ? [open.indexOf(current) + 1, open.length] : null} boost={!!boostCards} onPick={pick}
-            onNext={later && current.canPick ? () => setSkipped(new Set([current.k])) : null}/> : null}
-          {open.filter(c => c !== current).map(c => <div key={`n${c.k}`} className="arena-next"><span>{c.myPick > 0 ? 'Locked' : 'Up next'}</span><b>{titleOf(c)}</b></div>)}
-          {cards.filter(c => c.state === 'window_closed').map(c => <WaitingRow key={`w${c.k}`} card={c} title={titleOf(c)} boost={!!boostCards}/>)}
-          {ui.kind === 'live' && cards.length === 0 && revealing.length === 0
-            ? <p className="arena-idle">{ui.focus === 'halftime' ? 'Half time' : 'Next question at the next goal…'}</p>
+        {/* One slot of a fixed height: the question to answer, or your locked calls, or the wait. */}
+        <div className="arena-slot">
+          {ui.kind !== 'live' && !ended ? <Lobby ui={ui} speed={speed} tickets={tickets} ready={ready} armed={armed} onStart={() => setArmed(true)}/>
+            : current ? <QuestionCard key={`q${current.k}`} card={current} hint={autoplay || boostCards ? 0 : journal.births[current.k]?.winner ?? 0} title={titleOf(current)}
+                step={open.length > 1 ? [open.indexOf(current) + 1, open.length] : null} boost={!!boostCards} onPick={pick}
+                next={later ? titleOf(later) : null} onNext={later && current.canPick ? () => setSkipped(new Set([current.k])) : null}/>
+            : cards.length > 0 ? <Locked cards={cards} titleOf={titleOf} boost={!!boostCards}/>
+            : ended ? <FinalPanel ui={ui} kop={kop} onClaim={() => void m.actions.claim()} onRestart={onRestart} onShow={() => setFinaleOpen(true)}/>
+            : ui.kind === 'live' ? <p className="arena-idle">{ui.focus === 'halftime' ? 'Half time' : 'Next question at the next goal…'}</p>
             : null}
-          {ui.kind !== 'live' && !ended ? <Lobby ui={ui} speed={speed} tickets={tickets} ready={ready} armed={armed} onStart={() => setArmed(true)}/> : null}
         </div>
         <Board tab={sideTab} setTab={t => (t === 'profile' ? showPage('profile') : setSideTab(t))} who={who} setWho={setWho} rows={8} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started}
           applied={applied} titles={titles.current} feed={feed.current} kop={kop}/>
       </section>
 
     </main>}
-    {/* Fixed overlays, mounted once whichever page shows: a page switch never restarts them. */}
+    {/* Fixed overlays outside the page switch: the flash never restarts on a switch; the full-time window shows on the match page only. */}
     {flash ? <div className="arena-flash" data-tone={flash.tone} key={flash.id} aria-hidden="true"><b>{flash.title}</b><span>{flash.sub}</span></div> : null}
     <p className="ui-visually-hidden" role="status">{flash ? `${flash.title}. ${flash.sub}` : ''}</p>
-    {ended ? <Finale ui={ui} x100={x100} kop={kop} onClaim={() => void m.actions.claim()} onRestart={onRestart}/> : null}
+    {ended && finaleOpen && page === null ? <Finale ui={ui} x100={x100} kop={kop} onClaim={() => void m.actions.claim()} onRestart={onRestart} onClose={closeFinale}/> : null}
   </>;
 }
 
@@ -651,7 +656,7 @@ export function arenaTitle(card: Pick<RoundCard, 'kind' | 'team' | 'title'>, hal
 }
 
 /** `hint`: the scripted answer (births[k].winner), marked by a faint dot so a presenter can play the replay right; 0 for none. */
-function QuestionCard({card, hint, title, step, boost, onPick, onNext}: Readonly<{card: RoundCard; hint: number; title: string; step: readonly [number, number] | null; boost: boolean; onPick: (k: number, o: number) => void; onNext: (() => void) | null}>) {
+function QuestionCard({card, hint, title, step, boost, onPick, next, onNext}: Readonly<{card: RoundCard; hint: number; title: string; step: readonly [number, number] | null; boost: boolean; onPick: (k: number, o: number) => void; next: string | null; onNext: (() => void) | null}>) {
   const total = 15_000;
   const left = Math.max(0, Math.min(1, card.remainingMs / total));
   const locked = card.myPick > 0;
@@ -673,40 +678,36 @@ function QuestionCard({card, hint, title, step, boost, onPick, onNext}: Readonly
     </div>
     {!locked && !card.canPick && card.blocked === 'closing' && !boost ? <p className="arena-q-note">Too late · no pick follows the majority</p> : null}
     {!locked && card.canPick && !boost ? <p className="arena-q-note">{step ? `Answer all ${step[1]}: each is its own round and a wrong one costs a life · ` : ''}No pick = you go with the majority</p> : null}
-    {onNext ? <button type="button" className="arena-link arena-q-next" onClick={onNext}>Next question ›</button> : null}
+    {next ? <div className="arena-q-foot"><span>Up next · {next}</span>{onNext ? <button type="button" className="arena-link arena-q-next" onClick={onNext}>Next question ›</button> : null}</div> : null}
   </article>;
 }
 
-function WaitingRow({card, title, boost}: Readonly<{card: RoundCard; title: string; boost: boolean}>) {
-  const mine = card.myPick > 0 ? card.labels[card.myPick - 1] : boost ? 'no answer' : 'majority';
-  return <div className="arena-wait"><span>{title}</span><b>{mine}</b><i>waiting…</i></div>;
+
+/** Your calls while the match decides them: one row per open or closed round, in the question slot. */
+function Locked({cards, titleOf, boost}: Readonly<{cards: readonly RoundCard[]; titleOf: (c: RoundCard) => string; boost: boolean}>) {
+  return <div className="arena-locked">
+    <p className="arena-locked-k">{boost ? 'Your boost answers' : 'Your calls are in'} · waiting for the match</p>
+    {cards.map(c => <div key={c.k} className="arena-locked-row"><span>{titleOf(c)}</span>
+      <b>{c.myPick > 0 ? c.labels[c.myPick - 1] : boost ? 'no answer' : 'majority'}</b></div>)}
+  </div>;
 }
 
-/** `points`: the piggy-bank points an out player's answer to this round scored (0 when none). */
-function ResultCard({row, title, points, jump}: Readonly<{row: AppliedRow; title: string; points: number; jump: readonly [bigint | null, bigint | null] | null}>) {
-  const total = row.tally.reduce((a, b) => a + b, 0) || 1;
-  const verdict = row.winner === 0 ? 'void' : row.wasOut ? (points > 0 ? 'boost' : 'watch') : row.myEffective === null ? 'watch' : row.myEffective === row.winner ? 'right' : 'wrong';
-  return <article className="arena-q arena-r" data-verdict={verdict}>
-    <header>
-      <span className="arena-r-title">{title}</span>
-      {row.knockedOut ? <span className="arena-r-out">−{row.knockedOut} out</span> : null}
-    </header>
-    <div className="arena-q-opts" data-n={row.labels.length}>
-      {row.labels.map((label, i) => {
-        const o = i + 1, share = Math.round((100 * (row.tally[i] ?? 0)) / total);
-        return <div key={o} className="arena-r-opt" data-tone={tone({outcomes: row.labels.length}, i)} data-win={row.winner === o ? 'yes' : 'no'} data-mine={row.myEffective === o ? 'yes' : 'no'}>
-          <i style={{transform: `scaleX(${share / 100})`}}/>
-          <span>{label}</span><b>{share}%</b>
-        </div>;
-      })}
-    </div>
-    <div className="arena-r-foot">
-      <p className="arena-r-stamp">{verdict === 'right' ? 'Right call' : verdict === 'wrong' ? 'Wrong call' : verdict === 'void' ? 'Round void' : verdict === 'boost' ? 'Right call' : row.answer ?? 'Answered'}</p>
-      {verdict === 'boost' ? <p className="arena-r-jump arena-r-pts">+{points.toFixed(1)} pts</p>
-        : jump && verdict === 'right' ? <p className="arena-r-jump">{formatX(jump[0])} <i>→</i> <b>{formatX(jump[1])}</b></p> : null}
-    </div>
-  </article>;
+/** The answer of the round(s) a goal just decided, over the ring: right or wrong, the knock-outs, the multiplier jump. */
+function Verdict({rows, titleOf, kop, jump}: Readonly<{rows: readonly AppliedRow[]; titleOf: (k: number) => string | undefined; kop: KopState | null; jump: readonly [bigint | null, bigint | null] | null}>) {
+  const verdicts = rows.map(row => {
+    const points = kop?.me?.roundPoints.get(row.k) ?? 0;
+    const v = row.winner === 0 ? 'void' : row.wasOut ? (points > 0 ? 'right' : 'watch') : row.myEffective === null ? 'watch' : row.myEffective === row.winner ? 'right' : 'wrong';
+    return {row, v};
+  });
+  const tone = verdicts.some(x => x.v === 'wrong') ? 'wrong' : verdicts.some(x => x.v === 'right') ? 'right' : verdicts.every(x => x.v === 'void') ? 'void' : 'watch';
+  const known = rows.every(r => r.knockedOut !== null), out = rows.reduce((a, r) => a + (r.knockedOut ?? 0), 0);
+  return <div className="arena-verdict" data-tone={tone} role="status">
+    <b>{tone === 'right' ? 'Right call' : tone === 'wrong' ? 'Wrong call' : tone === 'void' ? 'Round void' : 'Answered'}</b>
+    {verdicts.map(({row, v}) => <span key={row.k} data-v={v}>{titleOf(row.k) ?? row.title} <em>{row.winner > 0 ? row.labels[row.winner - 1] ?? '' : 'void'}</em></span>)}
+    <span className="arena-verdict-meta">{!known ? 'knock-outs unknown' : out > 0 ? `−${out.toLocaleString('en-US')} out` : 'no one out'}{jump && tone !== 'wrong' ? ` · ${formatX(jump[0])} → ${formatX(jump[1])}` : ''}</span>
+  </div>;
 }
+
 
 /** Goals the score counts as of the revealed event (journal-view reveal()): no pending or overturned VAR goal. */
 function revealedGoals(journal: JournalView, seq: number): readonly {clock: number; team: number}[] {
@@ -776,24 +777,91 @@ function seatAt(i: number, n: number): readonly [number, number] {
 /** Dot size grows with the position: 1 ticket 1.4, 100 tickets 3.6, 5,000 tickets 5.5. */
 const dotR = (tickets: number) => 1.4 + 1.1 * Math.log10(Math.max(1, tickets));
 
-/** The crowd: every player a dot, whales bigger; knocked-out players go dark. You sit on top of the ring. */
+/** A DS3 token's value for the canvas, which cannot read CSS variables itself (the canvas's own color if unset). */
+function tokenColor(name: string): string {
+  const v = typeof document === 'undefined' ? '' : getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v || 'currentcolor';
+}
+
+/**
+ * The crowd: every player a dot on a canvas, whales bigger; a knocked-out player flashes and goes dark. Each
+ * player keeps a fixed seat (its join order among CROWD seats), so a join only adds a dot. A canvas, not a
+ * thousand SVG nodes: a redraw is one pass, cheap enough for every join and knock-out. You sit on top (SVG).
+ */
 const Ring = memo(function Ring({players, me}: Readonly<{players: readonly RingPlayer[]; me: string}>) {
-  const others = players.filter(p => p.address !== me);
+  const box = useRef<HTMLDivElement | null>(null);
+  const canvas = useRef<HTMLCanvasElement | null>(null);
+  const outAt = useRef(new Map<string, number>());
+  const [size, setSize] = useState(0);
+  const [tick, setTick] = useState(0);
   const mine = players.find(p => p.address === me) ?? null;
-  return <svg className="arena-ring" viewBox="-216 -216 432 432" aria-hidden="true">
-    <circle className="arena-ring-line" r={194}/>
-    <circle className="arena-ring-line arena-ring-inner" r={98}/>
-    {others.map((p, i) => {
-      const [x, y] = seatAt(i, others.length);
-      return <circle key={p.address} className="arena-dot" data-alive={p.lives > 0 ? 'yes' : 'no'} data-whale={p.tickets >= 1000 ? 'yes' : 'no'}
-        cx={x.toFixed(1)} cy={y.toFixed(1)} r={dotR(p.tickets).toFixed(2)}/>;
-    })}
-    {mine ? <g className="arena-seat" data-me="yes" data-alive={mine.lives > 0 ? 'yes' : 'no'} transform="translate(0 -194)">
-      <circle className="arena-seat-dot" r={7}/>
-      {mine.lives > 1 ? <circle className="arena-seat-life" r={11}/> : null}
-      <text className="arena-seat-me" y={-14}>YOU</text>
-    </g> : null}
-  </svg>;
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    setSize(el.clientWidth);
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(([entry]) => entry && setSize(Math.round(entry.contentRect.width)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // Token colors and the motion preference, read once (a draw can run every 30 ms while the lobby fills).
+  const palette = useMemo(() => ({
+    text: tokenColor('--ds-text'), whale: tokenColor('--ds-lava-soft'), lava: tokenColor('--ds-lava'),
+    dark: tokenColor('--ds-divider'), hit: tokenColor('--ds-negative'),
+    still: typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches,
+  }), []);
+  useEffect(() => {
+    if (size === 0) return;
+    const c = canvas.current, ctx = c?.getContext('2d');
+    if (!c || !ctx) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), px = Math.round(size * dpr);
+    if (c.width !== px) { c.width = px; c.height = px; }
+    const k = px / 432;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, px, px);
+    ctx.setTransform(k, 0, 0, k, 216 * k, 216 * k);
+    const {text, whale, lava, dark, hit, still} = palette;
+    const now = performance.now();
+    let flashing = false, i = 0;
+    for (const p of players) {
+      if (p.address === me) continue;
+      const [x, y] = seatAt(i, CROWD - 1), r = dotR(p.tickets);
+      i += 1;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      if (p.lives > 0) {
+        ctx.globalAlpha = 0.92;
+        ctx.fillStyle = p.tickets >= 1000 ? whale : text;
+        ctx.fill();
+        if (p.tickets >= 1000) { ctx.globalAlpha = 0.55; ctx.strokeStyle = lava; ctx.lineWidth = 2.5; ctx.stroke(); }
+      } else {
+        const at = outAt.current.get(p.address) ?? now;
+        if (!outAt.current.has(p.address)) outAt.current.set(p.address, now);
+        const fresh = !still && now - at < 600;
+        flashing ||= fresh;
+        ctx.globalAlpha = fresh ? 0.95 : 0.45;
+        ctx.fillStyle = fresh ? hit : dark;
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    // One more pass when the knock-out flash is over.
+    if (!flashing) return;
+    const id = setTimeout(() => setTick(t => t + 1), 620);
+    return () => clearTimeout(id);
+  }, [players, me, size, tick, palette]);
+  return <div className="arena-ring" ref={box} aria-hidden="true">
+    <canvas ref={canvas}/>
+    <svg viewBox="-216 -216 432 432">
+      <circle className="arena-ring-line" r={194}/>
+      <circle className="arena-ring-line arena-ring-inner" r={98}/>
+      {mine ? <g className="arena-seat" data-me="yes" data-alive={mine.lives > 0 ? 'yes' : 'no'} transform="translate(0 -194)">
+        <circle className="arena-seat-dot" r={7}/>
+        {mine.lives > 1 ? <circle className="arena-seat-life" r={11}/> : null}
+        <text className="arena-seat-me" y={-14}>YOU</text>
+      </g> : null}
+    </svg>
+  </div>;
 });
 
 /** Scattered confetti: fixed pseudo-random columns, delays and fall times. */
@@ -801,11 +869,38 @@ const CONFETTI = Array.from({length: 36}, (_, i) => ({
   left: `${(i * 37) % 100}%`, animationDelay: `${-((i * 53) % 29) / 10}s`, animationDuration: `${2.2 + ((i * 17) % 10) / 6}s`,
 } as React.CSSProperties));
 
-function Finale({ui, x100, kop, onClaim, onRestart}: Readonly<{ui: UiState; x100: bigint | null; kop: KopState | null; onClaim: () => void; onRestart: () => void}>) {
+/** Full time in the question slot: the split, your result and its actions, after the window is closed. */
+function FinalPanel({ui, kop, onClaim, onRestart, onShow}: Readonly<{ui: UiState; kop: KopState | null; onClaim: () => void; onRestart: () => void; onShow: () => void}>) {
+  if (ui.kind === 'loading' || !ui.view) return null;
+  const v = ui.view;
+  const prize = ui.kind === 'final_claim' || ui.kind === 'final_claimed' || ui.kind === 'final_out' || ui.kind === 'final_watch' ? ui.prize : null;
+  return <div className="arena-locked arena-final-panel">
+    <p className="arena-locked-k">Full time · {v.alive.toLocaleString('en-US')} survivor{v.alive === 1 ? '' : 's'} split {dollars(v.pot)}</p>
+    {ui.kind === 'final_claim' ? <button type="button" className="arena-play arena-claim" onClick={onClaim} disabled={ui.pending} data-action-key="claim"><span>Claim {dollars(ui.prize)}</span></button>
+      : ui.kind === 'final_claimed' ? <p className="arena-paid">Paid {dollars(ui.prize)}</p>
+      : ui.kind === 'ended' ? <p className="arena-locked-k">Settling the jackpot…</p>
+      : <div className="arena-locked-row"><span>{prize !== null ? `${dollars(prize)} per surviving ticket` : ''}</span>{kop?.me ? <b>Boost +{dollars(kop.me.boostMicro)}</b> : null}</div>}
+    {kop?.me && ui.kind !== 'ended' ? <p className="arena-locked-k">Boost pays only through a win · simulation · test USDC</p> : null}
+    <div className="arena-final-actions">
+      <button type="button" className="arena-again" onClick={onRestart}><Icon d={RESTART}/>Play again</button>
+      {ui.kind !== 'ended' ? <button type="button" className="arena-again" onClick={onShow}>Show result</button> : null}
+    </div>
+  </div>;
+}
+
+function Finale({ui, x100, kop, onClaim, onRestart, onClose}: Readonly<{ui: UiState; x100: bigint | null; kop: KopState | null; onClaim: () => void; onRestart: () => void; onClose: () => void}>) {
+  // Escape closes the window too (it sits above the top bar).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [onClose]);
+  const close = <button type="button" className="arena-final-close" onClick={onClose} aria-label="Close">×</button>;
   if (ui.kind === 'ended') return <div className="arena-final" data-kind="ended"><b>Full time</b><span>Settling the jackpot…</span></div>;
   if (ui.kind === 'final_claim' || ui.kind === 'final_claimed') {
     const paid = ui.kind === 'final_claimed';
     return <div className="arena-final" data-kind="win" role="dialog" aria-modal="true" aria-label="You survived">
+      {close}
       <div className="arena-confetti" aria-hidden="true">{CONFETTI.map((style, i) => <i key={i} style={style}/>)}</div>
       <span className="arena-final-k">You survived</span>
       <b className="arena-final-x">{formatX(x100)}</b>
@@ -822,6 +917,7 @@ function Finale({ui, x100, kop, onClaim, onRestart}: Readonly<{ui: UiState; x100
   if (ui.kind === 'final_out' || ui.kind === 'final_watch') {
     const v = ui.view;
     return <div className="arena-final" data-kind="out" role="dialog" aria-modal="true" aria-label="Full time">
+      {close}
       <span className="arena-final-k">{v.alive} survivor{v.alive === 1 ? '' : 's'} split</span>
       <b className="arena-final-x">{dollars(v.pot)}</b>
       <span className="arena-final-v">{dollars(ui.prize)} per ticket · {formatX(x100)}</span>

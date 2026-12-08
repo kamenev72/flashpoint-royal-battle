@@ -52,21 +52,41 @@ test('Play, wallet, tickets, approve and Start match replay run the scripted mat
   for (let i = 0; i < 40 && !(await question.isVisible()); i += 1) await page.clock.runFor(500);
   await expect(question).toBeVisible();
   await expect(question.getByRole('button')).toHaveCount(3);
-  // Pick, then let the match run: the player is knocked out at some point (seed 39) and the ring
-  // shows fewer than all players alive.
+  // Pick, then let the match run to full time.
   await question.getByRole('button').first().click();
-  await expect(question.getByText('Locked')).toBeVisible();
+  // Answered: the slot shows the call locked in, not the card again.
+  await expect(page.locator('.arena-locked')).toContainText('Your calls are in');
   const done = page.getByRole('dialog', {name: /Full time|You survived/});
   for (let i = 0; i < 80 && !(await done.isVisible()); i += 1) await page.clock.runFor(2_000);
   await expect(done).toBeVisible();
-  await expect(page.locator('.arena-dot[data-alive="no"]').first()).toBeAttached();
+  // The crowd is a canvas with a backing store, and fewer players are alive than joined.
+  expect(await page.locator('.arena-ring canvas').evaluate(c => (c as HTMLCanvasElement).width)).toBeGreaterThan(0);
+  const [alive, joined] = (await page.locator('.arena-alive').textContent())!.match(/\d+/g)!.map(Number);
+  expect(alive).toBeGreaterThan(0);
+  expect(alive).toBeLessThan(joined!);
   await expect(done.getByRole('button', {name: /Play again/})).toBeVisible();
   // The payout screen keeps the simulation label in view.
   await expect(done.getByText('Simulation · test USDC')).toBeVisible();
+  // The full-time window closes with Escape or ×; the slot keeps the result and its actions and shows the window again.
+  await page.keyboard.press('Escape');
+  await expect(done).toHaveCount(0);
+  await expect(page.locator('.arena-final-panel')).toContainText('Full time');
+  await page.getByRole('button', {name: 'Show result'}).click();
+  await expect(done).toBeVisible();
+  await done.getByRole('button', {name: 'Close'}).click();
+  await expect(done).toHaveCount(0);
+  // The Leaderboard page never shows the window.
+  await page.locator('.arena-nav').getByRole('button', {name: 'Leaderboard'}).click();
+  await expect(page.getByRole('button', {name: 'Show result'})).toHaveCount(0);
+  await expect(done).toHaveCount(0);
+  await page.locator('.arena-nav').getByRole('button', {name: 'Match'}).click();
+  await page.getByRole('button', {name: 'Show result'}).click();
+  await expect(done).toBeVisible();
   // Play again goes back to the ticket screen, the wallet still connected; nothing of the last match stays.
   await done.getByRole('button', {name: /Play again/}).click();
   await expect(page.getByRole('heading', {name: 'Your position'})).toBeVisible();
-  await expect(page.locator('.arena-r')).toHaveCount(0);
+  await expect(page.locator('.arena-verdict')).toHaveCount(0);
+  await expect(page.locator('.arena-final-panel')).toHaveCount(0);
   await expect(page.locator('.arena-flash')).toHaveCount(0);
   await expect(page.locator('.arena-final')).toHaveCount(0);
   expect(errors).toEqual([]);
