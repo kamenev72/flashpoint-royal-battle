@@ -37,5 +37,6 @@ public repository.
 | 2 Dec 2026 | The landing page ffflash.trade rewritten for Battle [W2] |
 | 7 Dec 2026 | The landing's demo buttons open the Battle page; a link to the public code; the public repository built from snapshots [W3, R1] |
 | 7 Dec 2026 | The demo's piggy bank: knocked-out players keep answering for points; a tenth of every ticket goes to the match piggy bank, split by points into a boost on the next ticket at the same table; a model, not on chain [W5] |
+| 8 Dec 2026 | The demo became a self-playing arena: live questions, a ring of players, the multiplier (the pot over the tickets still alive) and the claim at full time; a simulation, not on chain; the landing restyled to match [W6] |
 
 The program, its client and the command-line tool did not change during the hackathon [K9, W4].

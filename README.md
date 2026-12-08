@@ -13,11 +13,11 @@
 
 ---
 
-> **Status, 7 December 2026.** The Battle program is on Solana devnet and two battles were played there
+> **Status, 8 December 2026.** The Battle program is on Solana devnet and two battles were played there
 > on 20 November 2026, with the founder's own wallets and scripted match events. On devnet it is
 > played through a command-line tool. In the browser, [the Battle page](https://ffflash.trade/battle/)
-> shows the devnet battles read-only, and [its demo](https://ffflash.trade/battle/?model) plays a
-> scripted match with simulated players, off chain; the demo also models a comeback rule the
+> shows the devnet battles read-only, and [its demo](https://ffflash.trade/battle/?model) is a
+> self-playing arena: a scripted match with simulated players, off chain; the demo also models a comeback rule the
 > program does not have yet ([the piggy bank](#in-the-demo-only-the-piggy-bank)). Not there yet: wallet play in the browser, a
 > match-data feed and any outside player. What was built before the hackathon and what during it:
 > [see below](#built-before-the-hackathon-and-during-the-week). Everything here is tied to code,
@@ -216,6 +216,7 @@ During the hackathon (1–8 December 2026):
 | 2 Dec 2026 | The landing page [ffflash.trade](https://ffflash.trade) rewritten for Battle |
 | 7 Dec 2026 | The landing's demo buttons open the Battle page; a link to this code; this public repository |
 | 7 Dec 2026 | The demo's piggy bank: knocked-out players keep answering for points, and a tenth of every ticket becomes a boost on the next ticket at the same table, split by points ([above](#in-the-demo-only-the-piggy-bank); a model, not on chain) |
+| 8 Dec 2026 | The demo became a self-playing arena: press Play and the match runs with live questions, a ring of players, your multiplier (the pot over the tickets still alive) and the claim at full time; a simulation, not on chain. The landing restyled to match |
 
 The program, its client and the command-line tool did not change during the hackathon: we do not
 change the program or its devnet deployment until 15 December 2026. The same list with its

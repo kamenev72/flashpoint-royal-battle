@@ -1,10 +1,8 @@
-// Cold-load check for the ffflash.trade landing animations (FP-062).
+// Cold-load check for the ffflash.trade landing animations (FP-062, hero rebuilt in FP-084).
 //
-// Every run uses a fresh browser context (empty cache), scrolls the page with the mouse
-// wheel like a reader, stops at each animated section and requires every animation frame
-// that is visible there to reach its final state: the iframe script received "play"
-// (`started`) and its timeline ended (`on` back to 0). On phones the CSS timeline (.mtl)
-// must have finished too. A frame whose requestAnimationFrame stalls stays `on` and fails.
+// Every run uses a fresh browser context (empty cache): the arena hero must play (a question opens,
+// seats drop out, the multiplier changes) within 12 s, the page must not scroll sideways, and on a
+// wide screen the demo section must mount the live arena frame (SIMULATION label) when scrolled to.
 //
 // Run from the worktree root:
 //   source scripts/env.sh
@@ -45,8 +43,9 @@ if (!url) {
   url = `http://127.0.0.1:${server.address().port}/`;
 }
 
-// Sections in page order; '' is the hero (desktop canvas, or the CSS timeline on phones).
-const SECTIONS = ['hero']; // FP-077: the Battle landing keeps one animated section
+// FP-084: the hero is the arena illustration (an SVG ring of 24 seats, a multiplier, a question card,
+// flashes) driven by the page script; the demo section mounts the live arena (/battle/?model&autoplay)
+// in a frame on wide screens when it scrolls into view.
 const browser = await pw[browserName].launch();
 const failures = [];
 let checked = 0;
@@ -64,63 +63,56 @@ for (const width of widths) for (let run = 0; run < runs; run++) {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   await page.goto(url, {waitUntil: 'domcontentloaded'});
-  await page.mouse.move(width / 2, 300);
-  for (const id of SECTIONS) {
-    const host = id === 'hero' ? (phone ? '.mtl' : '.hero-viz .viz') : `#${id} .vfull`;
-    // Wheel down until the section's visual sits in the middle third of the viewport.
-    for (let i = 0; i < 80; i++) {
-      const top = await page.evaluate(sel => document.querySelector(sel).getBoundingClientRect().top, host);
-      if (top < innerHeightOf(phone) * 0.45) break;
-      await page.mouse.wheel(0, 250);
-      await page.waitForTimeout(120);
-    }
-    const deadline = Date.now() + 15000;
-    let state;
-    do {
-      await page.waitForTimeout(400);
-      state = await page.evaluate(sel => {
-        const box = document.querySelector(sel), out = [];
-        if (box.classList.contains('mtl')) {
-          const anims = box.getAnimations({subtree: true});
-          out.push({name: 'mtl', done: anims.length > 0 && anims.every(a => a.playState === 'finished')});
-          return out;
-        }
-        for (const frame of box.querySelectorAll('iframe.xe')) {
-          const viz = frame.closest('.viz').getBoundingClientRect(), r = frame.getBoundingClientRect();
-          const w = Math.min(viz.right, r.right) - Math.max(viz.left, r.left), h = Math.min(viz.bottom, r.bottom) - Math.max(viz.top, r.top);
-          if (viz.width === 0 || w < 24 || h < 24) continue; // hidden copy or a sliver outside its crop
-          const win = frame.contentWindow, name = frame.getAttribute('src').replace(/^anim\/|\.html$/g, '') + (frame.closest('.mcrops') ? '(m)' : '');
-          let s;
-          try { s = {started: win.started, on: win.on}; } catch { s = {}; }
-          out.push({name, done: s.started === 1 && s.on === 0, s});
-        }
-        return out;
-      }, host);
-    } while (state.some(s => !s.done) && Date.now() < deadline);
-    for (const s of state) {
-      checked++;
-      if (!s.done) failures.push(`${browserName} ${width}px run ${run} ${id}: ${s.name} ${JSON.stringify(s.s ?? {})}`);
-    }
-    if (shots && run === 0) {
-      await mkdir(shots, {recursive: true});
-      await page.addStyleTag({content: 'header.top{position:static}'}); // keep the sticky bar out of section shots
-      const target = id === 'hero' ? '.hero' : `#${id}`;
-      await page.locator(target).screenshot({path: join(shots, `${width}-${id}.png`)});
-    }
-  }
+  const fail = msg => failures.push(`${browserName} ${width}px run ${run}: ${msg}`);
+  // Hero: 24 seats; within 12 s a question opens, seats drop out and the multiplier changes.
+  const first = await page.evaluate(() => ({seats: document.querySelectorAll('#seats .seat').length, x: document.getElementById('x').textContent}));
+  checked++;
+  if (first.seats !== 24) fail(`hero has ${first.seats} seats, not 24`);
+  let hero, asked = false;
+  const deadline = Date.now() + 12000;
+  do {
+    await page.waitForTimeout(400);
+    hero = await page.evaluate(() => ({q: document.getElementById('q').classList.contains('on'), out: document.querySelectorAll('#seats .seat.out').length, x: document.getElementById('x').textContent}));
+    asked = asked || hero.q;
+  } while (!(asked && hero.out > 0 && hero.x !== first.x) && Date.now() < deadline);
+  checked++;
+  if (!(asked && hero.out > 0 && hero.x !== first.x)) fail(`hero did not play: ${JSON.stringify({first, hero, asked})}`);
+  if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) fail('horizontal scroll');
   if (shots && run === 0) {
-    for (const id of ['why', 'how', 'demo', 'progress', 'founder', 'faq']) {
-      await page.evaluate(sel => document.getElementById(sel).scrollIntoView({behavior: 'instant'}), id);
-      await page.locator('#' + id).screenshot({path: join(shots, `${width}-${id}.png`)});
-    }
+    await mkdir(shots, {recursive: true});
+    await page.screenshot({path: join(shots, `${width}-hero.png`)});
   }
-  if (errors.length) failures.push(`${width}px run ${run}: page errors ${errors.join('; ')}`);
+  // Demo: on a wide screen the live arena frame mounts once the section is in view.
+  await page.evaluate(() => document.getElementById('demo').scrollIntoView({behavior: 'instant'}));
+  checked++;
+  if (!phone) {
+    try {
+      const frame = page.frameLocator('#screen iframe');
+      await frame.getByText('SIMULATION', {exact: true}).waitFor({timeout: 15000});
+    } catch (e) { fail(`demo frame did not show the arena: ${String(e).split('\n')[0]}`); }
+  } else {
+    await page.waitForTimeout(1000);
+    if (await page.locator('#screen iframe').count() !== 0) fail('demo frame mounted on a phone');
+  }
+  if (shots && run === 0) await page.locator('#demo').screenshot({path: join(shots, `${width}-demo.png`)});
+  if (errors.length) fail(`page errors ${errors.join('; ')}`);
+  await context.close();
+}
+// Reduced motion: the hero shows the loop's last frame at once (you alone) and nothing moves.
+{
+  const context = await browser.newContext({viewport: {width: 1440, height: 900}, reducedMotion: 'reduce'});
+  const page = await context.newPage();
+  if (server) await page.route(u => !u.host.startsWith('127.0.0.1'), r => r.abort());
+  await page.goto(url, {waitUntil: 'domcontentloaded'});
+  await page.waitForTimeout(500);
+  const still = await page.evaluate(() => ({out: document.querySelectorAll('#seats .seat.out').length, q: document.getElementById('q').classList.contains('on')}));
+  checked++;
+  if (still.out !== 23 || still.q) failures.push(`${browserName} reduced motion: hero is not the final still frame ${JSON.stringify(still)}`);
   await context.close();
 }
 await browser.close();
 server?.close();
 
-function innerHeightOf(phone) { return phone ? 844 : 900; }
 
 console.log(`${url} ${browserName}${flag('throttle') ? ' throttled' : ''}: ${widths.join(',')}px x ${runs} cold loads, ${checked} animation checks, ${failures.length} failed`);
 for (const f of failures) console.log('FAIL ' + f);
