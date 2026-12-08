@@ -16,8 +16,7 @@ checked against the code of 28 November 2026 (commit `132f958`) unless a row say
 
 Every source is a file in this repository, a command to run in it, a commit of its history, or the
 founder's own statement. The exceptions: T5, whose logs of our last test run are not published
-(T5 gives the commands to repeat it), X1 and X2, public web pages, and R1, whose export tool stays
-in the private repository (the public repository's own log shows its result). The full rules, each line
+(T5 gives the commands to repeat it), and X1 and X2, public web pages. The full rules, each line
 with its code reference, are in [RULES.md](RULES.md); section 1 below summarizes them.
 
 ## 1. The game (program rules)
@@ -112,7 +111,7 @@ the pass is the dated run in T5, and anyone can repeat it with the commands in t
 
 | ID | Claim | Source | Class, n | Use |
 |---|---|---|---|---|
-| N1 | There is no wallet in the browser: on devnet Battle is played through the CLI. The Battle page (since 2026-11-30, H11) watches devnet battles read-only, every action there is refused with `NoWallet`, and its demo is a simulation off chain. | `apps/web/src/battle/devnet-view.tsx:20-27`; `apps/web/src/battle/battle-app.tsx:1-12`; `tools/battle/battle.mjs` | code | yes; update when wallet play lands |
+| N1 | There is no wallet in the browser: on devnet Battle is played through the CLI. The Battle page watches devnet battles read-only, every action there is refused with `NoWallet`, and its demo is a simulation off chain. | `apps/web/src/battle/devnet-view.tsx:20-27`; `apps/web/src/battle/battle-app.tsx:1-12`; `tools/battle/battle.mjs` | code | yes; update when wallet play lands |
 | N2 | No match feed (K11). The word "live" stays out of the texts. | K11 | code | yes |
 | N3 | No outside player yet: every devnet wallet was the operator's. | `reports/battle/devnet-runs.md:6-8,97` | realized, n = 2 | yes; update after any external run |
 | N4 | The run report of the two devnet battles records no ticket top-up, no cancel with refund and no bonus life; these paths are covered by tests (T1–T3). | `reports/battle/devnet-runs.md:21-40` | realized, n = 2 | label: "per the devnet run report" |
@@ -121,48 +120,20 @@ the pass is the dated run in T5, and anyone can repeat it with the commands in t
 | N7 | Our analysis of what real money would need: hidden picks (commit-reveal), one account per person, windows closed by feed signals, an independent audit, a multisig for the admin and upgrade keys. It follows from P2, P22, K1, K8 and K15; it is not a scheduled commitment. | P2, P22, K1, K8, K15 | analysis | label: "our analysis" |
 | N8 | There are no real players, so no money figure for a full crowd is measured. | N3 | realized | yes |
 
-## 6. History
-
-Dates are UTC dates when the work landed in the main branch (squash merges, so a date is the
-landing, not the start of the work). The public repository holds snapshots, not this history (R1):
-[timeline.md](timeline.md) carries these dates for judges. In the full repository each row is reproduced with
-`TZ=UTC git log -1 --format='%h %ad %s' --date=format-local:%Y-%m-%d <hash>`.
-
-| ID | Claim | Source | Class, n | Use |
-|---|---|---|---|---|
-| H1 | Work started at the Superteam Ukraine ideathon, 21–22 September 2026; the curve specification v13 and its Python reference are dated 23 September. | `README.md` at `132f958`, lines 284 and 288 | statement | yes |
-| H2 | First commit: 2026-09-24. | `f2f4c04` | git | yes |
-| H3 | The earlier engine, curve markets: program from 2026-09-30, web app from 2026-10-01; it runs only on a local chain. | `62990ef`; `d5634cb`; `README.md` at `132f958`, line 38 | git | yes |
-| H4 | Battle was chosen for this hackathon on 2026-11-17; the first Battle program landed the same day. | `adbdbba`; `a466224` | git | yes |
-| H5 | The lives rule s1_h2 and tickets landed on 2026-11-18. | `00c79c7`; `5fc5200` | git | yes |
-| H6 | The keeper runner, the CLI and the local-validator cycle through the CLI landed on 2026-11-19; the same day the program got its devnet address, and its ELF was pinned (`e0814208…`). | `24473f5`; `8d68f32`; `b8bd74a`; `c756cf3` | git | yes |
-| H7 | On 2026-11-20 the program was deployed to devnet and two battles ran there; that day's change to the program source touched doc comments only, so the deployed ELF is the pin of 2026-11-19. | `fe835c5` (`git show fe835c5 -- programs/battle`); `7f0c050`; D1 | git; realized | yes |
-| H8 | A fallback RPC for the CLI landed on 2026-11-25. | `eb1d9df` | git | yes |
-| H9 | The main branch had 152 commits on 2026-11-28; 20 of them touch the Battle program, client, CLI or its tests, from 2026-11-17 to 2026-11-25. | `git rev-list --count 132f958`; `git log --oneline 132f958 -- programs/battle clients/ts/src/battle tools/battle 'crates/local-harness/tests/battle_*' \| wc -l` | git | yes |
-| H10 | The earlier engine: short markets opened by match events, a price curve that starts low and rises as people buy, a shared pool and one resolver key; its full money lifecycle runs on a local chain with test USDC, and only there. | `programs/market`; `README.md` at `132f958`, lines 36, 38 and 156 | statement | yes |
-| H11 | The Battle page landed on 2026-11-30: the screen with the current rules, a MODEL demo (a scripted match with simulated players, off chain) and a read-only viewer of the devnet battles; the same day it was published as `site/battle` at `/battle/`. | `0b9d4db`; `31c3bf4` | git | yes |
-| W1 | On 2026-12-01, after the hackathon opened (13:30 UTC), the submission texts were checked against the rules published at the start. | `68acf25`; `351c205`; `1366d05`; `f2e7775` | git | yes |
-| W2 | On 2026-12-02 the landing page was rewritten for Battle. | `0e92900` | git | yes |
-| W3 | On 2026-12-07 the landing's demo buttons were pointed at the Battle page (`/battle/?model`, `/battle/`), with a link to the public code. | `eb3e176` | git | yes |
-| W4 | From the hackathon's start to 2026-12-07 no commit of the main branch touched `programs/`, `clients/`, `tools/battle`, `idl/` or `crates/`; the web app changed only in the demo (W5). | `git log --oneline de371e2..3347b59 -- programs clients tools/battle idl crates` returns nothing | git | yes; update at each export |
-| W5 | On 2026-12-07 the demo (`/battle/?model`) got the piggy bank, a comeback rule in the model only: a tenth of every ticket goes to the match piggy bank; every player answers every round, out players for points only; a right answer scores per ticket min(10, tickets that answered / tickets right); at full time the bank is split by points, at most one ticket price per ticket, into a boost on the next ticket at the same table, paid only through a win. The program does not have it. | `3347b59`; `apps/web/src/battle/model/kop.ts:1-15` (`KOP_DEFAULTS` lam 0.1, cap 10); `apps/web/tests/battle-kop.test.ts`; `apps/web/src/battle/copy.ts` (`kop`) | code; git | yes, as a model: never "on chain" |
-| W6 | On 2026-12-08 the demo at `/battle/?model` became a self-playing arena (Play, then a scripted match runs on a virtual clock with live questions, a ring of simulated players, the multiplier = pot / alive tickets / ticket price, the claim or split at full time), and the landing was restyled to match. A simulation; the program did not change. | `092dbab` (`apps/web/src/battle/arena/**`, `apps/web/e2e/battle-arena.spec.ts`); `73f8d96` | code; git | yes, as a simulation: never "on chain" |
-| R1 | The public repository is built from snapshots of the main branch by an allowlist of paths: the first commit is the snapshot of `de371e2` (the last main commit before the start, 2026-11-30 21:31 UTC) with that date and the tag `pre-hackathon`; each later commit is a snapshot made during the hackathon, so `pre-hackathon...main` there shows the work of the hackathon. | private tool `tools/publish/export.py` and its policy `tools/publish/allowlist.json` (FP-078, not in the snapshot); the public repository's own log | git | yes |
-
-## 7. Counts behind the game design
+## 6. Counts behind the game design
 
 | ID | Claim | Source | Class, n | Use |
 |---|---|---|---|---|
 | M1 | The question set averages 6.72 rounds per match on 203 real matches. | `programs/battle/src/state.rs:13-14` | model on realized match events, n = 203 | label: "our count on 203 matches" |
 
-## 8. The hackathon and Solana's requests
+## 7. The hackathon and Solana's requests
 
 | ID | Claim | Source | Class, n | Use |
 |---|---|---|---|---|
 | X1 | Battle is our entry for the Solana Foundation's Perps and Prediction Markets hackathon, which opened on 1 December 2026 at 13:30 UTC. | `https://hackathons.solana.com/hackathons/perps-and-prediction-markets`, read 2026-11-28 and, after the start, 2026-12-01 | external, n = 2 reads | yes |
 | X2 | Solana's Request for Startups lists "Game-day mode for prediction markets" (a request by Kyle Samani): one view of a fan's open positions across several football games, built on existing onchain trading and resolution layers. | `https://solana.com/request-for-startups#prediction-markets`, read 2026-11-30 | external, n = 1 read | yes, only as a contrast: Battle is one match, runs its own program and keeper, and organizes no positions |
 
-## 9. Past results and founder
+## 8. Past results and founder
 
 | ID | Claim | Source | Class, n | Use |
 |---|---|---|---|---|

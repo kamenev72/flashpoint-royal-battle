@@ -19,9 +19,7 @@
 > shows the devnet battles read-only, and [its demo](https://ffflash.trade/battle/?model) is a
 > self-playing arena: a scripted match with simulated players, off chain; the demo also models a comeback rule the
 > program does not have yet ([the piggy bank](#in-the-demo-only-the-piggy-bank)). Not there yet: wallet play in the browser, a
-> match-data feed and any outside player. What was built before the hackathon and what during it:
-> [see below](#built-before-the-hackathon-and-during-the-week). Everything here is tied to code,
-> tests or a recorded run in [docs/submission/facts.md](docs/submission/facts.md).
+> match-data feed and any outside player. Everything here is tied to code, tests or a recorded run in [docs/submission/facts.md](docs/submission/facts.md).
 
 ## What it is
 
@@ -58,8 +56,8 @@ The full rules, each with its code reference: [docs/submission/RULES.md](docs/su
 
 ## In the demo only: the piggy bank
 
-A comeback rule for players who are knocked out early, added to the demo during the hackathon
-(7 December 2026). It is a model: the program does not have it, and nothing of it is on chain.
+A comeback rule for players who are knocked out early, added to the demo during the hackathon.
+It is a model: the program does not have it, and nothing of it is on chain.
 
 - A tenth of every ticket goes to the match piggy bank; the rest is the battle seat.
 - Out players keep answering every round, for points only: their answers no longer change the
@@ -181,47 +179,6 @@ The full text: [docs/submission/trust-model.md](docs/submission/trust-model.md).
   by feed signals, an independent audit and a multisig for the admin and upgrade keys; none of
   this is scheduled.
 
-## Built before the hackathon and during the week
-
-The Battle program, its devnet deployment, its command-line tool and the Battle page were built
-before the Solana Foundation's Perps and Prediction Markets hackathon, which opened on 1 December
-2026 at 13:30 UTC.
-
-This public repository is built from snapshots of our private main branch, not from its history.
-Its first commit, tagged `pre-hackathon`, is the code as of 30 November 2026 and carries that date;
-each later commit is a snapshot made during the hackathon. So
-[`pre-hackathon...main`](https://github.com/kamenev72/flashpoint-royal-battle/compare/pre-hackathon...main)
-shows exactly what changed during the hackathon. The dates below are UTC days when the work
-landed in our main branch.
-
-Before the hackathon:
-
-| Date | What |
-|---|---|
-| 21–22 Sep 2026 | Work on Flashpoint starts at the Superteam Ukraine ideathon |
-| 24 Sep 2026 | First commit |
-| 30 Sep – Oct 2026 | The earlier engine, curve markets (below) |
-| 17 Nov 2026 | Battle chosen for this hackathon; the first Battle program |
-| 18 Nov 2026 | The lives rule with the second-half bonus life; tickets |
-| 19 Nov 2026 | The keeper runner, the command-line tool, a full local-validator cycle through it; the program's devnet address and the pinned build that runs on devnet |
-| 20 Nov 2026 | Deployed to devnet; two battles played there |
-| 25 Nov 2026 | A fallback RPC for the command-line tool |
-| 30 Nov 2026 | The Battle page: the screen with the current rules, a demo that plays a scripted match with simulated players, and a read-only viewer of the devnet battles (`apps/web/src/battle`, published as `site/battle`) |
-
-During the hackathon (1–8 December 2026):
-
-| Date | What |
-|---|---|
-| 1 Dec 2026 | Submission texts checked against the hackathon rules published at the start |
-| 2 Dec 2026 | The landing page [ffflash.trade](https://ffflash.trade) rewritten for Battle |
-| 7 Dec 2026 | The landing's demo buttons open the Battle page; a link to this code; this public repository |
-| 7 Dec 2026 | The demo's piggy bank: knocked-out players keep answering for points, and a tenth of every ticket becomes a boost on the next ticket at the same table, split by points ([above](#in-the-demo-only-the-piggy-bank); a model, not on chain) |
-| 8 Dec 2026 | The demo became a self-playing arena: press Play and the match runs with live questions, a ring of players, your multiplier (the pot over the tickets still alive) and the claim at full time; a simulation, not on chain. The landing restyled to match |
-
-The program, its client and the command-line tool did not change during the hackathon: we do not
-change the program or its devnet deployment until 15 December 2026. The same list with its
-sources: [docs/submission/timeline.md](docs/submission/timeline.md).
-
 ## Repository layout
 
 | Path | What it holds |
@@ -232,7 +189,7 @@ sources: [docs/submission/timeline.md](docs/submission/timeline.md).
 | `apps/web/src/battle`, `site/battle` | The Battle page: its source and the published build served at `/battle/` |
 | `crates/local-harness` | LiteSVM harness that loads the built program; Battle tests in `tests/battle_*.rs` |
 | `docs/battle`, `reports/battle` | Runbook, compute-unit notes, the devnet run report |
-| `docs/submission` | Facts ledger, trust model and timeline of this submission |
+| `docs/submission` | Facts ledger, rules and trust model of this submission |
 | `programs/market`, `crates/`, `apps/web`, `idl/market.json` | The earlier engine, curve markets (below) |
 
 ## The earlier engine: curve markets
@@ -246,7 +203,9 @@ submission's demo. Its interface is [idl/market.json](idl/market.json).
 ## Hackathon and disclosures
 
 Battle is our entry for the Solana Foundation's Perps and Prediction Markets hackathon (December
-2026). The earlier engine, curve markets: "Built for the Colosseum Crypto World's Fair hackathon.
+2026). The tag `pre-hackathon` marks the code as it stood when the hackathon opened;
+[`pre-hackathon...main`](https://github.com/kamenev72/flashpoint-royal-battle/compare/pre-hackathon...main)
+shows what was added during it. The earlier engine, curve markets: "Built for the Colosseum Crypto World's Fair hackathon.
 Also entered Superteam Ukraine's regional track and pitched at its Demo Day (10 Oct 2026); not a
 Colosseum prize track."
 
