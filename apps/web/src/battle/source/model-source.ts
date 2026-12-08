@@ -531,7 +531,7 @@ export type ModelOptions = Readonly<{
   startUnix?: number;
   /** The local player's address; null starts as a spectator. */
   player?: Address | null;
-  /** Tickets the local player joins with (1-3, default MODEL_PLAYER_TICKETS). */
+  /** Tickets the local player joins with (1 to 1,000,000; default MODEL_PLAYER_TICKETS). */
   playerTickets?: number;
   /** 'whales': the simulated crowd mixes small players, mid-size and whales (crowdTickets); default 1-3 each. */
   crowd?: 'default' | 'whales';
@@ -672,7 +672,7 @@ export function createModelBattle(options: ModelOptions): ModelBattle {
   checkNumber('speed', o.speed, 0.01, 10_000, false);
   checkNumber('latencyMs', o.latencyMs, 0, 60_000, false);
   const playerTickets = o.playerTickets ?? MODEL_PLAYER_TICKETS;
-  checkNumber('playerTickets', playerTickets, 1, 3);
+  checkNumber('playerTickets', playerTickets, 1, 1_000_000);
   const parsed = parseJournal(o.journalText);
   if (!parsed.ok) throw new RangeError(`journal refused: ${parsed.error.code} at ${parsed.error.path}`);
   const now = o.now ?? (() => Date.now());

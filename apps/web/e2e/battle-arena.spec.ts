@@ -16,15 +16,17 @@ function collectErrors(page: Page): string[] {
   return errors;
 }
 
-/** Play → demo wallet → 1 ticket → approve → Start match replay, on Playwright's clock. */
+/** Play → demo wallet popup (Next, Connect) → 1 ticket → Confirm → Start match replay, on Playwright's clock. */
 async function enter(page: Page): Promise<void> {
   await page.getByRole('button', {name: /Play/}).click();
-  await page.getByRole('button', {name: /Demo wallet/}).click();
-  await page.clock.runFor(1000);
+  await expect(page.getByRole('dialog', {name: 'Connect a wallet'})).toBeVisible();
+  await page.getByRole('button', {name: 'Next'}).click();
+  await page.getByRole('button', {name: 'Connect'}).click();
+  await page.clock.runFor(1200);
   await page.getByRole('button', {name: /Join the battle/}).click();
   await expect(page.getByRole('dialog', {name: 'Approve transaction'})).toBeVisible();
-  await page.getByRole('button', {name: 'Approve'}).click();
-  await page.clock.runFor(1000);
+  await page.getByRole('button', {name: 'Confirm'}).click();
+  await page.clock.runFor(1200);
   await expect(page.getByText('Kickoff in')).toBeVisible();
   const start = page.getByRole('button', {name: /Start match replay/});
   for (let i = 0; i < 40 && !(await start.isVisible()); i += 1) await page.clock.runFor(500);
@@ -45,7 +47,7 @@ test('Play, wallet, tickets, approve and Start match replay run the scripted mat
   await page.goto('/battle.html?model');
   await expect(page.getByText('SIMULATION', {exact: true})).toBeVisible();
   await enter(page);
-  await expect(page.getByText(/Demo wallet · \$90\.00/)).toBeVisible();
+  await expect(page.getByText(/Demo wallet · \$24,990\.00/)).toBeVisible();
   const question = page.locator('.arena-q[data-state="round_open"]').first();
   for (let i = 0; i < 40 && !(await question.isVisible()); i += 1) await page.clock.runFor(500);
   await expect(question).toBeVisible();
@@ -63,7 +65,7 @@ test('Play, wallet, tickets, approve and Start match replay run the scripted mat
   await expect(done.getByText('Simulation · test USDC')).toBeVisible();
   // Play again goes back to the ticket screen, the wallet still connected; nothing of the last match stays.
   await done.getByRole('button', {name: /Play again/}).click();
-  await expect(page.getByRole('heading', {name: 'Pick your tickets'})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Your position'})).toBeVisible();
   await expect(page.locator('.arena-r')).toHaveCount(0);
   await expect(page.locator('.arena-flash')).toHaveCount(0);
   await expect(page.locator('.arena-final')).toHaveCount(0);
@@ -79,4 +81,10 @@ test('the arena fits a 320 px phone without horizontal scroll', async ({page}) =
   await enter(page);
   await page.clock.runFor(8_000);
   expect(await noSideScroll(page)).toBe(true);
+  // The top bar wraps instead of clipping: the wallet chip stays on screen.
+  for (const width of [320, 768]) {
+    await page.setViewportSize({width, height: 800});
+    const box = await page.locator('.arena-wallet').boundingBox();
+    expect(box && box.x + box.width <= width + 0.5).toBe(true);
+  }
 });

@@ -54,7 +54,7 @@ export function createSession(sha: string, seed: number, tickets = 1): Session {
 }
 
 /** The simulated wallet's starting balance, micro test USDC. */
-const WALLET_START_MICRO = 100_000_000n;
+const WALLET_START_MICRO = 25_000_000_000n;
 const TICKET_MICRO = 10_000_000n;
 
 type Step = 'start' | 'wallet' | 'ticket' | 'confirm';
@@ -69,9 +69,9 @@ export function ArenaApp({seed, autoplay}: Readonly<{seed: number; autoplay: boo
   const [tickets, setTickets] = useState(1);
   // Autoplay joins with one ticket at once: its wallet starts with that ticket already paid.
   const [wallet, setWallet] = useState<Wallet | null>(autoplay ? {balanceMicro: WALLET_START_MICRO - TICKET_MICRO} : null);
-  /** Read when a run starts: changing the count on the ticket screen never touches a running session. */
-  const ticketsAt = useRef(tickets);
-  ticketsAt.current = tickets;
+  /** The position of the run, fixed at Confirm: editing the amount afterwards never changes it. */
+  const [runTickets, setRunTickets] = useState(1);
+  const runTicketsAt = useRef(1);
   /** The session made for a run: a run never renders the session of an earlier one. */
   const [live, setLive] = useState<Readonly<{run: number; session: Session}> | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -85,7 +85,7 @@ export function ArenaApp({seed, autoplay}: Readonly<{seed: number; autoplay: boo
     if (run === 0 || !sha) return;
     let s: Session;
     try {
-      s = createSession(sha, seed, ticketsAt.current);
+      s = createSession(sha, seed, runTicketsAt.current);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
       return;
@@ -98,11 +98,13 @@ export function ArenaApp({seed, autoplay}: Readonly<{seed: number; autoplay: boo
     };
   }, [run, sha, seed]);
   // Approve in the simulated wallet: the ticket price leaves the balance and the run starts.
-  const approve = useCallback(() => {
-    setWallet(w => (w ? {balanceMicro: w.balanceMicro - TICKET_MICRO * BigInt(tickets)} : w));
+  const approve = useCallback((count: number) => {
+    runTicketsAt.current = count;
+    setRunTickets(count);
+    setWallet(w => (w ? {balanceMicro: w.balanceMicro - TICKET_MICRO * BigInt(count)} : w));
     setRun(r => r + 1);
     setPlaying(true);
-  }, [tickets]);
+  }, []);
   const again = useCallback(() => {
     setPlaying(false);
     setStep('ticket');
@@ -114,13 +116,14 @@ export function ArenaApp({seed, autoplay}: Readonly<{seed: number; autoplay: boo
     {!playing
       ? <EntryScreen ready={sha !== null} step={step} setStep={setStep} tickets={tickets} setTickets={setTickets}
           wallet={wallet} connect={() => setWallet({balanceMicro: WALLET_START_MICRO})} onApprove={approve}/>
-      : live?.run === run ? <ArenaRun key={run} session={live.session} seed={seed} tickets={tickets} wallet={wallet} onPaid={paid} onRestart={again} autoplay={autoplay}/> : null}
+      : live?.run === run ? <ArenaRun key={run} session={live.session} seed={seed} tickets={runTickets} wallet={wallet} onPaid={paid} onRestart={again} autoplay={autoplay}/> : null}
   </div>;
 }
 
 const PLAY = 'M7 4.5v15l12.5-7.5z';
 const PAUSE = 'M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z';
 const RESTART = 'M12 5a7 7 0 1 1-6.6 4.7l1.9.6A5 5 0 1 0 12 7v3L7.5 6 12 2z';
+const WALLET = 'M4 7a3 3 0 0 1 3-3h10v3h2a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3zm12 6.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z';
 function Icon({d}: Readonly<{d: string}>) {
   return <svg className="arena-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={d}/></svg>;
 }
@@ -144,11 +147,116 @@ function TopBar({children}: Readonly<{children?: React.ReactNode}>) {
 
 type EntryProps = Readonly<{
   ready: boolean; step: Step; setStep: (s: Step) => void; tickets: number; setTickets: (n: number) => void;
-  wallet: Wallet | null; connect: () => void; onApprove: () => void;
+  wallet: Wallet | null; connect: () => void; onApprove: (tickets: number) => void;
 }>;
 
 
-/** Play → connect the simulated wallet → pick 1-3 tickets → approve the join in the wallet. */
+/** The demo wallet's address (simulated): an account the way a browser wallet shows it. */
+const DEMO_ADDRESS = '7KqmZ3vRfY2hW9cN4tLxPbE6sJd1uGa8oQ5iM3nTf3Aa';
+const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
+
+/** A 5x5 mirrored identicon from the address, in DS3 colors. */
+function Identicon({seed}: Readonly<{seed: string}>) {
+  let h = 2166136261;
+  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const cells: React.ReactNode[] = [];
+  for (let y = 0; y < 5; y += 1) for (let x = 0; x < 3; x += 1) {
+    if (((h >>> (y * 3 + x)) & 1) === 0) continue;
+    cells.push(<rect key={`${x}-${y}`} x={x} y={y} width={1} height={1}/>);
+    if (x < 2) cells.push(<rect key={`m${x}-${y}`} x={4 - x} y={y} width={1} height={1}/>);
+  }
+  return <svg className="arena-ident" viewBox="0 0 5 5" aria-hidden="true">{cells}</svg>;
+}
+
+type PopupProps = Readonly<{mode: 'connect' | 'confirm'; busy: boolean; cost: bigint; tickets: number; balance: bigint; affordable: boolean; onCancel: () => void; onOk: () => void}>;
+
+/**
+ * The demo wallet as a browser-wallet popup (a simulation, no extension and no chain): connect asks to
+ * pick the account and then grants the site its permissions; confirm shows the join with its balance
+ * change before the player confirms.
+ */
+function WalletPopup({mode, busy, cost, tickets, balance, affordable, onCancel, onOk}: PopupProps) {
+  const [page, setPage] = useState<'account' | 'permissions'>('account');
+  const label = mode === 'connect' ? 'Connect a wallet' : 'Approve transaction';
+  return <div className="arena-popup-wrap">
+    <div className="arena-popup" role="dialog" aria-modal="true" aria-label={label}>
+      <header className="arena-popup-top">
+        <span className="arena-popup-logo" aria-hidden="true"><Icon d={WALLET}/></span>
+        <b>Demo Wallet</b>
+        <span className="arena-popup-net"><i aria-hidden="true"/>Solana · simulated</span>
+      </header>
+      <div className="arena-popup-account">
+        <Identicon seed={DEMO_ADDRESS}/>
+        <span><b>Account 1</b><small>{short(DEMO_ADDRESS)}</small></span>
+        <em>{dollars(balance)}<small>test USDC</small></em>
+      </div>
+      <div className="arena-popup-origin"><img src="/brand/flashpoint-f-lava.png" alt="" width={18} height={17}/><span>ffflash.trade</span></div>
+      {mode === 'connect' && page === 'account' ? <div className="arena-popup-body">
+        <h2>Connect with Demo Wallet</h2>
+        <p>Select the account to use on this site.</p>
+        <label className="arena-popup-pick"><input type="checkbox" checked readOnly/><Identicon seed={DEMO_ADDRESS}/><span><b>Account 1</b><small>{short(DEMO_ADDRESS)} · {dollars(balance)} test USDC</small></span></label>
+        <p className="arena-popup-fine">Only connect with sites you trust. This wallet is a simulation: nothing is signed on chain.</p>
+      </div> : null}
+      {mode === 'connect' && page === 'permissions' ? <div className="arena-popup-body">
+        <h2>Connect to ffflash.trade</h2>
+        <p>Allow this site to:</p>
+        <ul className="arena-popup-perms"><li>See your address, balance and activity</li><li>Ask you to approve transactions</li></ul>
+      </div> : null}
+      {mode === 'confirm' ? <div className="arena-popup-body">
+        <h2>Join Royal Battle</h2>
+        <p className="arena-popup-amount">{dollars(-cost)} <small>test USDC</small></p>
+        <dl className="arena-popup-rows">
+          <div><dt>Tickets</dt><dd>{tickets.toLocaleString('en-US')} × $10</dd></div>
+          <div><dt>Network fee</dt><dd>$0.00 · simulation</dd></div>
+          <div><dt>Balance after</dt><dd>{dollars(balance - cost)}</dd></div>
+        </dl>
+      </div> : null}
+      <footer className="arena-popup-actions">
+        <button type="button" className="arena-popup-ghost" onClick={mode === 'connect' && page === 'permissions' ? () => setPage('account') : onCancel} disabled={busy}>{mode === 'confirm' ? 'Reject' : page === 'permissions' ? 'Back' : 'Cancel'}</button>
+        {mode === 'connect' && page === 'account'
+          ? <button type="button" className="arena-popup-primary" onClick={() => setPage('permissions')} autoFocus data-action-key="wallet-next">Next</button>
+          : <button type="button" className="arena-popup-primary" onClick={onOk} disabled={busy || !affordable} autoFocus data-action-key={mode === 'connect' ? 'wallet' : 'approve'}>
+            {busy ? <><i className="arena-spin" aria-hidden="true"/>{mode === 'connect' ? 'Connecting…' : 'Confirming…'}</> : mode === 'connect' ? 'Connect' : 'Confirm'}
+          </button>}
+      </footer>
+    </div>
+  </div>;
+}
+
+/** Largest position a demo player can enter (the MODEL source accepts up to 1,000,000 tickets). */
+const MAX_TICKETS = 1_000_000;
+
+/** Dollars typed → whole $10 tickets (rounded down), between 0 and what the wallet can pay. */
+export function ticketsFor(dollarsTyped: string, balanceMicro: bigint): number {
+  if (dollarsTyped.trim().startsWith('-')) return 0;
+  const v = Number(dollarsTyped.replace(/[^0-9.]/g, ''));
+  if (!Number.isFinite(v) || v <= 0) return 0;
+  const byWallet = Number(balanceMicro / TICKET_MICRO);
+  return Math.max(0, Math.min(Math.floor(v / 10), byWallet, MAX_TICKETS));
+}
+
+/** The amount field of the entry: type dollars or add with the chips; it shows the tickets it buys. */
+function AmountInput({tickets, setTickets, balance}: Readonly<{tickets: number; setTickets: (n: number) => void; balance: bigint}>) {
+  const [text, setText] = useState(String(tickets * 10));
+  const set = (n: number) => { setTickets(Math.max(1, n)); setText(String(Math.max(1, n) * 10)); };
+  const max = Math.min(Number(balance / TICKET_MICRO), MAX_TICKETS);
+  return <div className="arena-amount">
+    <label className="arena-amount-field">
+      <span className="arena-amount-cur" aria-hidden="true">$</span>
+      <input inputMode="numeric" aria-label="Amount in test USDC" value={text} data-action-key="amount"
+        onChange={e => { setText(e.target.value); const n = ticketsFor(e.target.value, balance); setTickets(n); }}
+        onBlur={() => setText(String(tickets * 10))}/>
+      <span className="arena-amount-unit">test USDC</span>
+    </label>
+    <div className="arena-amount-chips">
+      {[1, 10, 100, 1000].map(n => <button key={n} type="button" onClick={() => set(Math.min(max, tickets + n))} disabled={tickets + n > max}>+{dollars(TICKET_MICRO * BigInt(n)).replace('.00', '')}</button>)}
+      <button type="button" onClick={() => set(max)} disabled={max < 1}>Max</button>
+    </div>
+    <p className="arena-amount-sum"><b>{tickets.toLocaleString('en-US')}</b> {tickets === 1 ? 'ticket' : 'tickets'} · {dollars(TICKET_MICRO * BigInt(tickets))} · balance {dollars(balance)}</p>
+  </div>;
+}
+
+/** Play → connect the simulated wallet → type the amount → approve the join in the wallet. */
 function EntryScreen({ready, step, setStep, tickets, setTickets, wallet, connect, onApprove}: EntryProps) {
   const [busy, setBusy] = useState(false);
   const cost = TICKET_MICRO * BigInt(tickets);
@@ -163,32 +271,16 @@ function EntryScreen({ready, step, setStep, tickets, setTickets, wallet, connect
       <TopBar><WalletChip wallet={wallet}/></TopBar>
       <main className="arena-start arena-entry" id="main-content">
         <p className="arena-entry-k">England v Argentina · Royal Battle</p>
-        <h1 className="arena-entry-title">Pick your tickets</h1>
-        <div className="arena-tickets" role="radiogroup" aria-label="Tickets">
-          {[1, 2, 3].map(n => <button key={n} type="button" role="radio" aria-checked={tickets === n} data-on={tickets === n ? 'yes' : 'no'} onClick={() => setTickets(n)} disabled={!canAfford(balance, n, TICKET_MICRO)}>
-            <b>{n}</b><span>{n === 1 ? 'ticket' : 'tickets'}</span><em>{dollars(TICKET_MICRO * BigInt(n))}</em>
-          </button>)}
-        </div>
-        <p className="arena-entry-note">{affordable ? 'More tickets, a bigger share if you survive. One life for the whole entry.' : 'Not enough test USDC.'}
-          {canAfford(balance, 3, TICKET_MICRO) ? null : <> <button type="button" className="arena-link" onClick={connect}>Top up the demo wallet to $100</button></>}</p>
+        <h1 className="arena-entry-title">Your position</h1>
+        <AmountInput tickets={tickets} setTickets={setTickets} balance={balance}/>
+        <p className="arena-entry-note">{balance < TICKET_MICRO ? 'Not enough test USDC.' : tickets < 1 ? 'Enter at least $10: every $10 is a ticket.' : affordable ? 'Every $10 is a ticket. More tickets, a bigger share if you survive; one life for the whole position.' : 'Not enough test USDC.'}
+          {balance >= WALLET_START_MICRO ? null : <> <button type="button" className="arena-link" onClick={connect}>Top up the demo wallet to {dollars(WALLET_START_MICRO)}</button></>}</p>
         <button type="button" className="arena-play" onClick={() => setStep('confirm')} disabled={!affordable} data-action-key="join">
-          <span>Join the battle · {dollars(cost)}</span><small>{tickets} × $10 · test USDC</small>
+          <span>Join the battle · {dollars(cost)}</span><small>{tickets.toLocaleString('en-US')} {tickets === 1 ? 'ticket' : 'tickets'} × $10 · test USDC</small>
         </button>
       </main>
-      {step === 'confirm' ? <div className="arena-modal-wrap"><div className="arena-modal" role="dialog" aria-modal="true" aria-label="Approve transaction">
-        <p className="arena-modal-k"><i aria-hidden="true"/>Demo wallet · approve</p>
-        <h2>Join Royal Battle</h2>
-        <dl className="arena-modal-rows">
-          <div><dt>Tickets</dt><dd>{tickets}</dd></div>
-          <div><dt>Amount</dt><dd>{dollars(cost)} test USDC</dd></div>
-          <div><dt>Balance after</dt><dd>{dollars((wallet?.balanceMicro ?? 0n) - cost)}</dd></div>
-          <div><dt>Network</dt><dd>Simulation · not on chain</dd></div>
-        </dl>
-        <div className="arena-modal-actions">
-          <button type="button" className="arena-again" onClick={() => setStep('ticket')} disabled={busy}>Reject</button>
-          <button type="button" className="arena-approve" onClick={() => after(700, onApprove)} disabled={busy || !affordable} autoFocus data-action-key="approve">{busy ? 'Signing…' : 'Approve'}</button>
-        </div>
-      </div></div> : null}
+      {step === 'confirm' ? <WalletPopup mode="confirm" busy={busy} cost={cost} tickets={tickets} balance={balance} affordable={affordable}
+        onCancel={() => setStep('ticket')} onOk={() => { const count = tickets; after(900, () => onApprove(count)); }}/> : null}
     </>;
   }
   return <>
@@ -209,14 +301,8 @@ function EntryScreen({ready, step, setStep, tickets, setTickets, wallet, connect
       </button>
       <p className="arena-fine">Simulation · scripted match · {(CROWD - 1).toLocaleString('en-US')} simulated players and you · test USDC</p>
     </main>
-    {step === 'wallet' ? <div className="arena-modal-wrap"><div className="arena-modal" role="dialog" aria-modal="true" aria-label="Connect a wallet">
-      <p className="arena-modal-k">Connect a wallet</p>
-      <h2>Choose a wallet</h2>
-      <button type="button" className="arena-wallet-opt" onClick={() => after(600, () => { connect(); setStep('ticket'); })} disabled={busy} autoFocus data-action-key="wallet">
-        <i aria-hidden="true"/><span><b>{busy ? 'Connecting…' : 'Demo wallet'}</b><small>Simulated · 100 test USDC · nothing is signed on chain</small></span>
-      </button>
-      <button type="button" className="arena-again" onClick={() => setStep('start')} disabled={busy}>Cancel</button>
-    </div></div> : null}
+    {step === 'wallet' ? <WalletPopup mode="connect" busy={busy} cost={0n} tickets={0} balance={WALLET_START_MICRO} affordable
+      onCancel={() => setStep('start')} onOk={() => after(900, () => { connect(); setStep('ticket'); })}/> : null}
   </>;
 }
 
@@ -237,6 +323,15 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
   const kop = useKop(m);
   const [, setFrame] = useState(0);
   const [paused, setPaused] = useState(false);
+  /** The page the top bar shows: null is the match; a tab is its own page while the match runs on. */
+  const [page, setPage] = useState<BoardTab | null>(null);
+  /** The tab of the board under the questions on the match page, and the player the Profile page shows. */
+  const [sideTab, setSideTab] = useState<BoardTab>('board');
+  const [who, setWho] = useState<string>(MODEL_PLAYER);
+  const showPage = (t: BoardTab | null) => {
+    setPage(t);
+    window.scrollTo({top: 0});
+  };
   /** Questions the player moved past with Next question (no pick: the majority). */
   const [skipped, setSkipped] = useState<ReadonlySet<number>>(new Set());
   /** Start match replay pressed (autoplay starts on its own). */
@@ -275,7 +370,7 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
 
   // The director: advance the MODEL clock every animation frame at the current pace.
   useEffect(() => {
-    let raf = 0, last = performance.now();
+    let raf = 0, last = performance.now(), painted = 0;
     const loop = (t: number) => {
       const dt = Math.min(100, t - last), rate = paceInput.current();
       last = t;
@@ -283,7 +378,11 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
       if (rate > 0) {
         clock.virt += dt * rate;
         m.advance();
-        setFrame(f => (f + 1) % 1_000_000);
+        // The clock moves every frame; the scene re-renders at most every 30 ms (about 30 fps).
+        if (t - painted >= 30) {
+          painted = t;
+          setFrame(f => (f + 1) % 1_000_000);
+        }
       }
       raf = requestAnimationFrame(loop);
     };
@@ -392,9 +491,12 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
   const aliveTickets = view?.aliveTickets ?? 0;
   // On what the player paid: the ticket (seat + piggy-bank share), not the seat alone.
   const ticketMicro = kop ? BigInt(kop.ticketMicro) : view?.entryAmount ?? SEAT_MICRO;
-  const x100 = multiplierX100(pot, aliveTickets, ticketMicro);
+  // Before kickoff nothing is at stake yet: a battle that never starts refunds every ticket in full (seat and
+  // piggy-bank share), so the position is worth what it cost: x1.0, PnL zero.
+  const started = view?.started ?? false;
+  const x100 = started ? multiplierX100(pot, aliveTickets, ticketMicro) : 100n;
   // As the leaderboard and the engine split: floor(pot / alive tickets) per ticket.
-  const shareMicro = me && !out && aliveTickets > 0 ? (pot / BigInt(aliveTickets)) * BigInt(me.tickets) : null;
+  const shareMicro = me && !started ? TICKET_MICRO * BigInt(me.tickets) : me && !out && aliveTickets > 0 ? (pot / BigInt(aliveTickets)) * BigInt(me.tickets) : null;
   const revealing = performance.now() < reveal.current.until ? reveal.current.rows : [];
   const pick = (k: number, o: number) => {
     if (boostCards) m.kop?.linePick(k, o);
@@ -423,10 +525,31 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
       <button type="button" className="arena-tool" onClick={() => setPaused(p => !p)}>{paused ? <><Icon d={PLAY}/>Resume</> : <><Icon d={PAUSE}/>Pause</>}</button>
       <button type="button" className="arena-tool" onClick={() => setSpeed(s => (s === 1 ? 2 : 1))} aria-label={`Speed ${speed}x`}>{speed}x</button>
       <button type="button" className="arena-tool" onClick={onRestart}><Icon d={RESTART}/>Restart</button>
+      <nav className="arena-nav" aria-label="Views">
+        <button type="button" aria-current={page === null ? 'page' : undefined} data-on={page === null ? 'yes' : 'no'} onClick={() => showPage(null)}>Match</button>
+        <button type="button" aria-current={page === 'board' || page === 'feed' ? 'page' : undefined} data-on={page === 'board' || page === 'feed' ? 'yes' : 'no'} onClick={() => showPage('board')}>Leaderboard</button>
+        <button type="button" aria-current={page === 'profile' ? 'page' : undefined} data-on={page === 'profile' ? 'yes' : 'no'} onClick={() => { setWho(MODEL_PLAYER); showPage('profile'); }}>Profile</button>
+      </nav>
       <a className="arena-tool arena-tool-link" href={`?model&table&seed=${seed}`}>Full table</a>
       <WalletChip wallet={wallet}/>
     </TopBar>
-    <main className="arena-stage" id="main-content">
+    {page !== null ? <main className="arena-page" id="main-content">
+      <div className="arena-live-strip" role="group" aria-label="Match now">
+        <span className="arena-strip-score">{teams[0]} <b>{score[0]}–{score[1]}</b> {teams[1]}</span>
+        <span>{ui.kind === 'live' || ended ? (ended ? 'FT' : half && clockS <= 2700 ? 'HT' : minuteText(clockS)) : 'Pre-match'}</span>
+        <span>Jackpot <b>{dollars(pot)}</b></span>
+        <span><b>{(view?.alive ?? 0).toLocaleString('en-US')}</b> / {(view?.players ?? 0).toLocaleString('en-US')} alive</span>
+        <span>Your × <b>{formatX(x100)}</b></span>
+      </div>
+      <Board tab={page} setTab={t => setPage(t)} who={who} setWho={setWho} rows={25} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started}
+        applied={applied} titles={titles.current} feed={feed.current} kop={kop}/>
+      {current?.canPick ? <button type="button" className="arena-live-q" onClick={() => showPage(null)}>
+        <span>Live question</span><b>{titleOf(current)}</b><em>Answer now ›</em>
+      </button> : null}
+      {ui.kind !== 'live' && !ended && ready && !armed ? <button type="button" className="arena-live-q" onClick={() => showPage(null)}>
+        <span>Lobby full</span><b>Start match replay</b><em>Go ›</em>
+      </button> : null}
+    </main> : <main className="arena-stage" id="main-content">
       <section className="arena-match" aria-label="Match">
         <div className="arena-score">
           <span className="arena-team arena-team-a">{teams[0]}</span>
@@ -461,14 +584,15 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
             : null}
           {ui.kind !== 'live' && !ended ? <Lobby ui={ui} speed={speed} tickets={tickets} ready={ready} armed={armed} onStart={() => setArmed(true)}/> : null}
         </div>
-        <Board players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets}
+        <Board tab={sideTab} setTab={t => (t === 'profile' ? showPage('profile') : setSideTab(t))} who={who} setWho={setWho} rows={8} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started}
           applied={applied} titles={titles.current} feed={feed.current} kop={kop}/>
       </section>
 
-      {flash ? <div className="arena-flash" data-tone={flash.tone} key={flash.id} aria-hidden="true"><b>{flash.title}</b><span>{flash.sub}</span></div> : null}
-      <p className="ui-visually-hidden" role="status">{flash ? `${flash.title}. ${flash.sub}` : ''}</p>
-      {ended ? <Finale ui={ui} x100={x100} kop={kop} onClaim={() => void m.actions.claim()} onRestart={onRestart}/> : null}
-    </main>
+    </main>}
+    {/* Fixed overlays, mounted once whichever page shows: a page switch never restarts them. */}
+    {flash ? <div className="arena-flash" data-tone={flash.tone} key={flash.id} aria-hidden="true"><b>{flash.title}</b><span>{flash.sub}</span></div> : null}
+    <p className="ui-visually-hidden" role="status">{flash ? `${flash.title}. ${flash.sub}` : ''}</p>
+    {ended ? <Finale ui={ui} x100={x100} kop={kop} onClaim={() => void m.actions.claim()} onRestart={onRestart}/> : null}
   </>;
 }
 
@@ -479,7 +603,7 @@ function Lobby({ui, speed, tickets, ready, armed, onStart}: LobbyProps) {
   const v = ui.view;
   if (ready && !armed) {
     return <div className="arena-lobby arena-lobby-ready">
-      <span className="arena-lobby-k">You're in · {tickets} {tickets === 1 ? 'ticket' : 'tickets'}</span>
+      <span className="arena-lobby-k">You're in · {tickets.toLocaleString('en-US')} {tickets === 1 ? 'ticket' : 'tickets'}</span>
       <span className="arena-lobby-k">{v.players.toLocaleString('en-US')} players · {v.tickets.toLocaleString('en-US')} tickets</span>
       <div className="arena-launch-wrap">
         <span className="arena-launch" aria-hidden="true"><span>Launch the match</span><svg viewBox="0 0 90 28" fill="none" focusable="false"><path d="M83 3C58 0 18 0 8 23M3 14l5 9 11-4"/></svg></span>
@@ -548,7 +672,7 @@ function QuestionCard({card, hint, title, step, boost, onPick, onNext}: Readonly
       })}
     </div>
     {!locked && !card.canPick && card.blocked === 'closing' && !boost ? <p className="arena-q-note">Too late · no pick follows the majority</p> : null}
-    {!locked && card.canPick && !boost ? <p className="arena-q-note">{step ? 'Each question is its own round · ' : ''}No pick = you go with the majority</p> : null}
+    {!locked && card.canPick && !boost ? <p className="arena-q-note">{step ? `Answer all ${step[1]}: each is its own round and a wrong one costs a life · ` : ''}No pick = you go with the majority</p> : null}
     {onNext ? <button type="button" className="arena-link arena-q-next" onClick={onNext}>Next question ›</button> : null}
   </article>;
 }
@@ -656,7 +780,7 @@ const dotR = (tickets: number) => 1.4 + 1.1 * Math.log10(Math.max(1, tickets));
 const Ring = memo(function Ring({players, me}: Readonly<{players: readonly RingPlayer[]; me: string}>) {
   const others = players.filter(p => p.address !== me);
   const mine = players.find(p => p.address === me) ?? null;
-  return <svg className="arena-ring" viewBox="-200 -200 400 400" aria-hidden="true">
+  return <svg className="arena-ring" viewBox="-216 -216 432 432" aria-hidden="true">
     <circle className="arena-ring-line" r={194}/>
     <circle className="arena-ring-line arena-ring-inner" r={98}/>
     {others.map((p, i) => {
@@ -722,21 +846,32 @@ export function handle(address: string, tickets: number): string {
   return tickets >= 1000 ? `whale.${base}` + (n % 89) : `${base}${n}`;
 }
 
+type BoardTab = 'board' | 'feed' | 'profile';
 type BoardProps = Readonly<{
+  tab: BoardTab; setTab: (t: BoardTab) => void;
+  /** Rows of the leaderboard: a few under the questions, more on its own page. */
+  rows: number;
+  /** The player the Profile tab shows. */
+  who: string; setWho: (address: string) => void;
   players: readonly RingPlayer[]; me: string; pot: bigint; aliveTickets: number;
+  /** Before kickoff a position is worth its refund, the ticket price. */
+  started: boolean;
   applied: readonly AppliedRow[]; titles: ReadonlyMap<number, string>; feed: readonly FeedItem[]; kop: KopState | null;
 }>;
 
 /** Leaderboard of this battle by position, the activity feed and a player's profile. */
-function Board({players, me, pot, aliveTickets, applied, titles, feed, kop}: BoardProps) {
-  const [tab, setTab] = useState<'board' | 'feed' | 'profile'>('board');
-  const [who, setWho] = useState(me);
+function Board({tab, setTab, rows: rowCount, who, setWho, players, me, pot, aliveTickets, started, applied, titles, feed, kop}: BoardProps) {
   // As the engine splits: the prize per surviving ticket, floor(pot / alive tickets), times the tickets.
-  const valueOf = (p: RingPlayer) => (p.lives > 0 && aliveTickets > 0 ? (pot / BigInt(aliveTickets)) * BigInt(p.tickets) : 0n);
+  const valueOf = (p: RingPlayer) => (!started ? TICKET_MICRO * BigInt(p.tickets) : p.lives > 0 && aliveTickets > 0 ? (pot / BigInt(aliveTickets)) * BigInt(p.tickets) : 0n);
   const cost = (p: RingPlayer) => TICKET_MICRO * BigInt(p.tickets);
-  const sorted = useMemo(() => [...players].sort((a, b) => b.tickets - a.tickets), [players]);
+  // The alive first, then the best potential result: the PnL if the match ended now.
+  const sorted = useMemo(() => [...players].sort((a, b) => {
+    if ((a.lives > 0) !== (b.lives > 0)) return a.lives > 0 ? -1 : 1;
+    const d = valueOf(b) - cost(b) - (valueOf(a) - cost(a));
+    return d > 0n ? 1 : d < 0n ? -1 : b.tickets - a.tickets;
+  }), [players, pot, aliveTickets, started]);
   const mine = players.find(p => p.address === me) ?? null;
-  const top = sorted.slice(0, 8);
+  const top = sorted.slice(0, rowCount);
   const rows = mine && !top.includes(mine) ? [...top, mine] : top;
   const open = (address: string) => { setWho(address); setTab('profile'); };
   const shown = players.find(p => p.address === who) ?? mine;

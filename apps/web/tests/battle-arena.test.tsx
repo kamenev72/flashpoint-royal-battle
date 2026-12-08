@@ -4,7 +4,7 @@ import {createHash, webcrypto} from 'node:crypto';
 import {cleanup, fireEvent, render, screen} from '@testing-library/react';
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {arenaView, BattleApp} from '../src/battle/battle-app';
-import {arenaTitle, createSession, CROWD} from '../src/battle/arena/arena';
+import {arenaTitle, createSession, CROWD, ticketsFor} from '../src/battle/arena/arena';
 import {crowdTickets} from '../src/battle/source/model-source';
 import {canAfford, dollars, formatX, matchClockAt, minuteText, multiplierX100, pace, PACE, type PaceInput} from '../src/battle/arena/pace';
 import {MODEL_JOURNAL} from '../src/battle/journals';
@@ -44,6 +44,8 @@ describe('arena numbers', () => {
     expect(multiplierX100(315_000_000n, 35, 9_000_000n)).toBe(100n);
     expect(multiplierX100(308_700_000n, 7, 9_000_000n)).toBe(490n);
     expect(multiplierX100(290_545_971n, 2, 9_000_000n)).toBe(1614n);
+    // After kickoff the multiplier is on the $10 ticket: the $9 seats over $10 tickets start at x0.9.
+    expect(multiplierX100(35n * 9_000_000n, 35, 10_000_000n)).toBe(90n);
     expect([multiplierX100(0n, 3, 9_000_000n), multiplierX100(100n, 0, 9_000_000n), multiplierX100(100n, 1, 0n)]).toEqual([null, null, null]);
     expect([formatX(100n), formatX(490n), formatX(1614n), formatX(null)]).toEqual(['×1.0', '×4.9', '×16', '×—']);
   });
@@ -51,6 +53,15 @@ describe('arena numbers', () => {
   it('dollars round micro USDC toward zero to cents, negatives with a minus', () => {
     expect([dollars(315_000_000n), dollars(290_545_971n), dollars(1_999), dollars(1_234_567_890_000n)]).toEqual(['$315.00', '$290.54', '$0.00', '$1,234,567.89']);
     expect([dollars(-12_770_000n), dollars(-20_000_000n)]).toEqual(['\u2212$12.77', '\u2212$20.00']);
+  });
+
+  it('typed dollars buy whole $10 tickets, never more than the wallet pays', () => {
+    const W = 25_000_000_000n;
+    expect([ticketsFor('10', W), ticketsFor('25', W), ticketsFor('1,000', W), ticketsFor('$2500', W)]).toEqual([1, 2, 100, 250]);
+    // Under $10, empty, negative or not a number buys nothing.
+    expect([ticketsFor('', W), ticketsFor('5', W), ticketsFor('-30', W), ticketsFor('abc', W)]).toEqual([0, 0, 0, 0]);
+    expect(ticketsFor('1000000', W)).toBe(2500);
+    expect(ticketsFor('50', 30_000_000n)).toBe(3);
   });
 
   it('the demo wallet pays only what it holds', () => {
@@ -121,7 +132,8 @@ describe('arena session', () => {
     const s = createSession(createHash('sha256').update(MODEL_JOURNAL.text).digest('hex'), 39, 3);
     expect((await s.m.actions.join()).ok).toBe(true);
     expect(s.m.inspect().players.find(p => p.address === 'model-player')?.tickets).toBe(3);
-    expect(() => createSession(createHash('sha256').update(MODEL_JOURNAL.text).digest('hex'), 39, 4)).toThrow(RangeError);
+    expect(() => createSession(createHash('sha256').update(MODEL_JOURNAL.text).digest('hex'), 39, 1_000_001)).toThrow(RangeError);
+    expect(() => createSession(createHash('sha256').update(MODEL_JOURNAL.text).digest('hex'), 39, 0)).toThrow(RangeError);
   });
 });
 
@@ -132,7 +144,7 @@ describe('arena page', () => {
     expect(['kop=0', 'scenario=cancel', 'scenario=watch', 'speed=4', 'latency=6'].map(f => arenaView(`?model&${f}`))).toEqual([false, false, false, false, false]);
   });
 
-  it('Play → demo wallet → tickets → approve, then the lobby; all labelled as a simulation', async () => {
+  it('Play → demo wallet popup (account, permissions) → tickets → confirm, then the lobby; all a simulation', async () => {
     vi.stubGlobal('crypto', webcrypto);
     render(<BattleApp search="?model"/>);
     expect(screen.getByText('SIMULATION')).toBeTruthy();
@@ -140,14 +152,21 @@ describe('arena page', () => {
     const play = await screen.findByRole('button', {name: /Play/});
     await vi.waitFor(() => expect((play as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(play);
-    fireEvent.click(screen.getByRole('button', {name: /Demo wallet/}));
+    expect(screen.getByRole('dialog', {name: 'Connect a wallet'})).toBeTruthy();
+    expect(screen.getByText('Solana · simulated')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name: 'Next'}));
+    fireEvent.click(screen.getByRole('button', {name: 'Connect'}));
     fireEvent.click(await screen.findByRole('button', {name: /Join the battle/}, {timeout: 3000}));
     expect(screen.getByRole('dialog', {name: 'Approve transaction'})).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', {name: 'Approve'}));
+    expect(screen.getByText('Join Royal Battle')).toBeTruthy();
+    expect(screen.getByText('$0.00 · simulation')).toBeTruthy();
+    expect(screen.getByText('Balance after')).toBeTruthy();
+    expect(screen.getByText('$24,990.00')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name: 'Confirm'}));
     expect(await screen.findByRole('button', {name: /Pause/}, {timeout: 3000})).toBeTruthy();
-    expect(screen.getByText(/Demo wallet · \$90\.00/)).toBeTruthy();
+    expect(screen.getByText(/Demo wallet · \$24,990\.00/)).toBeTruthy();
     expect(screen.getByText('Kickoff in')).toBeTruthy();
-    // The multiplier is on the $10 ticket, not the $9 seat: alone in the lobby, the pot is one seat.
-    expect(screen.getByText('×0.9')).toBeTruthy();
+    // Before kickoff a ticket is worth its refund: x1.0, never a loss.
+    expect(screen.getByText('×1.0')).toBeTruthy();
   });
 });
