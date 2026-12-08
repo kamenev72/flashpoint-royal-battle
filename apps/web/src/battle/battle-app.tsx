@@ -1,5 +1,7 @@
 // Composition root of the Battle page. The URL picks the mode and MODEL is never a silent
-// fallback: `?model` runs the MODEL source (scripted match, simulated players, not on chain);
+// fallback: `?model` runs the MODEL arena (arena/arena.tsx: Play, then the scripted match plays itself
+// with simulated players, not on chain; `&autoplay` starts at once), `?model&table` (or any flag
+// below but seed) the full MODEL screen with every state, the lobby and the verify panel;
 // `?battle=<address>` reads that battle live from Solana devnet as a spectator (devnet-view.tsx,
 // no wallet: decision 2026-11-28 #3); anything else lists the devnet battles.
 //
@@ -19,6 +21,7 @@ import {MODEL_JOURNAL} from './journals';
 import {createJournalView, type JournalView} from './model/journal-view';
 import {derive, eliminationsStore, type EliminationsStore} from './model/screen-state';
 import {createModelBattle, MODEL_DEFAULTS, MODEL_PLAYER, type KopHandle, type KopState, type ModelBattle, type ModelOptions} from './source/model-source';
+import {ArenaApp} from './arena/arena';
 import {DevnetBattleView, DevnetIndex} from './devnet-view';
 import {BattleHeader} from './ui/battle-header';
 import {BattleScreen} from './ui/battle-screen';
@@ -71,9 +74,16 @@ export function modelOptions(flags: ModelFlags): Omit<ModelOptions, 'journalText
   };
 }
 
+/** `?model` without `table` and without the full screen's flags (kop, scenario, speed, latency): the arena. */
+export function arenaView(search: string): boolean {
+  const params = new URLSearchParams(search);
+  return battleMode(search) === 'model' && !['table', 'kop', 'scenario', 'speed', 'latency'].some(k => params.has(k));
+}
+
 export function BattleApp({search}: Readonly<{search: string}>) {
   const mode = battleMode(search);
   const flags = modelFlags(search);
+  if (arenaView(search)) return <ArenaApp seed={flags.seed} autoplay={new URLSearchParams(search).has('autoplay')}/>;
   return <div className="battle-shell">
     <a className="skip-link" href="#main-content">{copy.skip}</a>
     <BattleHeader wallet={mode === 'model' ? {kind: 'model', address: flags.scenario === 'watch' ? null : MODEL_PLAYER} : {kind: 'devnet'}} kop={mode === 'model' && flags.kop}/>

@@ -67,7 +67,8 @@ test('the page without a battle lists the devnet battles and links the MODEL pre
   await expect(page.getByText('Solana devnet · read only · no wallet · test tokens, not real money')).toBeVisible();
   for (const b of DEVNET_BATTLES) await expect(page.getByRole('link', {name: b.title})).toHaveAttribute('href', `?battle=${b.address}`);
   await page.getByRole('link', {name: 'Open the MODEL preview'}).click();
-  await expect(page.getByText('MODEL · not on chain · scripted match · simulated players')).toBeVisible();
+  await expect(page.getByText('SIMULATION', {exact: true})).toBeVisible();
+  await expect(page.getByRole('button', {name: /Play/})).toBeVisible();
   expect(errors).toEqual([]);
 });
 

@@ -66,9 +66,9 @@ it('?battle= reads the battle from devnet as a spectator and checks it', async (
   expect(new Set(calls)).toEqual(new Set(['https://api.devnet.solana.com getGenesisHash', 'https://api.devnet.solana.com getMultipleAccounts']));
 });
 
-it('MODEL mode carries the label and reaches the lobby of the scripted match', async () => {
+it('?model&table carries the MODEL label and reaches the lobby of the scripted match', async () => {
   vi.stubGlobal('crypto', webcrypto);
-  render(<BattleApp search="?model"/>);
+  render(<BattleApp search="?model&table"/>);
   expect(screen.getByText('MODEL · not on chain · scripted match · simulated players')).toBeTruthy();
   expect(screen.getByText('MODEL', {selector: '.ui-badge *, .ui-badge'})).toBeTruthy();
   expect(await screen.findByRole('heading', {level: 2, name: 'Join the battle'})).toBeTruthy();

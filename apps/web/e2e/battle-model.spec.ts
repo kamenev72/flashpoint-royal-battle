@@ -62,7 +62,7 @@ async function until(page: Page, target: Locator, maxSeconds = 400): Promise<voi
 
 async function open(page: Page, query: string): Promise<void> {
   await page.clock.install();
-  await page.goto(`/battle.html?model&seed=${SEED}&speed=${SPEED}${query}`);
+  await page.goto(`/battle.html?model&table&seed=${SEED}&speed=${SPEED}${query}`);
   await expect(page.getByText(MODEL_LABEL)).toBeVisible();
   await expect(page.getByRole('heading', {level: 2})).toBeVisible();
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
@@ -397,7 +397,7 @@ test('MODEL without the piggy bank (?kop=0): a pick landing after the window is 
 
 test('rules dialog opens from the header, closes with Escape and returns focus', async ({page}) => {
   const errors = guard(page);
-  await page.goto('/battle.html?model');
+  await page.goto('/battle.html?model&table');
   const trigger = page.getByRole('button', {name: 'Rules'});
   await trigger.click();
   const dialog = page.getByRole('dialog', {name: 'How Battle works'});

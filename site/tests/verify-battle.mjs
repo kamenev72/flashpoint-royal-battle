@@ -6,7 +6,8 @@
 //  - /battle/ lists the devnet battles of reports/battle/devnet-runs.md and links the MODEL preview;
 //  - /battle/?battle=<address> reads the stubbed battle (genesis once, then getMultipleAccounts only),
 //    shows full time and passes every verify check, vault included; no wallet action is offered;
-//  - /battle/?model runs the MODEL lobby with its label;
+//  - /battle/?model runs the MODEL arena (Play, SIMULATION label, the first question opens), ?model&table
+//    the MODEL lobby with its label;
 //  - fonts and brand images load from the site root, the bundle from /battle/assets/, nothing 404s;
 //  - every file SOURCE.sha256.txt lists is served with that sha256; journals and page sources newer than
 //    the build, or a build from uncommitted changes, are reported as notes, not failed: only
@@ -100,10 +101,21 @@ try {
   if (shots) await page.screenshot({path: join(shots, 'battle-devnet-final-320.png'), fullPage: true});
   await page.setViewportSize({width: 1440, height: 900});
 
-  // MODEL from the same bundle.
+  // MODEL from the same bundle: the arena at ?model (Play, labelled as a simulation, starts the match),
+  // the full MODEL screen at ?model&table.
   await page.goto(origin + '/battle/?model');
+  const play = page.getByRole('button', {name: /Play/});
+  await play.waitFor({timeout: 20_000});
+  check(await page.getByText('SIMULATION', {exact: true}).isVisible(), 'SIMULATION label on /battle/?model');
+  if (shots) await page.screenshot({path: join(shots, 'battle-arena-start.png')});
+  await play.click();
+  await page.getByText('Kickoff in').waitFor({timeout: 10_000});
+  await page.locator('.arena-q[data-state="round_open"]').first().waitFor({timeout: 30_000});
+  check(true, 'the arena opens the first question after Play');
+  if (shots) await page.screenshot({path: join(shots, 'battle-arena-question.png')});
+  await page.goto(origin + '/battle/?model&table');
   await page.getByRole('heading', {level: 2, name: 'Join the battle'}).waitFor({timeout: 20_000});
-  check(await page.getByText('MODEL · not on chain · scripted match · simulated players').isVisible(), 'MODEL label on /battle/?model');
+  check(await page.getByText('MODEL · not on chain · scripted match · simulated players').isVisible(), 'MODEL label on /battle/?model&table');
   if (shots) await page.screenshot({path: join(shots, 'battle-model-lobby.png'), fullPage: true});
 
   // The committed build is whole: every file SOURCE.sha256.txt lists is served with that sha256. The

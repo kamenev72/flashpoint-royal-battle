@@ -17,7 +17,7 @@ function collectErrors(page: Page): string[] {
 
 test('MODEL mode is labelled as not on chain and runs the scripted match lobby', async ({page}) => {
   const errors = collectErrors(page);
-  await page.goto('/battle.html?model');
+  await page.goto('/battle.html?model&table');
   await expect(page.getByRole('heading', {level: 1, name: 'Flashpoint Battle'})).toBeVisible();
   await expect(page.getByText('MODEL · not on chain · scripted match · simulated players')).toBeVisible();
   await expect(page.getByRole('heading', {level: 2, name: 'Join the battle'})).toBeVisible();
@@ -27,7 +27,7 @@ test('MODEL mode is labelled as not on chain and runs the scripted match lobby',
 
 test('the page fits a 320 px phone without horizontal scroll', async ({page}) => {
   await page.setViewportSize({width: 320, height: 640});
-  await page.goto('/battle.html?model');
+  await page.goto('/battle.html?model&table');
   await expect(page.getByRole('heading', {level: 2})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
