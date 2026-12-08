@@ -4,8 +4,9 @@ import {createHash, webcrypto} from 'node:crypto';
 import {cleanup, fireEvent, render, screen} from '@testing-library/react';
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {arenaView, BattleApp} from '../src/battle/battle-app';
-import {createSession} from '../src/battle/arena/arena';
-import {dollars, formatX, matchClockAt, minuteText, multiplierX100, pace, PACE, type PaceInput} from '../src/battle/arena/pace';
+import {arenaTitle, createSession, CROWD} from '../src/battle/arena/arena';
+import {crowdTickets} from '../src/battle/source/model-source';
+import {canAfford, dollars, formatX, matchClockAt, minuteText, multiplierX100, pace, PACE, type PaceInput} from '../src/battle/arena/pace';
 import {MODEL_JOURNAL} from '../src/battle/journals';
 import {derive} from '../src/battle/model/screen-state';
 
@@ -15,7 +16,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const base: PaceInput = {kind: 'live', focus: 'between_rounds', boostAnswerable: false, holding: false, paused: false, speed: 1};
+const base: PaceInput = {kind: 'live', focus: 'between_rounds', boostAnswerable: false, pickable: 1, waiting: false, autoplay: false, holding: false, paused: false, speed: 1};
 
 describe('arena pace', () => {
   it('slows for a decision, speeds through gaps, holds, pauses and doubles', () => {
@@ -30,6 +31,11 @@ describe('arena pace', () => {
     expect(pace({...base, focus: 'round_open', holding: true})).toBe(PACE.hold);
     expect(pace({...base, focus: 'round_open', holding: true, paused: true})).toBe(0);
     expect(pace({...base, focus: 'round_open', speed: 2})).toBe(2 * PACE.decide);
+    // Two questions on one goal share the window: half the pace each; autoplay watches faster.
+    expect(pace({...base, focus: 'round_open', pickable: 2})).toBe(PACE.decide / 2);
+    expect(pace({...base, focus: 'round_open', autoplay: true})).toBe(PACE.watch);
+    // A full lobby waits for Start match replay.
+    expect(pace({...base, kind: 'joined_waiting', focus: null, waiting: true})).toBe(0);
   });
 });
 
@@ -42,8 +48,14 @@ describe('arena numbers', () => {
     expect([formatX(100n), formatX(490n), formatX(1614n), formatX(null)]).toEqual(['×1.0', '×4.9', '×16', '×—']);
   });
 
-  it('dollars round micro USDC down to cents', () => {
+  it('dollars round micro USDC toward zero to cents, negatives with a minus', () => {
     expect([dollars(315_000_000n), dollars(290_545_971n), dollars(1_999), dollars(1_234_567_890_000n)]).toEqual(['$315.00', '$290.54', '$0.00', '$1,234,567.89']);
+    expect([dollars(-12_770_000n), dollars(-20_000_000n)]).toEqual(['\u2212$12.77', '\u2212$20.00']);
+  });
+
+  it('the demo wallet pays only what it holds', () => {
+    expect([canAfford(100_000_000n, 3, 10_000_000n), canAfford(10_000_000n, 1, 10_000_000n)]).toEqual([true, true]);
+    expect([canAfford(10_000_000n, 3, 10_000_000n), canAfford(9_999_999n, 1, 10_000_000n), canAfford(100_000_000n, 0, 10_000_000n)]).toEqual([false, false, false]);
   });
 
   it('the match clock follows the event schedule, flat over half time', () => {
@@ -54,7 +66,7 @@ describe('arena numbers', () => {
 });
 
 /** Runs one arena session as the page does, 50 ms frames, the player never picking; wall ms per phase. */
-async function playThrough(seed: number) {
+async function playThrough(seed: number, autoplay = false) {
   const s = createSession(createHash('sha256').update(MODEL_JOURNAL.text).digest('hex'), seed);
   expect((await s.m.actions.join()).ok).toBe(true);
   let wall = 0;
@@ -62,21 +74,54 @@ async function playThrough(seed: number) {
   for (; wall < 600_000; wall += 50) {
     const ui = derive({state: s.m.source.getState(), nowMs: s.clock.virt, ops: s.m.actions.operations(), journal: s.journal});
     if (ui.kind === 'final_out' || ui.kind === 'final_claim') return {wall, windows, ui};
+    const pickable = ui.kind === 'live' ? ui.view.rounds.filter(c => c.canPick).length : 0;
     if (ui.kind === 'live') for (const c of ui.view.rounds) if (c.canPick) windows.set(c.k, (windows.get(c.k) ?? 0) + 50);
-    s.clock.virt += 50 * pace({kind: ui.kind, focus: ui.kind === 'live' ? ui.focus : null, boostAnswerable: false, holding: false, paused: false, speed: 1});
+    s.clock.virt += 50 * pace({kind: ui.kind, focus: ui.kind === 'live' ? ui.focus : null, boostAnswerable: false, pickable, waiting: false, autoplay, holding: false, paused: false, speed: 1});
     s.m.advance();
   }
   throw new Error('the arena did not reach full time');
 }
 
 describe('arena session', () => {
-  it('plays the scripted match from Play to the payout in about a minute and a half, with time to decide', async () => {
+  it('gives about 10 wall seconds per question (20 when two share a goal) and still ends in about two minutes', async () => {
     const {wall, windows} = await playThrough(39);
-    // Without holds (a few seconds each in the page) the whole match runs in under 75 wall seconds.
-    expect(wall).toBeLessThan(75_000);
+    // Without holds (a few seconds each in the page) the whole match runs in under 105 wall seconds.
+    expect(wall).toBeLessThan(105_000);
     expect(windows.size).toBeGreaterThan(0);
-    // Every window the player could still act on lasted at least 4.5 wall seconds.
+    // Every window the player could still act on lasted at least 9.5 wall seconds.
+    for (const ms of windows.values()) expect(ms).toBeGreaterThanOrEqual(9_500);
+  });
+
+  it('autoplay watches faster: about 5 seconds a question, under 75 seconds in all', async () => {
+    const {wall, windows} = await playThrough(39, true);
+    expect(wall).toBeLessThan(75_000);
     for (const ms of windows.values()) expect(ms).toBeGreaterThanOrEqual(4_500);
+  });
+
+  it('the questions say which half they close with', () => {
+    const teams = ['England', 'Argentina'];
+    expect(arenaTitle({kind: 0, team: 0, title: 'Next goal'}, 1, teams)).toBe('Who scores next before half time?');
+    expect(arenaTitle({kind: 0, team: 0, title: 'Next goal'}, 2, teams)).toBe('Who scores next before full time?');
+    expect(arenaTitle({kind: 1, team: 2, title: 'Will Argentina equalise this half?'}, 1, teams)).toBe('Will Argentina equalise before half time?');
+    expect(arenaTitle({kind: 2, team: 1, title: 'Will England score before full time'}, 2, teams)).toBe('Will England score before full time?');
+  });
+
+  it('the crowd mixes small players, mid-size and whales: 1000 players in all', async () => {
+    expect([crowdTickets(0, 0), crowdTickets(0.5, 0.99), crowdTickets(0.8, 0), crowdTickets(0.8, 1), crowdTickets(0.99, 0), crowdTickets(0.99, 1)]).toEqual([1, 3, 10, 300, 1000, 5000]);
+    const s = createSession(createHash('sha256').update(MODEL_JOURNAL.text).digest('hex'), 39);
+    expect((await s.m.actions.join()).ok).toBe(true);
+    for (let i = 0; i < 20; i += 1) { s.clock.virt += 1000; s.m.advance(); }
+    const players = s.m.inspect().players;
+    expect(players.length).toBe(CROWD);
+    expect(players.some(p => p.tickets >= 1000)).toBe(true);
+    expect(players.filter(p => p.tickets <= 3).length).toBeGreaterThan(CROWD / 2);
+  });
+
+  it('a session can join with three tickets', async () => {
+    const s = createSession(createHash('sha256').update(MODEL_JOURNAL.text).digest('hex'), 39, 3);
+    expect((await s.m.actions.join()).ok).toBe(true);
+    expect(s.m.inspect().players.find(p => p.address === 'model-player')?.tickets).toBe(3);
+    expect(() => createSession(createHash('sha256').update(MODEL_JOURNAL.text).digest('hex'), 39, 4)).toThrow(RangeError);
   });
 });
 
@@ -87,14 +132,20 @@ describe('arena page', () => {
     expect(['kop=0', 'scenario=cancel', 'scenario=watch', 'speed=4', 'latency=6'].map(f => arenaView(`?model&${f}`))).toEqual([false, false, false, false, false]);
   });
 
-  it('shows the Play screen, labelled as a simulation, and starts on Play', async () => {
+  it('Play → demo wallet → tickets → approve, then the lobby; all labelled as a simulation', async () => {
     vi.stubGlobal('crypto', webcrypto);
     render(<BattleApp search="?model"/>);
     expect(screen.getByText('SIMULATION')).toBeTruthy();
+    expect(screen.getByText(`Simulation · scripted match · ${(CROWD - 1).toLocaleString('en-US')} simulated players and you · test USDC`)).toBeTruthy();
     const play = await screen.findByRole('button', {name: /Play/});
     await vi.waitFor(() => expect((play as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(play);
-    expect(await screen.findByRole('button', {name: /Pause/})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name: /Demo wallet/}));
+    fireEvent.click(await screen.findByRole('button', {name: /Join the battle/}, {timeout: 3000}));
+    expect(screen.getByRole('dialog', {name: 'Approve transaction'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name: 'Approve'}));
+    expect(await screen.findByRole('button', {name: /Pause/}, {timeout: 3000})).toBeTruthy();
+    expect(screen.getByText(/Demo wallet · \$90\.00/)).toBeTruthy();
     expect(screen.getByText('Kickoff in')).toBeTruthy();
     // The multiplier is on the $10 ticket, not the $9 seat: alone in the lobby, the pot is one seat.
     expect(screen.getByText('×0.9')).toBeTruthy();

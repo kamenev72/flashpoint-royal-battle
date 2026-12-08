@@ -6,7 +6,8 @@
 //  - /battle/ lists the devnet battles of reports/battle/devnet-runs.md and links the MODEL preview;
 //  - /battle/?battle=<address> reads the stubbed battle (genesis once, then getMultipleAccounts only),
 //    shows full time and passes every verify check, vault included; no wallet action is offered;
-//  - /battle/?model runs the MODEL arena (Play, SIMULATION label, the first question opens), ?model&table
+//  - /battle/?model runs the MODEL arena (Play, demo wallet, approve, Start match replay, the first
+//    question opens; SIMULATION label), ?model&table
 //    the MODEL lobby with its label;
 //  - fonts and brand images load from the site root, the bundle from /battle/assets/, nothing 404s;
 //  - every file SOURCE.sha256.txt lists is served with that sha256; journals and page sources newer than
@@ -109,9 +110,12 @@ try {
   check(await page.getByText('SIMULATION', {exact: true}).isVisible(), 'SIMULATION label on /battle/?model');
   if (shots) await page.screenshot({path: join(shots, 'battle-arena-start.png')});
   await play.click();
-  await page.getByText('Kickoff in').waitFor({timeout: 10_000});
+  await page.getByRole('button', {name: /Demo wallet/}).click();
+  await page.getByRole('button', {name: /Join the battle/}).click({timeout: 10_000});
+  await page.getByRole('button', {name: 'Approve'}).click();
+  await page.getByRole('button', {name: /Start match replay/}).click({timeout: 30_000});
   await page.locator('.arena-q[data-state="round_open"]').first().waitFor({timeout: 30_000});
-  check(true, 'the arena opens the first question after Play');
+  check(true, 'the arena opens the first question after wallet, approve and Start match replay');
   if (shots) await page.screenshot({path: join(shots, 'battle-arena-question.png')});
   await page.goto(origin + '/battle/?model&table');
   await page.getByRole('heading', {level: 2, name: 'Join the battle'}).waitFor({timeout: 20_000});

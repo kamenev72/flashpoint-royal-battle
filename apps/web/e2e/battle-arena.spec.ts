@@ -16,17 +16,36 @@ function collectErrors(page: Page): string[] {
   return errors;
 }
 
+/** Play → demo wallet → 1 ticket → approve → Start match replay, on Playwright's clock. */
+async function enter(page: Page): Promise<void> {
+  await page.getByRole('button', {name: /Play/}).click();
+  await page.getByRole('button', {name: /Demo wallet/}).click();
+  await page.clock.runFor(1000);
+  await page.getByRole('button', {name: /Join the battle/}).click();
+  await expect(page.getByRole('dialog', {name: 'Approve transaction'})).toBeVisible();
+  await page.getByRole('button', {name: 'Approve'}).click();
+  await page.clock.runFor(1000);
+  await expect(page.getByText('Kickoff in')).toBeVisible();
+  const start = page.getByRole('button', {name: /Start match replay/});
+  for (let i = 0; i < 40 && !(await start.isVisible()); i += 1) await page.clock.runFor(500);
+  await expect(start).toBeVisible();
+  await expect(page.getByText('Launch the match')).toBeVisible();
+  await start.click();
+}
+
 async function noSideScroll(page: Page): Promise<boolean> {
   return page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 }
 
-test('Play starts the scripted match; questions open, players drop out and full time shows the split', async ({page}) => {
+test('Play, wallet, tickets, approve and Start match replay run the scripted match to the split', async ({page}) => {
+  // A thousand players and two minutes of match on Playwright's clock: several thousand animation frames.
+  test.setTimeout(180_000);
   const errors = collectErrors(page);
   await page.clock.install();
   await page.goto('/battle.html?model');
   await expect(page.getByText('SIMULATION', {exact: true})).toBeVisible();
-  await page.getByRole('button', {name: /Play/}).click();
-  await expect(page.getByText('Kickoff in')).toBeVisible();
+  await enter(page);
+  await expect(page.getByText(/Demo wallet · \$90\.00/)).toBeVisible();
   const question = page.locator('.arena-q[data-state="round_open"]').first();
   for (let i = 0; i < 40 && !(await question.isVisible()); i += 1) await page.clock.runFor(500);
   await expect(question).toBeVisible();
@@ -38,13 +57,13 @@ test('Play starts the scripted match; questions open, players drop out and full 
   const done = page.getByRole('dialog', {name: /Full time|You survived/});
   for (let i = 0; i < 80 && !(await done.isVisible()); i += 1) await page.clock.runFor(2_000);
   await expect(done).toBeVisible();
-  await expect(page.locator('.arena-seat[data-alive="no"]').first()).toBeAttached();
+  await expect(page.locator('.arena-dot[data-alive="no"]').first()).toBeAttached();
   await expect(done.getByRole('button', {name: /Play again/})).toBeVisible();
   // The payout screen keeps the simulation label in view.
   await expect(done.getByText('Simulation · test USDC')).toBeVisible();
-  // Play again starts a clean run: the lobby, no flash or result card from the last match.
+  // Play again goes back to the ticket screen, the wallet still connected; nothing of the last match stays.
   await done.getByRole('button', {name: /Play again/}).click();
-  await expect(page.getByText('Kickoff in')).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Pick your tickets'})).toBeVisible();
   await expect(page.locator('.arena-r')).toHaveCount(0);
   await expect(page.locator('.arena-flash')).toHaveCount(0);
   await expect(page.locator('.arena-final')).toHaveCount(0);
@@ -57,7 +76,7 @@ test('the arena fits a 320 px phone without horizontal scroll', async ({page}) =
   await page.goto('/battle.html?model');
   await expect(page.getByRole('button', {name: /Play/})).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
-  await page.getByRole('button', {name: /Play/}).click();
+  await enter(page);
   await page.clock.runFor(8_000);
   expect(await noSideScroll(page)).toBe(true);
 });

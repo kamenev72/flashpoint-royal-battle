@@ -1,14 +1,17 @@
-// The MODEL arena's director and numbers (FP-066 step 8). The arena drives the MODEL source on its own
-// virtual clock (`timers: null`, `advance()`), so the scripted match plays at a watchable pace: slow
-// while a pick window is open, a short hold after each answer, fast between events. Pure functions,
-// tested in tests/battle-arena.test.tsx.
+// The MODEL arena's director and numbers (FP-066 steps 8-9). The arena drives the MODEL source on its
+// own virtual clock (`timers: null`, `advance()`), so the scripted match plays at a watchable pace: slow
+// while a pick window is open (slower still when two questions share it), a short hold after each answer,
+// fast between events, stopped in a full lobby until Start match replay. Pure functions, tested in
+// tests/battle-arena.test.tsx.
 import type {LiveFocus, UiKind} from '../model/screen-state';
 
 /** Chain milliseconds per wall millisecond for each phase (before the 1x/2x control). */
 export const PACE = Object.freeze({
   lobby: 3,
-  /** A window the player can still act on: 15 chain seconds become about 6 wall seconds. */
-  decide: 2.4,
+  /** A window the player can still act on: its 12 pickable chain seconds become 10 wall seconds. */
+  decide: 1.2,
+  /** The same window in autoplay, where nobody picks: about 5 wall seconds. */
+  watch: 2.4,
   /** A window is open but the player has nothing left to do in it. */
   window: 7,
   /** Between events, half time and after full time. */
@@ -25,13 +28,18 @@ export type PaceInput = Readonly<{
   focus: LiveFocus | null;
   /** An out player with the piggy bank can still answer an open round. */
   boostAnswerable: boolean;
+  /** Open rounds the player can still act on: two questions on one goal share the time, so it runs half as fast. */
+  pickable: number;
+  /** The lobby is full and waits for the Start match replay button. */
+  waiting: boolean;
+  autoplay: boolean;
   holding: boolean;
   paused: boolean;
   speed: number;
 }>;
 
 export function pace(p: PaceInput): number {
-  if (p.paused) return 0;
+  if (p.paused || p.waiting) return 0;
   if (p.holding) return PACE.hold;
   let base: number;
   switch (p.kind) {
@@ -39,7 +47,7 @@ export function pace(p: PaceInput): number {
       base = PACE.lobby;
       break;
     case 'live':
-      if (p.focus === 'round_open' || p.boostAnswerable) base = PACE.decide;
+      if (p.focus === 'round_open' || p.boostAnswerable) base = (p.autoplay ? PACE.watch : PACE.decide) / Math.max(1, p.pickable);
       else if (p.focus === 'round_closing' || p.focus === 'pick_sending' || p.focus === 'pick_locked' || p.focus === 'watching' || p.focus === 'out') base = PACE.window;
       else base = PACE.gap;
       break;
@@ -68,9 +76,11 @@ export function formatX(x100: bigint | null): string {
   return whole >= 10n ? `×${whole}` : `×${whole}.${(cents / 10n).toString()}`;
 }
 
-/** Whole dollars and cents of micro USDC, rounded down: `$315.00`. */
+/** Whole dollars and cents of micro USDC, rounded toward zero: `$315.00`, `−$1.23`. */
 export function dollars(micro: bigint | number): string {
-  const m = typeof micro === 'bigint' ? micro : BigInt(Math.max(0, Math.floor(micro)));
+  const raw = typeof micro === 'bigint' ? micro : BigInt(Math.trunc(micro));
+  if (raw < 0n) return '\u2212' + dollars(-raw);
+  const m = raw;
   const cents = m / 10_000n;
   return `$${(cents / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}.${(cents % 100n).toString().padStart(2, '0')}`;
 }
@@ -91,4 +101,9 @@ export function matchClockAt(t: number, eventsChain: readonly number[], eventsCl
 /** Whole match minutes, `12′`, never past `90′`. */
 export function minuteText(clockS: number): string {
   return `${Math.min(90, Math.floor(clockS / 60))}′`;
+}
+
+/** The demo wallet can pay for `tickets` tickets of `ticketMicro` from `balanceMicro`. */
+export function canAfford(balanceMicro: bigint, tickets: number, ticketMicro: bigint): boolean {
+  return tickets >= 1 && balanceMicro >= ticketMicro * BigInt(tickets);
 }

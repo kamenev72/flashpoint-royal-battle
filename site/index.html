@@ -49,7 +49,7 @@ h3.d{font-size:clamp(22px,min(2.3vw,4.2vh),32px);line-height:1}
 .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(18px,min(1.7vw,3.2vh),24px);padding:clamp(12px,2vh,17px) clamp(22px,2.4vw,34px);position:relative;transition:transform .15s ease,background .15s ease;white-space:nowrap;transform:skewX(-12deg)}
 .btn>span{transform:skewX(12deg);display:inline-flex;align-items:center;gap:.3em}
 .btn svg{width:.8em;height:.8em;fill:currentColor}
-.btn-p{background:var(--lava);color:var(--ink);animation:pulse 1.8s ease-out infinite}
+.btn-p{background:var(--lava);color:var(--text);text-shadow:0 1px 0 color-mix(in srgb,var(--ink) 35%,transparent);animation:pulse 1.8s ease-out infinite}
 .btn-p:hover{background:var(--lava-hover)}
 .btn-s{color:var(--text);border:2px solid var(--ctl)}
 .btn-s:hover{border-color:var(--text)}
@@ -273,8 +273,8 @@ footer .fl a{text-decoration:none}
 
 <section id="demo"><div class="wrap">
  <div class="rv"><div class="kick"><i></i><span class="mono">Try it</span></div>
- <h2 class="d">Play a battle.<br><span class="lava">90 minutes in 90 seconds.</span></h2>
- <p class="body">A scripted match plays itself: a question at every goal, 23 simulated players and you, the multiplier growing as the ring empties. Call it, get knocked out, or claim the jackpot. No sign-up, no deposit.</p></div>
+ <h2 class="d">Play a battle.<br><span class="lava">The whole match in two minutes.</span></h2>
+ <p class="body">Connect a demo wallet, pick your tickets, launch the replay: a question at every goal, a thousand simulated players from $10 tickets to $50k whales, the multiplier growing as the crowd thins out. Call it, get knocked out, or claim the jackpot. No sign-up, no deposit.</p></div>
  <div class="screen rv" id="screen">
   <div class="cover" id="cover"><span class="chip">Simulation · test USDC</span><p class="d">Watch a battle</p><a class="btn btn-p" href="/battle/?model" id="watch"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play it</span></a></div>
  </div>

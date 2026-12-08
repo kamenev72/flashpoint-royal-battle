@@ -531,6 +531,10 @@ export type ModelOptions = Readonly<{
   startUnix?: number;
   /** The local player's address; null starts as a spectator. */
   player?: Address | null;
+  /** Tickets the local player joins with (1-3, default MODEL_PLAYER_TICKETS). */
+  playerTickets?: number;
+  /** 'whales': the simulated crowd mixes small players, mid-size and whales (crowdTickets); default 1-3 each. */
+  crowd?: 'default' | 'whales';
   /**
    * Piggy bank -> boost (model/kop.ts, decision 2026-12-07): `entryAmount` is the battle seat and the
    * ticket costs seat / (1 - lam); out players keep answering for points. Off unless set; it never
@@ -645,6 +649,16 @@ export function simulatedTickets(u: number): number {
   return u < 0.6 ? 1 : u < 0.85 ? 2 : 3;
 }
 
+/**
+ * Tickets of a simulated player in a crowd with whales, from two uniform draws in [0, 1): 72 % small
+ * (1-3 tickets), 23 % mid-size (10-300, log-uniform), 5 % whales (1,000-5,000, log-uniform).
+ */
+export function crowdTickets(u: number, v: number): number {
+  if (u < 0.72) return 1 + Math.floor(v * 3);
+  if (u < 0.95) return Math.round(10 * 30 ** v);
+  return Math.round(1000 * 5 ** v);
+}
+
 function checkNumber(name: string, value: number, min: number, max = Number.MAX_SAFE_INTEGER, integer = true): void {
   if (!(value >= min && value <= max) || (integer && !Number.isInteger(value))) throw new RangeError(`${name} out of range`);
 }
@@ -657,6 +671,8 @@ export function createModelBattle(options: ModelOptions): ModelBattle {
   checkNumber('skipRate', o.skipRate, 0, 1, false);
   checkNumber('speed', o.speed, 0.01, 10_000, false);
   checkNumber('latencyMs', o.latencyMs, 0, 60_000, false);
+  const playerTickets = o.playerTickets ?? MODEL_PLAYER_TICKETS;
+  checkNumber('playerTickets', playerTickets, 1, 3);
   const parsed = parseJournal(o.journalText);
   if (!parsed.ok) throw new RangeError(`journal refused: ${parsed.error.code} at ${parsed.error.path}`);
   const now = o.now ?? (() => Date.now());
@@ -705,7 +721,7 @@ export function createModelBattle(options: ModelOptions): ModelBattle {
 
   const simulated = Array.from({length: o.players}, (_, i) => `sim-${String(i + 1).padStart(3, '0')}`);
   for (const address of simulated) {
-    const joinAt = startUnix + Math.floor(unit() * (o.joinLeadS - 1)), tickets = simulatedTickets(unit());
+    const joinAt = startUnix + Math.floor(unit() * (o.joinLeadS - 1)), tickets = o.crowd === 'whales' ? crowdTickets(unit(), unit()) : simulatedTickets(unit());
     at(joinAt, t => attempt(t, address, 'join', () => {
       engine.join(address, tickets, t);
       kop?.join(address, tickets);
@@ -919,8 +935,8 @@ export function createModelBattle(options: ModelOptions): ModelBattle {
   };
   const actions: BattleActions = {
     join: () => act('join', null, null, (address, t) => {
-      engine.join(address, MODEL_PLAYER_TICKETS, t);
-      kop?.join(address, MODEL_PLAYER_TICKETS);
+      engine.join(address, playerTickets, t);
+      kop?.join(address, playerTickets);
     }),
     pick: (round, outcome) => act('pick', round, outcome, (address, t) => engine.submitPick(address, round, outcome, t)),
     claim: () => act('claim', null, null, address => engine.claimPrize(address)),
