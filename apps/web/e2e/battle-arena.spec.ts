@@ -68,7 +68,23 @@ test('Play, wallet, tickets, approve and Start match replay run the scripted mat
   // Answered: the slot shows the call locked in, not the card again.
   await expect(page.locator('.arena-locked')).toContainText('Your calls are in');
   const done = page.getByRole('dialog', {name: /Full time|You survived/});
-  for (let i = 0; i < 80 && !(await done.isVisible()); i += 1) await page.clock.runFor(2_000);
+  // The 12' goal opens two questions. Before any is answered the card has the usual note; once one is answered the
+  // other says it still needs an answer (a skipped one plays the majority).
+  const pair = page.locator('.arena-q[data-state="round_open"]').filter({hasText: 'Question 1 of 2'});
+  for (let i = 0; i < 40 && !(await pair.isVisible()); i += 1) await page.clock.runFor(500);
+  await expect(pair).toBeVisible();
+  await expect(page.locator('.arena-q-more')).toHaveCount(0);
+  await pair.getByRole('button').first().click();
+  await expect(page.locator('.arena-q-more')).toContainText('One more to answer');
+  // Skipping it plays the majority's wrong No: out. The boost questions that follow keep the presenter's hint dot on
+  // the scripted answer, and never the banner.
+  let boostHint = false;
+  for (let i = 0; i < 80 && !(await done.isVisible()); i += 1) {
+    await page.clock.runFor(2_000);
+    boostHint ||= (await page.locator('.arena-q[data-boost="yes"] button[data-hint="yes"]').count()) > 0;
+    expect(await page.locator('.arena-q[data-boost="yes"] .arena-q-more').count()).toBe(0);
+  }
+  expect(boostHint).toBe(true);
   await expect(done).toBeVisible();
   // The crowd is a canvas with a backing store, and fewer players are alive than joined.
   expect(await page.locator('.arena-ring canvas').evaluate(c => (c as HTMLCanvasElement).width)).toBeGreaterThan(0);

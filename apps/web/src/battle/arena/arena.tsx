@@ -658,7 +658,8 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay, 
         {/* One slot of a fixed height: the question to answer, or your locked calls, or the wait. */}
         <div className="arena-slot">
           {ui.kind !== 'live' && !ended ? <Lobby ui={ui} speed={speed} tickets={tickets} ready={ready} armed={armed} onStart={() => setArmed(true)}/>
-            : current ? <QuestionCard key={`q${current.k}`} card={current} hint={autoplay || boostCards ? 0 : journal.births[current.k]?.winner ?? 0} title={titleOf(current)}
+            : current ? <QuestionCard key={`q${current.k}`} card={current} hint={autoplay ? 0 : journal.births[current.k]?.winner ?? 0} title={titleOf(current)}
+                oneMore={!boostCards && open.some(c => c !== current && c.myPick > 0)}
                 step={open.length > 1 ? [open.indexOf(current) + 1, open.length] : null} boost={!!boostCards} onPick={pick}
                 next={later ? titleOf(later) : null} onNext={later && current.canPick ? () => setSkipped(new Set([current.k])) : null}/>
             : cards.length > 0 ? <Locked cards={cards} titleOf={titleOf} boost={!!boostCards}/>
@@ -733,8 +734,12 @@ export function arenaTitle(card: Pick<RoundCard, 'kind' | 'team' | 'title'>, hal
   return card.title.replace(/\?$/, '') + '?';
 }
 
-/** `hint`: the scripted answer (births[k].winner), marked by a faint dot so a presenter can play the replay right; 0 for none. */
-function QuestionCard({card, hint, title, step, boost, onPick, next, onNext}: Readonly<{card: RoundCard; hint: number; title: string; step: readonly [number, number] | null; boost: boolean; onPick: (k: number, o: number) => void; next: string | null; onNext: (() => void) | null}>) {
+/**
+ * `hint`: the scripted answer (births[k].winner), marked by a faint dot so a presenter can play the replay right, in
+ * boost mode too; 0 for none. `oneMore`: the other question of this goal is answered and this one is not yet: it is
+ * its own round, and skipping it plays the majority's answer, which can knock you out.
+ */
+function QuestionCard({card, hint, title, step, boost, oneMore, onPick, next, onNext}: Readonly<{card: RoundCard; hint: number; title: string; step: readonly [number, number] | null; boost: boolean; oneMore: boolean; onPick: (k: number, o: number) => void; next: string | null; onNext: (() => void) | null}>) {
   const total = 15_000;
   const left = Math.max(0, Math.min(1, card.remainingMs / total));
   const locked = card.myPick > 0;
@@ -755,7 +760,8 @@ function QuestionCard({card, hint, title, step, boost, onPick, next, onNext}: Re
       })}
     </div>
     {!locked && !card.canPick && card.blocked === 'closing' && !boost ? <p className="arena-q-note">Too late · no pick follows the majority</p> : null}
-    {!locked && card.canPick && !boost ? <p className="arena-q-note">{step ? `Answer all ${step[1]}: each is its own round and a wrong one costs a life · ` : ''}No pick = you go with the majority</p> : null}
+    {!locked && card.canPick && !boost && oneMore ? <p className="arena-q-more" role="status">One more to answer · skip it and you go with the majority: if the majority is wrong, it costs you a life</p> : null}
+    {!locked && card.canPick && !boost && !oneMore ? <p className="arena-q-note">{step ? `Answer all ${step[1]}: each is its own round and a wrong one costs a life · ` : ''}No pick = you go with the majority</p> : null}
     {next ? <div className="arena-q-foot"><span>Up next · {next}</span>{onNext ? <button type="button" className="arena-link arena-q-next" onClick={onNext}>Next question ›</button> : null}</div> : null}
   </article>;
 }
