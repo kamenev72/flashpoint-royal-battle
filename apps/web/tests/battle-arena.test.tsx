@@ -12,6 +12,7 @@ import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {canAfford, dollars, formatX, matchClockAt, minuteText, multiplierX100, pace, PACE, type PaceInput} from '../src/battle/arena/pace';
 import {MODEL_JOURNAL} from '../src/battle/journals';
+import {BATTLE_STATE} from '../src/battle/source/types';
 import {derive} from '../src/battle/model/screen-state';
 
 // Unmount after each render: the arena's animation loop must not outlive the test environment.
@@ -114,6 +115,8 @@ describe('arena session', () => {
       for (let i = 0; i < 3000; i += 1) { clock.virt += 1000; m.advance(); }
       const state = m.source.getState();
       if (state.status !== 'ready') throw new Error('no battle');
+      // Full time reached: every round of the match is in.
+      expect([BATTLE_STATE.ended, BATTLE_STATE.final]).toContain(state.snapshot.battle.state);
       const rounds = state.snapshot.battle.rounds.slice(0, Number(state.snapshot.battle.roundsLen));
       return {rounds: rounds.length, bonus: rounds.filter(r => r.bonus !== 0).length, twoLives: m.inspect().players.some(p => p.lives > 1)};
     };
@@ -127,7 +130,7 @@ describe('arena session', () => {
     expect(play(s.m, s.clock)).toEqual({rounds: deployed.rounds, bonus: 0, twoLives: false});
   });
 
-  it('without the bonus life no round gives a second life where the deployed rule (s1_h2) would', async () => {
+  it('without the bonus life no round gives a second life where the deployed rule (s1_h2) would', () => {
     const sha = createHash('sha256').update(MODEL_JOURNAL.text).digest('hex');
     // A MODEL battle played to the end on its own clock; the crowd picks, nobody local.
     const bonuses = (seed: number, bonusLife?: boolean) => {
@@ -137,6 +140,7 @@ describe('arena session', () => {
       const state = m.source.getState();
       if (state.status !== 'ready') throw new Error('no battle');
       const b = state.snapshot.battle;
+      expect([BATTLE_STATE.ended, BATTLE_STATE.final]).toContain(b.state);
       return {rounds: b.rounds.slice(0, Number(b.roundsLen)).filter(r => r.bonus !== 0).length, twoLives: m.inspect().players.some(p => p.lives > 1)};
     };
     // A crowd where the deployed rule gives a bonus life somewhere...
