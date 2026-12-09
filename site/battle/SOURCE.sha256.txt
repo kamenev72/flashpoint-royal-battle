@@ -3,13 +3,13 @@
 # HEAD at build time, usually a plan-branch commit that is not on main after the squash; dirty when
 # anything the bundle can compile in (apps/web, clients/ts, tools/battle/journals, package-lock.json)
 # was uncommitted.
-commit 10d9641d28292e42656dbd28f43b53a95f5531d7
-source apps/web/src/battle 881f8d45fc580177e451fbcc5a5cc6cde6f22472
+commit 1c51299c2a7bb9069c2a9e2e6039cd7af8d98a44
+source apps/web/src/battle 053d2481eb08e35747535b146df1795094170808
 source apps/web/src/components 414671b8ae4d791aadf7c67c334a071a06571ad0
 source apps/web/src/styles c6659d3287dc6df54b43e80de2d205bcb1c1d39e
 source apps/web/src/display 12611866d6c4b0198c00fdbc6eb72fc7483761f4
 source apps/web/src/copy.ts ad8661f4e5b0b5db95fcb10eafdccdf96690c16e
-source apps/web/battle.html 36b20ab36fbb13af7948459cb7eff1c1667085e2
+source apps/web/battle.html ebb77c77ec967d7c0e14d0bac1800662b9fe683a
 source apps/web/vite.battle.config.ts 2f1e343bb622ed6fc84fb997ecacede616c25cfd
 source clients/ts/src/battle/journal 5786d1da54ce6b6f0b82c07108460df7d77c251d
 source clients/ts/src/battle/chain/generated 931e51ca31a2d8648dc59c70433fdd085a76eb45
@@ -17,9 +17,9 @@ source clients/ts/src/config.ts 07f5df9432093d08dfe178cc1fea872f4c98d6b5
 source clients/ts/src/amounts.ts 445f902346eeb635b076b5e778fe651b222c3be9
 source tools/battle/journals 02b00ea832a36ab2dc4167f1b0241ee09e1f0386
 source package-lock.json 03c5bff2b37ef7de6593d29a7b3a964e53e0a343
-680d2b042e4cece90f8c76c89491fc4a62cac3fb3ff47f3f36a351c095ff26c4  battle/index.html
-8f06a303a8abe73ae701a9c34ba906e9975ac32461291e5feafb4d493aa62a0d  battle/assets/battle-B9tKdibs.js
-46293178e5f23a0457c877ca30c64561fa926498803f558035dd072d4b664892  battle/assets/battle-VHF7GtlD.css
+317473fcae3dd891f699a61ff0fa0369705984526a4581a5930e08d253d6699b  battle/index.html
+aead76f197da10a53e47284e94a1d6cb20b62e851b1fa81891db5d1c94895ff5  battle/assets/battle-D-aGIwoc.css
+d049d32043743fd254664a3ffa878b91ac5bf191b9f5e237f12610f7ad41518a  battle/assets/battle-zc0S4BRN.js
 6ad2da3e9eef7bbd2231766fd57d84ecb3014018eca5703d72c4213fcd3dceec  battle/journals/eng-arg.json
 e9100da1ceb9e439d88041e0fde9913e3a0470943f6fc67bd32835694034456c  battle/journals/fp039.json
 890b7e03c902a5ed5336f28599c963550ced0b9605d016b2bc7f6e1b36d1ecd5  battle/journals/fp065-localhost.json

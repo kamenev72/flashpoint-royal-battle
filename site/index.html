@@ -55,6 +55,7 @@ h3.d{font-size:clamp(22px,min(2.3vw,4.2vh),32px);line-height:1}
 .btn svg{width:.8em;height:.8em;fill:currentColor}
 .btn-p{background:var(--lava);color:var(--text);text-shadow:0 1px 0 color-mix(in srgb,var(--ink) 35%,transparent);animation:pulse 1.8s ease-out infinite}
 .btn-p:hover{background:var(--lava-hover)}
+.btn-p.idle{animation-play-state:paused}
 .btn-s{color:var(--text);border:2px solid var(--ctl)}
 .btn-s:hover{border-color:var(--text)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
@@ -156,6 +157,8 @@ section{padding:clamp(64px,12vh,128px) 0;position:relative;scroll-margin-top:56p
 /* demo */
 .screen{position:relative;margin-top:clamp(28px,5vh,52px);border:1px solid color-mix(in srgb,var(--lava) 55%,var(--divider));box-shadow:0 0 0 1px color-mix(in srgb,var(--lava) 25%,transparent),0 30px 120px color-mix(in srgb,var(--lava) 18%,transparent);background:var(--canvas);aspect-ratio:16/10;overflow:hidden}
 .screen iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+/* Out of view the demo frame is not rendered at all: its match stops and resumes where it was (a same-origin frame is never throttled otherwise). */
+@media (min-width:701px){#screen{content-visibility:auto}}
 .screen.playing .cover{display:none}
 .screen .cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;background:radial-gradient(40rem 26rem at 50% 50%,color-mix(in srgb,var(--lava) 14%,transparent),transparent 70%)}
 .screen .cover .d{font-size:clamp(34px,4vw,60px)}
@@ -377,8 +380,10 @@ footer .fl a{text-decoration:none}
  // Watch-only: inert, so its finale can never take focus or speak while the reader is elsewhere.
  function mount(){if(screen.querySelector('iframe')||innerWidth<=700||reduce)return;var f=document.createElement('iframe');f.title='Royal Battle demo (simulation)';f.tabIndex=-1;f.inert=true;f.setAttribute('aria-hidden','true');f.setAttribute('loading','lazy');f.src='/battle/?model&autoplay';screen.insertBefore(f,cover);fitFrame();f.addEventListener('load',function(){screen.classList.add('playing');});}
  var seen=false;
- if('IntersectionObserver' in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){seen=seen||e.isIntersecting;if(e.isIntersecting)mount();});},{rootMargin:'200px'});so.observe(screen);}
+ if('IntersectionObserver' in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){seen=seen||e.isIntersecting;if(e.isIntersecting)mount();});},{rootMargin:'1200px'});so.observe(screen);}
  addEventListener('resize',function(){fitFrame();if(seen)mount();});
+ // Pulsing buttons pulse only on screen (each pulse repaints its button every frame).
+ if('IntersectionObserver' in window){var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('idle',!e.isIntersecting);});});document.querySelectorAll('.btn-p').forEach(function(b){po.observe(b);});}
  // Reveal on scroll.
  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12}):null;
  document.querySelectorAll('.rv').forEach(function(el){if(io)io.observe(el);else el.classList.add('in');});

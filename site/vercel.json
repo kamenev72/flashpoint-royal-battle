@@ -8,6 +8,7 @@
     { "source": "/profiles/:id", "destination": "/demo/app.html" }
   ],
   "headers": [
-    { "source": "/demo/app.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    { "source": "/demo/app.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/battle/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]
 }

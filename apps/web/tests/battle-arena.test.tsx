@@ -4,7 +4,7 @@ import {createHash, webcrypto} from 'node:crypto';
 import {cleanup, fireEvent, render, screen} from '@testing-library/react';
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {arenaView, BattleApp} from '../src/battle/battle-app';
-import {arenaTitle, createSession, CROWD, ticketsFor} from '../src/battle/arena/arena';
+import {arenaTitle, createSession, CROWD, onlyJoins, rankPlayers, revealCount, ticketsFor} from '../src/battle/arena/arena';
 import {crowdTickets} from '../src/battle/source/model-source';
 import {canAfford, dollars, formatX, matchClockAt, minuteText, multiplierX100, pace, PACE, type PaceInput} from '../src/battle/arena/pace';
 import {MODEL_JOURNAL} from '../src/battle/journals';
@@ -128,6 +128,52 @@ describe('arena session', () => {
     expect(players.filter(p => p.tickets <= 3).length).toBeGreaterThan(CROWD / 2);
   });
 
+  it('the ring draws a batch of joins over several frames, never more than waits, and repaints on a knock-out', async () => {
+    // A batch of 90 newcomers at 60 fps eases in: each frame the share of the waiting dots its time is worth
+    // against 0.3 s, at least one, a handful at most, done in well under a second.
+    let waiting = 90, frames = 0, most = 0;
+    while (waiting > 0) {
+      const n = revealCount(waiting, 1000 / 60);
+      expect(n).toBeGreaterThanOrEqual(1);
+      expect(n).toBeLessThanOrEqual(waiting);
+      most = Math.max(most, n);
+      waiting -= n;
+      frames += 1;
+    }
+    expect(most).toBeLessThanOrEqual(6);
+    expect(frames).toBeGreaterThan(10);
+    expect(frames).toBeLessThan(60);
+    expect(revealCount(0, 16)).toBe(0);
+    expect(revealCount(5, 10_000)).toBe(5);
+    // The model lets the crowd in at whole seconds: those batches are joins only, drawn on top.
+    const s = createSession(createHash('sha256').update(MODEL_JOURNAL.text).digest('hex'), 39);
+    expect((await s.m.actions.join()).ok).toBe(true);
+    const first = s.m.inspect().players;
+    s.clock.virt += 3000;
+    s.m.advance();
+    const later = s.m.inspect().players;
+    expect(later.length).toBeGreaterThan(first.length);
+    const painted = {n: first.length, alive: first.map(p => p.lives > 0)};
+    expect(onlyJoins(painted, later)).toBe(true);
+    // Nothing new, a knock-out among the drawn, or a newcomer already out: the whole crowd is repainted.
+    expect(onlyJoins(painted, first)).toBe(false);
+    expect(onlyJoins(painted, later.map((p, i) => (i === 0 ? {...p, lives: 0} : p)))).toBe(false);
+    expect(onlyJoins(painted, later.map((p, i) => (i === later.length - 1 ? {...p, lives: 0} : p)))).toBe(false);
+  });
+
+  it('the leaderboard keeps the biggest positions on top from kickoff, while every alive ticket is still worth less than it cost', () => {
+    const p = (address: string, tickets: number, lives = 1) => ({address, tickets, lives, picks: []});
+    const players = [p('small', 1), p('whale', 5000), p('mid', 100), p('out-small', 2, 0), p('out-whale', 3000, 0)];
+    const names = (pot: bigint, aliveTickets: number, started: boolean) => rankPlayers(players, pot, aliveTickets, started).map(x => x.address);
+    // Before kickoff every position is worth its refund: the biggest first.
+    expect(names(9_000_000n * 8103n, 8103, false)).toEqual(['whale', 'mid', 'small', 'out-whale', 'out-small']);
+    // Kickoff: the pot holds the $9 seats only (x0.9), every alive PnL is negative. Still the biggest first,
+    // never the $10 tickets with the smallest loss.
+    expect(names(9_000_000n * 5101n, 5101, true)).toEqual(['whale', 'mid', 'small', 'out-small', 'out-whale']);
+    // After knock-outs the multiplier is above x1: the biggest plus first; the out by their PnL, the smallest loss first.
+    expect(names(9_000_000n * 8103n, 5101, true)).toEqual(['whale', 'mid', 'small', 'out-small', 'out-whale']);
+  });
+
   it('a session can join with three tickets', async () => {
     const s = createSession(createHash('sha256').update(MODEL_JOURNAL.text).digest('hex'), 39, 3);
     expect((await s.m.actions.join()).ok).toBe(true);
@@ -168,5 +214,15 @@ describe('arena page', () => {
     expect(screen.getByText('Kickoff in')).toBeTruthy();
     // Before kickoff a ticket is worth its refund: x1.0, never a loss.
     expect(screen.getByText('×1.0')).toBeTruthy();
+    // The board under the questions has the leaderboard and the activity, no profile tab; a row opens the
+    // player's own Profile page with the rank and the calls.
+    expect(screen.getAllByRole('tab').map(t => t.textContent)).toEqual(['Leaderboard', 'Activity']);
+    const row = document.querySelector('.arena-lb li button') as HTMLButtonElement;
+    const name = row.querySelector('.arena-lb-name')!.textContent!;
+    fireEvent.click(row);
+    expect(screen.getByRole('heading', {level: 1}).textContent).toBe(name);
+    expect(screen.getByText(/^Rank #1 of /)).toBeTruthy();
+    expect(screen.getByRole('heading', {name: 'Calls this match'})).toBeTruthy();
+    expect(screen.queryAllByRole('tab')).toHaveLength(0);
   });
 });

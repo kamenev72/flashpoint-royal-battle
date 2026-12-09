@@ -326,14 +326,22 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
   /** The full-time window: closable, never over the Leaderboard or Profile page; the slot keeps its actions. */
   const [finaleOpen, setFinaleOpen] = useState(true);
   const closeFinale = useCallback(() => setFinaleOpen(false), []);
-  /** The page the top bar shows: null is the match; a tab is its own page while the match runs on. */
-  const [page, setPage] = useState<BoardTab | null>(null);
+  /** The page the top bar shows: null is the match; the leaderboard and a profile are pages of their own while the match runs on. */
+  const [page, setPage] = useState<Page | null>(null);
   /** The tab of the board under the questions on the match page, and the player the Profile page shows. */
   const [sideTab, setSideTab] = useState<BoardTab>('board');
   const [who, setWho] = useState<string>(MODEL_PLAYER);
-  const showPage = (t: BoardTab | null) => {
+  const ringShown = useRef(false);
+  const ringOut = useRef(new Map<string, number>());
+  const showPage = (t: Page | null) => {
+    // Back on the match the ring is painted at once: the lobby fill plays only the first time.
+    if (t !== null) ringShown.current = true;
     setPage(t);
     window.scrollTo({top: 0});
+  };
+  const openProfile = (address: string) => {
+    setWho(address);
+    showPage('profile');
   };
   /** Questions the player moved past with Next question (no pick: the majority). */
   const [skipped, setSkipped] = useState<ReadonlySet<number>>(new Set());
@@ -371,11 +379,20 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
 
   paceInput.current = () => pace({kind: ui.kind, focus, boostAnswerable, pickable, waiting, autoplay, holding: performance.now() < holdUntil.current, paused, speed});
 
+  // Autoplay in a frame (the landing's demo): the match stands still while the frame is out of view.
+  const onScreen = useRef(true);
+  useEffect(() => {
+    if (!autoplay || window.parent === window || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([entry]) => { if (entry) onScreen.current = entry.isIntersecting; });
+    io.observe(document.documentElement);
+    return () => io.disconnect();
+  }, [autoplay]);
+
   // The director: advance the MODEL clock every animation frame at the current pace.
   useEffect(() => {
     let raf = 0, last = performance.now(), painted = 0;
     const loop = (t: number) => {
-      const dt = Math.min(100, t - last), rate = paceInput.current();
+      const dt = Math.min(100, t - last), rate = onScreen.current ? paceInput.current() : 0;
       last = t;
       // Paused or settled: no clock, no re-render (a click still re-renders through the stores).
       if (rate > 0) {
@@ -545,8 +562,11 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
         <span><b>{(view?.alive ?? 0).toLocaleString('en-US')}</b> / {(view?.players ?? 0).toLocaleString('en-US')} alive</span>
         <span>Your × <b>{formatX(x100)}</b></span>
       </div>
-      <Board tab={page} setTab={t => setPage(t)} who={who} setWho={setWho} rows={25} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started}
-        applied={applied} titles={titles.current} feed={feed.current} kop={kop}/>
+      {page === 'profile'
+        ? <ProfilePage who={who} onOpen={openProfile} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started} x100={x100}
+            applied={applied} titles={titles.current} kop={kop}/>
+        : <Board tab={page} setTab={t => setPage(t)} onOpen={openProfile} rows={25} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started}
+            feed={feed.current}/>}
       {current?.canPick ? <button type="button" className="arena-live-q" onClick={() => showPage(null)}>
         <span>Live question</span><b>{titleOf(current)}</b><em>Answer now ›</em>
       </button> : null}
@@ -565,7 +585,7 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
       </section>
 
       <section className="arena-ring-wrap" aria-label="Players">
-        <Ring players={players} me={MODEL_PLAYER}/>
+        <Ring players={players} me={MODEL_PLAYER} grow={lobby && !ringShown.current} outAt={ringOut.current}/>
         {revealing.length > 0 ? <Verdict rows={revealing} titleOf={k => titles.current.get(k)} kop={kop} jump={reveal.current.from !== x100 ? [reveal.current.from, x100] : null}/> : null}
         <div className="arena-core">
           <span className="arena-core-label">{me && !out ? 'Your multiplier' : 'Multiplier'}</span>
@@ -589,8 +609,8 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
             : ui.kind === 'live' ? <p className="arena-idle">{ui.focus === 'halftime' ? 'Half time' : 'Next question at the next goal…'}</p>
             : null}
         </div>
-        <Board tab={sideTab} setTab={t => (t === 'profile' ? showPage('profile') : setSideTab(t))} who={who} setWho={setWho} rows={8} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started}
-          applied={applied} titles={titles.current} feed={feed.current} kop={kop}/>
+        <Board tab={sideTab} setTab={setSideTab} onOpen={openProfile} rows={8} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started}
+          feed={feed.current}/>
       </section>
 
     </main>}
@@ -730,7 +750,9 @@ function Timeline({clockS, goals, threads, applied, rounds, chainLive}: Readonly
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const x = (c: number) => (Math.max(0, Math.min(FULL_S, c)) / FULL_S) * W;
+  // Rounded to device pixels: the head moves a fraction of a pixel per render, and an unchanged value is no repaint.
+  const dpr = typeof window === 'undefined' ? 1 : Math.min(2, window.devicePixelRatio || 1);
+  const x = (c: number) => Math.round(((Math.max(0, Math.min(FULL_S, c)) / FULL_S) * W) * dpr) / dpr;
   const open = new Set(rounds.map(r => r.k));
   const done = new Map(applied.map(r => [r.k, r]));
   const lanes: number[] = [];
@@ -741,6 +763,7 @@ function Timeline({clockS, goals, threads, applied, rounds, chainLive}: Readonly
   });
   return <svg ref={ref} className="arena-tl" viewBox={`-12 0 ${W + 24} 92`} role="img" aria-label={`Match clock ${minuteText(clockS)}`}>
     <line className="arena-tl-track" x1={0} x2={W} y1={22} y2={22}/>
+    <line className="arena-tl-glow" x1={0} x2={x(clockS)} y1={22} y2={22}/>
     <line className="arena-tl-done" x1={0} x2={x(clockS)} y1={22} y2={22}/>
     <line className="arena-tl-ht" x1={W / 2} x2={W / 2} y1={10} y2={34}/>
     {placed.map(t => {
@@ -783,15 +806,41 @@ function tokenColor(name: string): string {
   return v || 'currentcolor';
 }
 
+/** How fast newcomers appear: each frame draws the share of the waiting dots its time is worth against this many ms (a batch of 90 eases in over about 0.7 s). */
+const REVEAL_MS = 300;
+
+/** Newcomer dots to draw in a frame of `dtMs`: the share of the `waiting` ones that time is worth, at least one. */
+export function revealCount(waiting: number, dtMs: number): number {
+  if (waiting <= 0) return 0;
+  return Math.min(waiting, Math.max(1, Math.ceil((waiting * Math.min(REVEAL_MS, Math.max(1, dtMs))) / REVEAL_MS)));
+}
+
+/** True when the crowd only gained players, all alive, since the canvas painted `painted`: they go on top. */
+export function onlyJoins(painted: Readonly<{n: number; alive: readonly boolean[]}>, crowd: readonly Pick<RingPlayer, 'lives'>[]): boolean {
+  return crowd.length > painted.n && crowd.every((p, i) => (i < painted.n ? (p.lives > 0) === painted.alive[i] : p.lives > 0));
+}
+
 /**
  * The crowd: every player a dot on a canvas, whales bigger; a knocked-out player flashes and goes dark. Each
  * player keeps a fixed seat (its join order among CROWD seats), so a join only adds a dot. A canvas, not a
- * thousand SVG nodes: a redraw is one pass, cheap enough for every join and knock-out. You sit on top (SVG).
+ * thousand SVG nodes: a redraw is one pass, cheap enough for every join and knock-out. The model lets the crowd
+ * in at whole chain seconds, about 90 at a time; the ring draws the newcomers a few per frame, so it fills
+ * smoothly instead of in jumps, and repaints the whole crowd only when a dot changes (a knock-out) or the size
+ * does. You sit on top (SVG).
  */
-const Ring = memo(function Ring({players, me}: Readonly<{players: readonly RingPlayer[]; me: string}>) {
+type RingProps = Readonly<{
+  players: readonly RingPlayer[]; me: string;
+  /** A blank canvas fills in like a join (the lobby, first time on screen) instead of all at once. */
+  grow: boolean;
+  /** When each player was first drawn out: kept by the run, so coming back to the match never flashes old knock-outs. */
+  outAt: Map<string, number>;
+}>;
+
+const Ring = memo(function Ring({players, me, grow, outAt}: RingProps) {
   const box = useRef<HTMLDivElement | null>(null);
   const canvas = useRef<HTMLCanvasElement | null>(null);
-  const outAt = useRef(new Map<string, number>());
+  /** What the canvas shows: the first `n` crowd dots, each alive or not. */
+  const painted = useRef<{n: number; alive: boolean[]}>({n: 0, alive: []});
   const [size, setSize] = useState(0);
   const [tick, setTick] = useState(0);
   const mine = players.find(p => p.address === me) ?? null;
@@ -815,18 +864,17 @@ const Ring = memo(function Ring({players, me}: Readonly<{players: readonly RingP
     const c = canvas.current, ctx = c?.getContext('2d');
     if (!c || !ctx) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1), px = Math.round(size * dpr);
-    if (c.width !== px) { c.width = px; c.height = px; }
+    // A new backing store (the first paint, a resize) is blank: paint the whole crowd at once, except while the
+    // lobby fills (`grow`), where the first players come in like every later batch.
+    const blank = c.width !== px;
+    if (blank) { c.width = px; c.height = px; painted.current = {n: 0, alive: []}; }
     const k = px / 432;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, px, px);
-    ctx.setTransform(k, 0, 0, k, 216 * k, 216 * k);
     const {text, whale, lava, dark, hit, still} = palette;
+    const crowd = players.filter(p => p.address !== me);
     const now = performance.now();
-    let flashing = false, i = 0;
-    for (const p of players) {
-      if (p.address === me) continue;
+    let flashing = false;
+    const dot = (p: RingPlayer, i: number) => {
       const [x, y] = seatAt(i, CROWD - 1), r = dotR(p.tickets);
-      i += 1;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       if (p.lives > 0) {
@@ -835,21 +883,45 @@ const Ring = memo(function Ring({players, me}: Readonly<{players: readonly RingP
         ctx.fill();
         if (p.tickets >= 1000) { ctx.globalAlpha = 0.55; ctx.strokeStyle = lava; ctx.lineWidth = 2.5; ctx.stroke(); }
       } else {
-        const at = outAt.current.get(p.address) ?? now;
-        if (!outAt.current.has(p.address)) outAt.current.set(p.address, now);
+        const at = outAt.get(p.address) ?? now;
+        if (!outAt.has(p.address)) outAt.set(p.address, now);
         const fresh = !still && now - at < 600;
         flashing ||= fresh;
         ctx.globalAlpha = fresh ? 0.95 : 0.45;
         ctx.fillStyle = fresh ? hit : dark;
         ctx.fill();
       }
+    };
+    if ((!blank || grow) && !still && onlyJoins(painted.current, crowd)) {
+      // Newcomers only: draw a share of the waiting dots each frame on top of what is there.
+      let raf = 0, last = now;
+      const step = (t: number) => {
+        const from = painted.current.n, count = revealCount(crowd.length - from, t - last);
+        if (count === 0) return;
+        last = t;
+        ctx.setTransform(k, 0, 0, k, 216 * k, 216 * k);
+        for (let i = from; i < from + count; i += 1) {
+          dot(crowd[i]!, i);
+          painted.current.alive.push(true);
+        }
+        ctx.globalAlpha = 1;
+        painted.current.n = from + count;
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+      return () => cancelAnimationFrame(raf);
     }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, px, px);
+    ctx.setTransform(k, 0, 0, k, 216 * k, 216 * k);
+    crowd.forEach(dot);
     ctx.globalAlpha = 1;
+    painted.current = {n: crowd.length, alive: crowd.map(p => p.lives > 0)};
     // One more pass when the knock-out flash is over.
     if (!flashing) return;
     const id = setTimeout(() => setTick(t => t + 1), 620);
     return () => clearTimeout(id);
-  }, [players, me, size, tick, palette]);
+  }, [players, me, size, tick, palette, grow, outAt]);
   return <div className="arena-ring" ref={box} aria-hidden="true">
     <canvas ref={canvas}/>
     <svg viewBox="-216 -216 432 432">
@@ -942,38 +1014,58 @@ export function handle(address: string, tickets: number): string {
   return tickets >= 1000 ? `whale.${base}` + (n % 89) : `${base}${n}`;
 }
 
-type BoardTab = 'board' | 'feed' | 'profile';
+/**
+ * What a position is worth if the match ended now, as the engine splits: floor(pot / alive tickets) per surviving
+ * ticket. Before kickoff nothing is at stake: an unstarted battle refunds the ticket in full.
+ */
+function positionValue(p: Pick<RingPlayer, 'tickets' | 'lives'>, pot: bigint, aliveTickets: number, started: boolean): bigint {
+  if (!started) return TICKET_MICRO * BigInt(p.tickets);
+  return p.lives > 0 && aliveTickets > 0 ? (pot / BigInt(aliveTickets)) * BigInt(p.tickets) : 0n;
+}
+
+/**
+ * The leaderboard order: the alive first, by what their position is worth now (the biggest potential plus once the
+ * multiplier is above x1; the biggest positions while every alive ticket is worth less than it cost, from kickoff to
+ * the first knock-outs, never the smallest loss first); then the out, by their PnL. Keys are computed once per player.
+ */
+export function rankPlayers<P extends Pick<RingPlayer, 'tickets' | 'lives'>>(players: readonly P[], pot: bigint, aliveTickets: number, started: boolean): P[] {
+  const keyed = players.map(p => {
+    const value = positionValue(p, pot, aliveTickets, started);
+    return {p, alive: p.lives > 0, key: p.lives > 0 ? value : value - TICKET_MICRO * BigInt(p.tickets)};
+  });
+  keyed.sort((a, b) => {
+    if (a.alive !== b.alive) return a.alive ? -1 : 1;
+    return b.key > a.key ? 1 : b.key < a.key ? -1 : b.p.tickets - a.p.tickets;
+  });
+  return keyed.map(x => x.p);
+}
+
+type BoardTab = 'board' | 'feed';
+/** A page of the top bar besides the match: the leaderboard (with the activity) or a player's profile. */
+type Page = BoardTab | 'profile';
 type BoardProps = Readonly<{
   tab: BoardTab; setTab: (t: BoardTab) => void;
+  /** A leaderboard row opens that player's profile page. */
+  onOpen: (address: string) => void;
   /** Rows of the leaderboard: a few under the questions, more on its own page. */
   rows: number;
-  /** The player the Profile tab shows. */
-  who: string; setWho: (address: string) => void;
   players: readonly RingPlayer[]; me: string; pot: bigint; aliveTickets: number;
   /** Before kickoff a position is worth its refund, the ticket price. */
   started: boolean;
-  applied: readonly AppliedRow[]; titles: ReadonlyMap<number, string>; feed: readonly FeedItem[]; kop: KopState | null;
+  feed: readonly FeedItem[];
 }>;
 
-/** Leaderboard of this battle by position, the activity feed and a player's profile. */
-function Board({tab, setTab, rows: rowCount, who, setWho, players, me, pot, aliveTickets, started, applied, titles, feed, kop}: BoardProps) {
-  // As the engine splits: the prize per surviving ticket, floor(pot / alive tickets), times the tickets.
-  const valueOf = (p: RingPlayer) => (!started ? TICKET_MICRO * BigInt(p.tickets) : p.lives > 0 && aliveTickets > 0 ? (pot / BigInt(aliveTickets)) * BigInt(p.tickets) : 0n);
+/** Leaderboard of this battle by position and the activity feed; a row opens the player's profile page. */
+function Board({tab, setTab, onOpen, rows: rowCount, players, me, pot, aliveTickets, started, feed}: BoardProps) {
+  const valueOf = (p: RingPlayer) => positionValue(p, pot, aliveTickets, started);
   const cost = (p: RingPlayer) => TICKET_MICRO * BigInt(p.tickets);
-  // The alive first, then the best potential result: the PnL if the match ended now.
-  const sorted = useMemo(() => [...players].sort((a, b) => {
-    if ((a.lives > 0) !== (b.lives > 0)) return a.lives > 0 ? -1 : 1;
-    const d = valueOf(b) - cost(b) - (valueOf(a) - cost(a));
-    return d > 0n ? 1 : d < 0n ? -1 : b.tickets - a.tickets;
-  }), [players, pot, aliveTickets, started]);
+  const sorted = useMemo(() => rankPlayers(players, pot, aliveTickets, started), [players, pot, aliveTickets, started]);
   const mine = players.find(p => p.address === me) ?? null;
   const top = sorted.slice(0, rowCount);
   const rows = mine && !top.includes(mine) ? [...top, mine] : top;
-  const open = (address: string) => { setWho(address); setTab('profile'); };
-  const shown = players.find(p => p.address === who) ?? mine;
   return <section className="arena-board" aria-label="Leaderboard and activity">
     <div className="arena-tabs" role="tablist">
-      {([['board', 'Leaderboard'], ['feed', 'Activity'], ['profile', 'Profile']] as const).map(([id, label]) =>
+      {([['board', 'Leaderboard'], ['feed', 'Activity']] as const).map(([id, label]) =>
         <button key={id} type="button" role="tab" aria-selected={tab === id} data-on={tab === id ? 'yes' : 'no'} onClick={() => setTab(id)}>{label}</button>)}
       <span className="arena-tabs-note">Simulated players</span>
     </div>
@@ -981,7 +1073,7 @@ function Board({tab, setTab, rows: rowCount, who, setWho, players, me, pot, aliv
       {rows.map(p => {
         const pnl = valueOf(p) - cost(p), rank = sorted.indexOf(p) + 1;
         return <li key={p.address} data-me={p.address === me ? 'yes' : 'no'} data-alive={p.lives > 0 ? 'yes' : 'no'}>
-          <button type="button" onClick={() => open(p.address)}>
+          <button type="button" onClick={() => onOpen(p.address)}>
             <span className="arena-lb-rank">{rank}</span>
             <span className="arena-lb-name">{handle(p.address, p.tickets)}</span>
             <span className="arena-lb-pos">{dollars(cost(p))}</span>
@@ -994,26 +1086,91 @@ function Board({tab, setTab, rows: rowCount, who, setWho, players, me, pot, aliv
     {tab === 'feed' ? <ul className="arena-feed">
       {feed.length === 0 ? <li data-tone="info">The feed starts at kickoff.</li> : feed.map(item => <li key={item.id} data-tone={item.tone}>{item.text}</li>)}
     </ul> : null}
-    {tab === 'profile' && !shown ? <p className="arena-idle">Pick a player on the leaderboard</p> : null}
-    {tab === 'profile' && shown ? <div className="arena-profile">
-      <div className="arena-profile-head">
-        <b>{handle(shown.address, shown.tickets)}</b>
-        <span data-alive={shown.lives > 0 ? 'yes' : 'no'}>{shown.lives > 0 ? `alive · ${shown.lives} ${shown.lives === 1 ? 'life' : 'lives'}` : 'out'}</span>
-      </div>
-      <dl className="arena-profile-facts">
-        <div><dt>Position</dt><dd>{dollars(cost(shown))} · {shown.tickets.toLocaleString('en-US')} {shown.tickets === 1 ? 'ticket' : 'tickets'}</dd></div>
-        <div><dt>Value now</dt><dd>{dollars(valueOf(shown))}</dd></div>
-        <div><dt>PnL</dt><dd data-sign={valueOf(shown) > cost(shown) ? 'up' : valueOf(shown) < cost(shown) ? 'down' : 'flat'}>{valueOf(shown) > cost(shown) ? '+' : ''}{dollars(valueOf(shown) - cost(shown))}</dd></div>
-        {shown.address === me && kop?.me ? <div><dt>Boost</dt><dd>+{dollars(kop.me.boostMicro)}</dd></div> : null}
-      </dl>
-      <ol className="arena-calls">
-        {applied.map(row => {
-          const pick = shown.picks[row.k] ?? 0;
-          const verdict = row.winner === 0 ? 'void' : pick === 0 ? 'skip' : pick === row.winner ? 'right' : 'wrong';
-          return <li key={row.k} data-verdict={verdict}><span>{titles.get(row.k) ?? row.title}</span><b>{pick > 0 ? row.labels[pick - 1] : 'no pick'}</b></li>;
-        })}
-        {applied.length === 0 ? <li data-verdict="skip"><span>No answered rounds yet</span></li> : null}
-      </ol>
-    </div> : null}
   </section>;
+}
+
+type ProfileProps = Readonly<{
+  /** The player shown; you when unknown. */
+  who: string; onOpen: (address: string) => void;
+  players: readonly RingPlayer[]; me: string; pot: bigint; aliveTickets: number; started: boolean;
+  /** The multiplier of every alive ticket now (x1.0 before kickoff). */
+  x100: bigint | null;
+  applied: readonly AppliedRow[]; titles: ReadonlyMap<number, string>; kop: KopState | null;
+}>;
+
+const RAIL_ROWS = 12;
+
+/**
+ * A player's page, as the profile of the earlier demo: who, the rank in this battle, the position, what it is worth
+ * now and the PnL, every answered call; the leaderboard beside it, where a row opens that player.
+ */
+function ProfilePage({who, onOpen, players, me, pot, aliveTickets, started, x100, applied, titles, kop}: ProfileProps) {
+  const ranked = useMemo(() => rankPlayers(players, pot, aliveTickets, started), [players, pot, aliveTickets, started]);
+  const shown = players.find(p => p.address === who) ?? players.find(p => p.address === me) ?? null;
+  // Opening a player (the row that was clicked is gone with the page it was on): focus moves to the name.
+  const title = useRef<HTMLHeadingElement | null>(null);
+  useEffect(() => title.current?.focus({preventScroll: true}), [shown?.address]);
+  if (!shown) return <p className="arena-idle">The profile shows once you join</p>;
+  const pnlOf = (p: RingPlayer) => positionValue(p, pot, aliveTickets, started) - TICKET_MICRO * BigInt(p.tickets);
+  const value = positionValue(shown, pot, aliveTickets, started), cost = TICKET_MICRO * BigInt(shown.tickets), pnl = value - cost;
+  const sign = (v: bigint) => (v > 0n ? 'up' : v < 0n ? 'down' : 'flat');
+  const isMe = shown.address === me;
+  // No pick follows the majority while the player is in. Once out, a pick is refused: your own rows say so
+  // (wasOut); for another player who is out, a round without a pick may be after the knock-out, so it says nothing.
+  const calls = applied.map(row => {
+    const pick = shown.picks[row.k] ?? 0;
+    const after = isMe ? row.wasOut : shown.lives === 0 && pick === 0;
+    const verdict = row.winner === 0 ? 'void' : pick > 0 ? (pick === row.winner ? 'right' : 'wrong') : after ? (isMe ? 'out' : 'none') : 'skip';
+    return {row, pick, verdict};
+  });
+  const right = calls.filter(c => c.verdict === 'right').length, decided = calls.filter(c => c.verdict === 'right' || c.verdict === 'wrong').length;
+  const meRow = ranked.find(p => p.address === me) ?? null;
+  return <div className="arena-prof">
+    <section className="arena-prof-main" aria-label="Player profile">
+      <header className="arena-prof-head">
+        <Identicon seed={shown.address}/>
+        <div className="arena-prof-who">
+          <h1 ref={title} tabIndex={-1}>{handle(shown.address, shown.tickets)}</h1>
+          <span>Rank #{(ranked.indexOf(shown) + 1).toLocaleString('en-US')} of {players.length.toLocaleString('en-US')} · <em data-alive={shown.lives > 0 ? 'yes' : 'no'}>{shown.lives > 0 ? `alive · ${shown.lives} ${shown.lives === 1 ? 'life' : 'lives'}` : 'out'}</em></span>
+        </div>
+        {!isMe ? <button type="button" className="arena-again" onClick={() => onOpen(me)}>Your profile</button> : null}
+      </header>
+      <div className="arena-prof-pnl" data-sign={sign(pnl)}>
+        <span>PnL if the match ended now</span>
+        <b>{pnl > 0n ? '+' : ''}{dollars(pnl)}</b>
+      </div>
+      <dl className="arena-prof-stats">
+        <div><dt>Position</dt><dd>{dollars(cost)}<small>{shown.tickets.toLocaleString('en-US')} {shown.tickets === 1 ? 'ticket' : 'tickets'}</small></dd></div>
+        <div><dt>Value now</dt><dd>{dollars(value)}<small>{shown.lives > 0 ? formatX(x100) : 'knocked out'}</small></dd></div>
+        <div><dt>Calls</dt><dd>{right} / {decided}<small>right of picked</small></dd></div>
+        {isMe && kop?.me ? <div><dt>Boost</dt><dd>+{dollars(kop.me.boostMicro)}<small>pays only through a win</small></dd></div> : null}
+      </dl>
+      <h2 className="arena-prof-h">Calls this match</h2>
+      <ol className="arena-prof-calls">
+        {calls.length > 0 ? <li className="arena-prof-calls-head" aria-hidden="true"><span>Question</span><b>Call</b><i>Answer</i><em>Result</em></li> : null}
+        {calls.map(({row, pick, verdict}) => <li key={row.k} data-verdict={verdict}>
+          <span>{titles.get(row.k) ?? row.title}</span>
+          <b>{pick > 0 ? row.labels[pick - 1] : 'no pick'}</b>
+          <i>{row.winner > 0 ? row.labels[row.winner - 1] : 'void'}</i>
+          <em>{verdict === 'skip' ? 'majority' : verdict === 'none' ? '—' : verdict}</em>
+        </li>)}
+        {calls.length === 0 ? <li data-verdict="skip"><span>No answered rounds yet</span></li> : null}
+      </ol>
+    </section>
+    <aside className="arena-prof-rail" aria-label="Leaderboard">
+      <h2 className="arena-prof-h">Leaderboard · this battle</h2>
+      {meRow ? <button type="button" className="arena-prof-you" data-on={shown === meRow ? 'yes' : 'no'} aria-current={shown === meRow ? 'true' : undefined} onClick={() => onOpen(me)}>
+        <span>Your rank</span><b>#{(ranked.indexOf(meRow) + 1).toLocaleString('en-US')}</b><em data-sign={sign(pnlOf(meRow))}>{pnlOf(meRow) > 0n ? '+' : ''}{dollars(pnlOf(meRow))}</em>
+      </button> : null}
+      <ol>
+        {ranked.slice(0, RAIL_ROWS).map((p, i) => <li key={p.address}>
+          <button type="button" data-on={p === shown ? 'yes' : 'no'} aria-current={p === shown ? 'true' : undefined} data-alive={p.lives > 0 ? 'yes' : 'no'} onClick={() => onOpen(p.address)}>
+            <span className="arena-lb-rank">{i + 1}</span>
+            <span className="arena-lb-name">{handle(p.address, p.tickets)}</span>
+            <em data-sign={sign(pnlOf(p))}>{pnlOf(p) > 0n ? '+' : ''}{dollars(pnlOf(p))}</em>
+          </button>
+        </li>)}
+      </ol>
+    </aside>
+  </div>;
 }
