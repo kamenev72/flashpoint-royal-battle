@@ -11,7 +11,7 @@ import {MODEL_JOURNAL} from '../journals';
 import {createJournalView, type JournalView} from '../model/journal-view';
 import {derive, eliminationsStore, type AppliedRow, type EliminationsStore, type RoundCard, type UiState} from '../model/screen-state';
 import {REASON} from '../model/rules';
-import {createModelBattle, MODEL_PLAYER, type KopState, type ModelBattle} from '../source/model-source';
+import {createModelBattle, MODEL_PLAYER, type KopState, type ModelBattle, type ModelOptions} from '../source/model-source';
 import {battleCopy} from '../copy';
 import {kopCard} from '../ui/battle-screen';
 import {canAfford, dollars, formatX, HOLD_MS, matchClockAt, minuteText, multiplierX100, pace, PACE} from './pace';
@@ -42,17 +42,24 @@ export type Session = Readonly<{
   eventsClock: readonly number[];
 }>;
 
-type Flash = Readonly<{id: number; tone: 'goal' | 'out' | 'whistle' | 'life'; title: string; sub: string}>;
+type Flash = Readonly<{id: number; tone: 'goal' | 'out' | 'whistle'; title: string; sub: string}>;
+
+/** The arena's MODEL battle: the crowd, the $9 seat of a $10 ticket, the boost fund, the clock it runs on. */
+export function sessionOptions(sha: string, seed: number, tickets: number, clock: {virt: number}): ModelOptions {
+  return {
+    journalText: MODEL_JOURNAL.text, journalSha256: sha, seed, kop: true, entryAmount: SEAT_MICRO,
+    joinLeadS: LOBBY_S, startUnix: START_UNIX, now: () => clock.virt, timers: null, latencyMs: 0, playerTickets: tickets,
+    players: CROWD - 1, crowd: 'whales',
+    // One life for the whole match: the operator removed the second-half bonus life (2026-12-09).
+    bonusLife: false,
+  };
+}
 
 export function createSession(sha: string, seed: number, tickets = 1): Session {
   const parsed = parseJournal(MODEL_JOURNAL.text);
   if (!parsed.ok) throw new Error(`Journal refused: ${parsed.error.message}`);
   const clock = {virt: 0};
-  const m = createModelBattle({
-    journalText: MODEL_JOURNAL.text, journalSha256: sha, seed, kop: true, entryAmount: SEAT_MICRO,
-    joinLeadS: LOBBY_S, startUnix: START_UNIX, now: () => clock.virt, timers: null, latencyMs: 0, playerTickets: tickets,
-    players: CROWD - 1, crowd: 'whales',
-  });
+  const m = createModelBattle(sessionOptions(sha, seed, tickets, clock));
   const journal = createJournalView(parsed.journal, sha, {window_s: 15, delta_s: 55});
   const offsets = schedule(parsed.journal, 0);
   return Object.freeze({
@@ -462,7 +469,7 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay, 
   // Each team in its flag colour (teams.ts): the names, the answer buttons and the goals on the timeline.
   const [teamA, teamB] = teamColors(teams);
   const teamStyle = {'--team-a': teamA, '--team-b': teamB} as React.CSSProperties;
-  const seen = useRef({applied: 0, goals: 0, out: false, half: false, ended: false, lives: 1, flashId: 0, x: null as bigint | null, scored: false});
+  const seen = useRef({applied: 0, goals: 0, out: false, half: false, ended: false, flashId: 0, x: null as bigint | null, scored: false});
   const half = view?.history.some(h => h.kind === 'halftime') ?? false;
   const ended = ui.kind === 'ended' || ui.kind.startsWith('final');
   const lives = me?.lives ?? 1;
@@ -487,8 +494,6 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay, 
     if (out && !s.out) {
       show({tone: 'out', title: 'Knocked out', sub: 'Keep calling for a boost next game'});
       hold(HOLD_MS.out);
-    } else if (lives > s.lives && !out) {
-      show({tone: 'life', title: '+1 life', sub: 'A brave right call in the second half'});
     }
     if (half && !s.half) {
       show({tone: 'whistle', title: 'Half time', sub: `${teams[0]} ${score[0]}–${score[1]} ${teams[1]}`});
@@ -498,7 +503,7 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay, 
       show({tone: 'whistle', title: 'Full time', sub: `${teams[0]} ${score[0]}–${score[1]} ${teams[1]}`});
       hold(HOLD_MS.whistle);
     }
-    Object.assign(s, {applied: applied.length, goals, out, half, ended, lives, x: x100, scored});
+    Object.assign(s, {applied: applied.length, goals, out, half, ended, x: x100, scored});
   });
   // Activity: kickoff, the crowd's split and the biggest calls once a window closes, who each answer knocked out.
   const feed = useRef<FeedItem[]>([]);
@@ -767,8 +772,8 @@ function QuestionCard({card, hint, title, step, boost, oneMore, onPick, next, on
       })}
     </div>
     {!locked && !card.canPick && card.blocked === 'closing' && !boost ? <p className="arena-q-note">Too late · no pick follows the majority</p> : null}
-    {!locked && card.canPick && !boost && oneMore ? <p className="arena-q-more" role="status">One more to answer · skip it and you go with the majority: if the majority is wrong, it costs you a life</p> : null}
-    {!locked && card.canPick && !boost && !oneMore ? <p className="arena-q-note">{step ? `Answer all ${step[1]}: each is its own round and a wrong one costs a life · ` : ''}No pick = you go with the majority</p> : null}
+    {!locked && card.canPick && !boost && oneMore ? <p className="arena-q-more" role="status">One more to answer · skip it and you go with the majority: if the majority is wrong, you are out</p> : null}
+    {!locked && card.canPick && !boost && !oneMore ? <p className="arena-q-note">{step ? `Answer all ${step[1]}: each is its own round and a wrong one knocks you out · ` : ''}No pick = you go with the majority</p> : null}
     {next ? <div className="arena-q-foot"><span>Up next · {next}</span>{onNext ? <button type="button" className="arena-link arena-q-next" onClick={onNext}>Next question ›</button> : null}</div> : null}
   </article>;
 }
@@ -1003,7 +1008,6 @@ const Ring = memo(function Ring({players, me, grow, outAt}: RingProps) {
       <circle className="arena-ring-line arena-ring-inner" r={98}/>
       {mine ? <g className="arena-seat" data-me="yes" data-alive={mine.lives > 0 ? 'yes' : 'no'} transform="translate(0 -194)">
         <circle className="arena-seat-dot" r={7}/>
-        {mine.lives > 1 ? <circle className="arena-seat-life" r={11}/> : null}
         <text className="arena-seat-me" y={-14}>YOU</text>
       </g> : null}
     </svg>
@@ -1406,7 +1410,7 @@ function PlayerView({who, me, onOpen, onBack, players, pot, aliveTickets, starte
         <Avatar name={name} size="xl"/>
         <div className="arena-pv-who">
           <h1 ref={title} tabIndex={-1}>{isMe ? 'You' : name}<small>{isMe ? 'Demo wallet · simulation' : 'Simulated player · simulated history'}</small></h1>
-          <span>{isMe ? 'demo wallet' : shown.address} · {shown.lives > 0 ? <em data-alive="yes">alive in this battle · {shown.lives} {shown.lives === 1 ? 'life' : 'lives'}</em> : <em data-alive="no">out of this battle</em>}</span>
+          <span>{isMe ? 'demo wallet' : shown.address} · {shown.lives > 0 ? <em data-alive="yes">alive in this battle</em> : <em data-alive="no">out of this battle</em>}</span>
         </div>
       </header>
       <div className="arena-pv-profit">

@@ -127,7 +127,12 @@ export class ModelEngine {
   readonly players: MPlayer[] = [];
   private readonly byAddress = new Map<Address, MPlayer>();
 
-  constructor(params: ModelParams, now: number) {
+  /**
+   * `bonusLife`: rule s1_h2, the second-half bonus life, as the deployed program plays it. The operator removed it
+   * from Royal Battle on 2026-12-09: the arena runs without it (one life for the match); the program keeps it until
+   * its redeploy after the Perps results, so the full MODEL screen and the devnet checks keep it too.
+   */
+  constructor(params: ModelParams, now: number, readonly bonusLife = true) {
     if (params.entryAmount <= 0n) refuse('InvalidEntryAmount');
     if (!(params.minPlayers >= MIN_PLAYERS && params.minPlayers <= MAX_PLAYERS)) refuse('InvalidMinPlayers');
     if (params.joinDeadline <= now) refuse('InvalidDeadline');
@@ -318,14 +323,14 @@ export class ModelEngine {
     const w = winner !== 0 && !inFirstWindow ? winner : null;
     const tally = [...r.tally];
     const m = majority(tally, r.outcomes, tieRand);
-    // Rule s1_h2: only a round whose window opened in the second half can give a life.
-    const eligible = r.openHalf === 2 && w !== null && bonusEligible(tally, w);
+    // Rule s1_h2: only a round whose window opened in the second half can give a life (none without bonusLife).
+    const eligible = this.bonusLife && r.openHalf === 2 && w !== null && bonusEligible(tally, w);
 
     // Direct per-player model, as the rules read: players alive now; a skip follows the majority.
     const alive = this.players.filter(p => p.lives > 0);
     const eff = (p: MPlayer) => p.picks[k] || m || 0;
     const counted = w !== null && m !== null && alive.length > 1 && alive.some(p => eff(p) === w);
-    const bonusDirect = counted && r.openHalf === 2 && 3 * tally[w! - 1]! < tally.reduce((x, y) => x + y, 0);
+    const bonusDirect = this.bonusLife && counted && r.openHalf === 2 && 3 * tally[w! - 1]! < tally.reduce((x, y) => x + y, 0);
     let outTickets = 0, outWallets = 0;
     if (counted) {
       for (const p of alive) {
@@ -535,6 +540,8 @@ export type ModelOptions = Readonly<{
   playerTickets?: number;
   /** 'whales': the simulated crowd mixes small players, mid-size and whales (crowdTickets); default 1-3 each. */
   crowd?: 'default' | 'whales';
+  /** Rule s1_h2, the second-half bonus life (ModelEngine.bonusLife); default true, as the deployed program. */
+  bonusLife?: boolean;
   /**
    * Piggy bank -> boost (model/kop.ts, decision 2026-12-07): `entryAmount` is the battle seat and the
    * ticket costs seat / (1 - lam); out players keep answering for points. Off unless set; it never
@@ -685,7 +692,7 @@ export function createModelBattle(options: ModelOptions): ModelBattle {
   const engine = new ModelEngine({
     battleId: 1n, matchId: hexBytes(o.journalSha256), rulesHash: new Uint8Array(32), entryAmount: o.entryAmount,
     minPlayers: o.minPlayers, joinDeadline: kickoff, windowSecs: o.windowS, deltaSecs: o.deltaS,
-  }, startUnix);
+  }, startUnix, o.bonusLife ?? true);
   const derived = deriveBirths(parsed.journal, schedule(parsed.journal, 0), {window_s: o.windowS, delta_s: o.deltaS});
   const rand = prng(o.seed);
   const unit = () => rand() / 2 ** 32;

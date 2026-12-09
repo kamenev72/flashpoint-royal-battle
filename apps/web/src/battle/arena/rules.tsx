@@ -9,7 +9,7 @@ type TourStep = Readonly<{id: 'tickets' | 'call' | 'out' | 'split'; title: strin
 export const TOUR: readonly TourStep[] = Object.freeze([
   {id: 'tickets', title: 'Buy tickets', text: '$10 a ticket: $9 goes into the jackpot, $1 into the boost fund. More tickets, a bigger share.'},
   {id: 'call', title: 'Call every moment', text: 'A question pops up at kickoff and at every goal. Pick before the timer runs out. No pick? You go with the majority.'},
-  {id: 'out', title: 'Wrong call, you are out', text: 'A wrong call costs a life; with none left you are out. Out? Keep calling: right answers build a boost for your next game.'},
+  {id: 'out', title: 'Wrong call, you are out', text: 'One life for the whole match: a wrong call knocks you out. Out? Keep calling: right answers build a boost for your next game.'},
   {id: 'split', title: 'Survivors take the jackpot', text: 'The multiplier grows as others drop out. At full time the jackpot is split between the surviving tickets.'},
 ]);
 
@@ -85,11 +85,15 @@ export function RulesTour({onDone, onClose, doneLabel}: Readonly<{onDone: () => 
   </div>;
 }
 
-/** The rules in full, a paragraph each, as the MODEL battle plays them (model/rules.ts, docs/submission/RULES.md). */
+/**
+ * The rules in full, a paragraph each, as the arena plays them (model/rules.ts): one life, without the second-half
+ * bonus life of s1_h2 (operator 2026-12-09, docs/DECISIONS.md). docs/submission/RULES.md keeps the deployed program's
+ * rules, bonus included, until the operator redeploys it.
+ */
 const RULES: readonly string[] = Object.freeze([
   'This battle is one football match, England v Argentina, played as a scripted replay. A ticket costs $10: $9 goes into the jackpot, $1 into the boost fund.',
   'A question opens at kickoff and at every match moment: who scores next, will a team equalise. Pick within the window (15 seconds on the battle clock; picks close 3 seconds before it ends). No pick means you go with the majority: the answer with the most tickets.',
-  'A wrong call costs a life. You start with one; with none left you are out. In a counted round opened in the second half, if fewer than a third of the round\'s picks (counted in tickets) chose the right answer and you picked it yourself, you earn a second life (never more than two).',
+  'One life for the whole match: a wrong call in a counted round knocks you out.',
   'A round does not count if it is void (answered too early, or its goal is overturned by VAR), nobody picked, nobody alive got it right, or only one player is left. Each counted round takes 2% of the jackpot as a fee.',
   'At full time the jackpot is split equally between the surviving tickets, rounded down. If the battle is cancelled or too few players join, every ticket is refunded in full.',
   'Out? Keep calling. Right answers earn points, more when few got it right. At full time the boost fund is split by points into a boost on your next ticket at this table; it pays only through a win.',

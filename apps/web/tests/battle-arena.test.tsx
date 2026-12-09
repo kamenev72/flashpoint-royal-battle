@@ -4,8 +4,8 @@ import {createHash, webcrypto} from 'node:crypto';
 import {cleanup, fireEvent, render, screen, within} from '@testing-library/react';
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {arenaView, BattleApp} from '../src/battle/battle-app';
-import {arenaTitle, createSession, CROWD, onlyJoins, positionPnl, rankPlayers, revealCount, ticketsFor} from '../src/battle/arena/arena';
-import {crowdTickets} from '../src/battle/source/model-source';
+import {arenaTitle, createSession, CROWD, onlyJoins, positionPnl, rankPlayers, revealCount, sessionOptions, ticketsFor} from '../src/battle/arena/arena';
+import {createModelBattle, crowdTickets} from '../src/battle/source/model-source';
 import {pastBattles, platformHistory, platformRows, roiPercent, roiText} from '../src/battle/arena/platform';
 import {teamColors, TONES} from '../src/battle/arena/teams';
 import {readFileSync} from 'node:fs';
@@ -105,6 +105,45 @@ describe('arena session', () => {
     expect(windows.size).toBeGreaterThan(0);
     // Every window the player could still act on lasted at least 9.5 wall seconds.
     for (const ms of windows.values()) expect(ms).toBeGreaterThanOrEqual(9_500);
+  });
+
+  it('one life for the whole match: the arena gives no second life where the deployed rule (s1_h2) would (operator 2026-12-09)', () => {
+    const sha = createHash('sha256').update(MODEL_JOURNAL.text).digest('hex');
+    // The battle played to the end on its own clock: the crowd picks, the player does not.
+    const play = (m: ReturnType<typeof createModelBattle>, clock: {virt: number}) => {
+      for (let i = 0; i < 3000; i += 1) { clock.virt += 1000; m.advance(); }
+      const state = m.source.getState();
+      if (state.status !== 'ready') throw new Error('no battle');
+      const rounds = state.snapshot.battle.rounds.slice(0, Number(state.snapshot.battle.roundsLen));
+      return {rounds: rounds.length, bonus: rounds.filter(r => r.bonus !== 0).length, twoLives: m.inspect().players.some(p => p.lives > 1)};
+    };
+    // Seed 2: the arena's own crowd under the deployed rule earns bonus lives...
+    const clock = {virt: 0};
+    const deployed = play(createModelBattle({...sessionOptions(sha, 2, 1, clock), bonusLife: true}), clock);
+    expect(deployed.bonus).toBeGreaterThan(0);
+    expect(deployed.twoLives).toBe(true);
+    // ...the arena session on the same seed gives none.
+    const s = createSession(sha, 2);
+    expect(play(s.m, s.clock)).toEqual({rounds: deployed.rounds, bonus: 0, twoLives: false});
+  });
+
+  it('without the bonus life no round gives a second life where the deployed rule (s1_h2) would', async () => {
+    const sha = createHash('sha256').update(MODEL_JOURNAL.text).digest('hex');
+    // A MODEL battle played to the end on its own clock; the crowd picks, nobody local.
+    const bonuses = (seed: number, bonusLife?: boolean) => {
+      const clock = {ms: 0};
+      const m = createModelBattle({journalText: MODEL_JOURNAL.text, journalSha256: sha, seed, timers: null, now: () => clock.ms, startUnix: 1_800_000_000, latencyMs: 0, players: 60, ...(bonusLife === undefined ? {} : {bonusLife})});
+      for (let i = 0; i < 6000; i += 1) { clock.ms += 1000; m.advance(); }
+      const state = m.source.getState();
+      if (state.status !== 'ready') throw new Error('no battle');
+      const b = state.snapshot.battle;
+      return {rounds: b.rounds.slice(0, Number(b.roundsLen)).filter(r => r.bonus !== 0).length, twoLives: m.inspect().players.some(p => p.lives > 1)};
+    };
+    // A crowd where the deployed rule gives a bonus life somewhere...
+    const seed = [...Array(40).keys()].map(i => i + 1).find(x => bonuses(x).rounds > 0);
+    expect(seed).toBeDefined();
+    // ...gives none without it.
+    expect(bonuses(seed!, false)).toEqual({rounds: 0, twoLives: false});
   });
 
   it('autoplay watches faster: about 5 seconds a question, under 75 seconds in all', async () => {

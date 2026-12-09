@@ -3,8 +3,8 @@
 # HEAD at build time, usually a plan-branch commit that is not on main after the squash; dirty when
 # anything the bundle can compile in (apps/web, clients/ts, tools/battle/journals, package-lock.json)
 # was uncommitted.
-commit 110f8cf5250304f9ce88f2b257d05e01a3385aa8
-source apps/web/src/battle cbe375a237cbb23e8862ee0a566184a8451b3cad
+commit e09bfd83609f8734922b1f40c05c75fe6e18f2fc
+source apps/web/src/battle b3e3e04adcd32e1a67b75a213c8ca8b388254419
 source apps/web/src/components 414671b8ae4d791aadf7c67c334a071a06571ad0
 source apps/web/src/styles bd068e36abcea41c4e5e9d32beb98784307d38c0
 source apps/web/src/display 12611866d6c4b0198c00fdbc6eb72fc7483761f4
@@ -17,9 +17,9 @@ source clients/ts/src/config.ts 07f5df9432093d08dfe178cc1fea872f4c98d6b5
 source clients/ts/src/amounts.ts 445f902346eeb635b076b5e778fe651b222c3be9
 source tools/battle/journals 02b00ea832a36ab2dc4167f1b0241ee09e1f0386
 source package-lock.json 03c5bff2b37ef7de6593d29a7b3a964e53e0a343
-4d38d7900861e96f2c4d47098dfc42ebcc536f6757e30e6f8fbea1f16a2578ff  battle/index.html
-0bb6a09cf5fdd05bf7563fe85866c0caec496152d1b5c6b432a5e9ff37c15773  battle/assets/battle-CvaebpF0.js
-fe6f7fed766f24303589df719ff77ac4f262ded76dbea6bc2ec4ee7009ccbd5c  battle/assets/battle-TzhKoNYy.css
+9ca5dcb2aaac983fb31fa8cc9f053b945526ace97f77297905148ad3f83aba37  battle/index.html
+563af581a94e2eae720af5a6af4bad967792e9a3dc004b92705aee0970c65768  battle/assets/battle-DXNao3MY.js
+c132d9b2baa122ef3c72276f9ce24f66cb43e2b1ee5f94e5321d9687e25893a7  battle/assets/battle-Dy_4SnDk.css
 6ad2da3e9eef7bbd2231766fd57d84ecb3014018eca5703d72c4213fcd3dceec  battle/journals/eng-arg.json
 e9100da1ceb9e439d88041e0fde9913e3a0470943f6fc67bd32835694034456c  battle/journals/fp039.json
 890b7e03c902a5ed5336f28599c963550ced0b9605d016b2bc7f6e1b36d1ecd5  battle/journals/fp065-localhost.json
