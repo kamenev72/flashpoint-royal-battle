@@ -222,14 +222,19 @@ describe('platform leaderboard', () => {
   it('this battle counts live: its stake at once, its PnL only once the first question is answered', () => {
     const h = platformHistory(crowd, 'model-player', 39);
     const stakeOf = (p: {tickets: number}) => 10_000_000n * BigInt(p.tickets);
-    const before = platformRows(crowd, h, 'all', {stakeOf, valueOf: null, ended: false}, 'profit');
+    const before = platformRows(crowd, h, 'all', {stakeOf, valueOf: null, ended: false, fixture: 'England v Argentina'}, 'profit');
     const you = before.find(r => r.address === 'model-player')!;
     expect([you.totals.battles, you.totals.volumeMicro, you.totals.profitMicro]).toEqual([1, 50_000_000n, 0n]);
-    const after = platformRows(crowd, h, 'all', {stakeOf, valueOf: p => (p.lives > 0 ? 30_000_000n * BigInt(p.tickets) : 0n), ended: true}, 'profit');
+    const after = platformRows(crowd, h, 'all', {stakeOf, valueOf: p => (p.lives > 0 ? 30_000_000n * BigInt(p.tickets) : 0n), ended: true, fixture: 'England v Argentina'}, 'profit');
     const youAfter = after.find(r => r.address === 'model-player')!;
     expect([youAfter.totals.profitMicro, youAfter.totals.survived, youAfter.totals.bestX100]).toEqual([100_000_000n, 1, 300n]);
+    // Your best battle is this one: entry, payout and the match, for Biggest multiples.
+    expect(youAfter.totals.best).toEqual({x100: 300n, stakeMicro: 50_000_000n, payoutMicro: 150_000_000n, fixture: 'England v Argentina'});
+    // Full time without a counted answer: no value to read, nobody counts as survived.
+    const flat = platformRows(crowd, h, 'all', {stakeOf, valueOf: null, ended: true, fixture: 'England v Argentina'}, 'profit').find(r => r.address === 'model-player')!;
+    expect([flat.totals.survived, flat.totals.bestX100]).toEqual([0, null]);
     // Ranked by profit, or by ROI.
-    for (const [rows, key] of [[after, (r: typeof after[number]) => Number(r.totals.profitMicro)], [platformRows(crowd, h, 'all', {stakeOf, valueOf: null, ended: false}, 'roi'), (r: typeof after[number]) => roiPercent(r.totals) ?? 0]] as const) {
+    for (const [rows, key] of [[after, (r: typeof after[number]) => Number(r.totals.profitMicro)], [platformRows(crowd, h, 'all', {stakeOf, valueOf: null, ended: false, fixture: 'England v Argentina'}, 'roi'), (r: typeof after[number]) => roiPercent(r.totals) ?? 0]] as const) {
       for (let i = 1; i < rows.length; i += 1) expect(key(rows[i - 1]!)).toBeGreaterThanOrEqual(key(rows[i]!));
     }
   });
@@ -331,26 +336,42 @@ describe('arena page', () => {
     expect(document.querySelector('.arena-core')!.textContent).not.toContain('×');
     expect(document.querySelector('.arena-you')!.textContent).toContain('your position · 1 ticket × $10');
     expect([...document.querySelectorAll('.arena-lb-pnl')].every(e => e.textContent === '—')).toBe(true);
-    // The board under the questions has the leaderboard and the activity, no profile tab; a row opens the
-    // player's own Profile page with the rank and the calls.
+    // The board under the questions has the leaderboard and the activity, no profile tab; a row opens that player
+    // inside the Leaderboard page (the Profile page is only yours).
     expect(within(screen.getByRole('region', {name: 'Leaderboard and activity'})).getAllByRole('tab').map(t => t.textContent)).toEqual(['Leaderboard', 'Activity']);
     const row = document.querySelector('.arena-lb li button') as HTMLButtonElement;
     const name = row.querySelector('.arena-lb-name')!.textContent!;
     fireEvent.click(row);
-    expect(screen.getByRole('heading', {level: 1}).textContent).toBe(name);
-    expect(screen.getByText(/^Rank #1 of /)).toBeTruthy();
-    expect(screen.getByRole('heading', {name: 'Calls this match'})).toBeTruthy();
-    expect(screen.queryAllByRole('tab')).toHaveLength(0);
-    // The Leaderboard page is the platform's: periods, profit or ROI, search; no "Full table" anywhere.
-    fireEvent.click(screen.getByRole('button', {name: 'Leaderboard'}));
+    const nav = screen.getByRole('navigation', {name: 'Views'});
+    expect(within(nav).getByRole('button', {name: 'Leaderboard'}).getAttribute('aria-current')).toBe('page');
+    expect(within(nav).getByRole('button', {name: 'Profile'}).getAttribute('aria-current')).toBeNull();
+    expect(screen.getByRole('heading', {level: 1}).textContent).toContain(name);
+    expect(screen.getByText('Simulated player · simulated history')).toBeTruthy();
+    expect(screen.getAllByRole('tab').map(t => t.textContent)).toEqual(['This battle', expect.stringMatching(/^History \d+$/)]);
+    // Back to the leaderboard, built as the earlier demo's: periods, search, rank by; no "Full table" anywhere.
+    fireEvent.click(screen.getByRole('button', {name: '← Leaderboard'}));
     expect(screen.getByRole('heading', {level: 1, name: 'Leaderboard'})).toBeTruthy();
-    expect(within(screen.getByRole('tablist', {name: 'Period'})).getAllByRole('tab').map(t => t.textContent)).toEqual(['Last 7 days', 'All time', 'This battle']);
+    expect(within(screen.getByRole('tablist', {name: 'Period'})).getAllByRole('tab').map(t => t.textContent)).toEqual(['7 days', 'All time', 'This battle']);
     expect(screen.getByRole('searchbox', {name: 'Find a player'})).toBeTruthy();
+    expect(screen.getByRole('list', {name: 'Top three'}).querySelectorAll('li')).toHaveLength(3);
     expect(screen.queryByText('Full table')).toBeNull();
     // Labelled a simulation, and before the first counted answer your only battle shows no profit.
     expect(screen.getByText(/Simulated players · past battles are a simulated history/)).toBeTruthy();
-    expect(document.querySelector('.arena-platform-you em')!.textContent).toBe('—');
-    expect([...document.querySelectorAll('.arena-platform-table tr[data-me="yes"] td[data-sign]')].map(td => td.textContent)).toEqual(['—', '—']);
+    expect(document.querySelector('.arena-lbx-you .arena-lbx-you-v')!.textContent).toBe('—');
+    expect([...document.querySelectorAll('.arena-lbx-table tr[data-me="yes"] td[data-sign]')].map(td => td.textContent)).toEqual(['—', '—']);
+    // Going back from a player returns to the period and search left behind.
+    const periods = () => within(screen.getByRole('tablist', {name: 'Period'}));
+    fireEvent.click(periods().getByRole('tab', {name: '7 days'}));
+    fireEvent.click(document.querySelector('.arena-lbx-table tbody th button') as HTMLButtonElement);
+    fireEvent.click(screen.getByRole('button', {name: '← Leaderboard'}));
+    expect(periods().getByRole('tab', {name: '7 days'}).getAttribute('aria-selected')).toBe('true');
+    // The Profile page is you.
+    fireEvent.click(within(nav).getByRole('button', {name: 'Profile'}));
+    expect(screen.getByRole('heading', {level: 1}).textContent).toContain('You');
+    expect(screen.queryByRole('button', {name: '← Leaderboard'})).toBeNull();
+    // Before the first counted answer your profit and ROI read '—' there too.
+    expect(document.querySelector('.arena-pv-profit b')!.textContent).toMatch(/^—/);
+    expect([...document.querySelectorAll('.arena-prof-stats dd')].find(dd => dd.previousElementSibling?.textContent === 'ROI')!.textContent).toMatch(/^—/);
     // Back on the match: the rules block under the board, as a prediction market writes them.
     fireEvent.click(screen.getByRole('button', {name: 'Match'}));
     const rules = screen.getByRole('region', {name: 'Rules'});

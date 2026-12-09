@@ -7,7 +7,18 @@
 const TICKET_MICRO = 10_000_000n;
 const DAY_S = 86_400;
 
-export type Totals = Readonly<{battles: number; survived: number; volumeMicro: bigint; profitMicro: bigint; bestX100: bigint | null}>;
+/** A player's best single battle: payout ÷ entry, with the entry, the payout and the match. */
+export type Best = Readonly<{x100: bigint; stakeMicro: bigint; payoutMicro: bigint; fixture: string}>;
+export type Totals = Readonly<{battles: number; survived: number; volumeMicro: bigint; profitMicro: bigint; bestX100: bigint | null; best: Best | null}>;
+/** One past battle of a simulated player. */
+export type PastBattle = Readonly<{stakeMicro: bigint; payoutMicro: bigint; ageS: number; fixture: string}>;
+
+/** Matches the simulated history is played on (simulated, like the history itself). */
+const FIXTURES = Object.freeze([
+  'Brazil v France', 'Spain v Germany', 'Italy v Netherlands', 'Portugal v Belgium', 'Croatia v Morocco', 'USA v Mexico',
+  'Japan v South Korea', 'Uruguay v Colombia', 'England v Denmark', 'Argentina v Chile', 'Senegal v Nigeria',
+  'Sweden v Switzerland', 'Poland v Ukraine', 'Canada v Australia', 'Ecuador v Ghana', 'Serbia v Wales',
+]);
 export type PlayerHistory = Readonly<{address: string; allTime: Totals; week: Totals}>;
 export type Period = 'week' | 'all';
 
@@ -29,14 +40,15 @@ function hash(text: string, seed: number): number {
   return h;
 }
 
-const ZERO: Totals = Object.freeze({battles: 0, survived: 0, volumeMicro: 0n, profitMicro: 0n, bestX100: null});
+const ZERO: Totals = Object.freeze({battles: 0, survived: 0, volumeMicro: 0n, profitMicro: 0n, bestX100: null, best: null});
 
-function add(t: Totals, stake: bigint, payout: bigint | null): Totals {
-  const x100 = payout !== null && payout > 0n ? (payout * 100n) / stake : null;
+function add(t: Totals, stake: bigint, payout: bigint, fixture: string): Totals {
+  const x100 = payout > 0n ? (payout * 100n) / stake : null;
+  const better = x100 !== null && (t.bestX100 === null || x100 > t.bestX100);
   return {
-    battles: t.battles + 1, survived: t.survived + (payout !== null && payout > 0n ? 1 : 0),
-    volumeMicro: t.volumeMicro + stake, profitMicro: t.profitMicro + (payout ?? 0n) - stake,
-    bestX100: x100 !== null && (t.bestX100 === null || x100 > t.bestX100) ? x100 : t.bestX100,
+    battles: t.battles + 1, survived: t.survived + (payout > 0n ? 1 : 0),
+    volumeMicro: t.volumeMicro + stake, profitMicro: t.profitMicro + payout - stake,
+    bestX100: better ? x100 : t.bestX100, best: better ? {x100: x100!, stakeMicro: stake, payoutMicro: payout, fixture} : t.best,
   };
 }
 
@@ -47,11 +59,11 @@ function add(t: Totals, stake: bigint, payout: bigint | null): Totals {
  * about 76 cents (survival 3.5 % on average × a mean multiple near ×21.7), a little below what a battle pays out
  * after its boost fund and fees.
  */
-export function pastBattles(address: string, tickets: number, seed: number): readonly Readonly<{stakeMicro: bigint; payoutMicro: bigint; ageS: number}>[] {
+export function pastBattles(address: string, tickets: number, seed: number): readonly PastBattle[] {
   const u = draws(hash(address, seed));
   const count = 2 + Math.floor(u() ** 2 * 61);
   const skill = 0.02 + 0.06 * u() ** 3;
-  const out: {stakeMicro: bigint; payoutMicro: bigint; ageS: number}[] = [];
+  const out: PastBattle[] = [];
   for (let i = 0; i < count; i += 1) {
     // Box-Muller: the position size and the multiple are spread log-normally around their middles.
     const n1 = Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
@@ -61,7 +73,7 @@ export function pastBattles(address: string, tickets: number, seed: number): rea
     const survived = u() < skill;
     const multiple = Math.max(1.05, 17 * Math.exp(0.7 * n2));
     const payout = survived ? (stake * BigInt(Math.round(multiple * 100))) / 100n : 0n;
-    out.push({stakeMicro: stake, payoutMicro: payout, ageS: Math.floor(u() * 60 * DAY_S)});
+    out.push({stakeMicro: stake, payoutMicro: payout, ageS: Math.floor(u() * 60 * DAY_S), fixture: FIXTURES[Math.floor(u() * FIXTURES.length)]!});
   }
   return out;
 }
@@ -73,8 +85,8 @@ export function platformHistory(players: readonly Readonly<{address: string; tic
     let allTime = ZERO, week = ZERO;
     // You have no past battles: the demo wallet is new.
     if (p.address !== me) for (const b of pastBattles(p.address, p.tickets, seed)) {
-      allTime = add(allTime, b.stakeMicro, b.payoutMicro);
-      if (b.ageS < 7 * DAY_S) week = add(week, b.stakeMicro, b.payoutMicro);
+      allTime = add(allTime, b.stakeMicro, b.payoutMicro, b.fixture);
+      if (b.ageS < 7 * DAY_S) week = add(week, b.stakeMicro, b.payoutMicro, b.fixture);
     }
     map.set(p.address, Object.freeze({address: p.address, allTime, week}));
   }
@@ -86,8 +98,10 @@ export type LiveBattle = Readonly<{
   stakeOf: (p: Readonly<{tickets: number}>) => bigint;
   /** The position's value if the match ended now; null until the first counted answer (nothing shown yet). */
   valueOf: ((p: Readonly<{tickets: number; lives: number}>) => bigint) | null;
-  /** Full time: survivors count as survived. */
+  /** Full time: survivors count as survived (with a counted answer, a value to read). */
   ended: boolean;
+  /** The match on screen, for a best battle won in it. */
+  fixture: string;
 }>;
 
 export type PlatformRow = Readonly<{address: string; tickets: number; lives: number; totals: Totals}>;
@@ -102,10 +116,14 @@ export function platformRows(players: readonly Readonly<{address: string; ticket
     const h = history.get(p.address);
     const past = h ? (period === 'all' ? h.allTime : h.week) : ZERO;
     const stake = live.stakeOf(p), value = live.valueOf ? live.valueOf(p) : stake;
+    // Survived and the best multiple count at full time, and only with a counted answer (a value to read).
+    const won = live.ended && live.valueOf !== null && p.lives > 0 && value > 0n;
+    const x100 = won ? (value * 100n) / stake : null;
+    const better = x100 !== null && (past.bestX100 === null || x100 > past.bestX100);
     const totals: Totals = {
-      battles: past.battles + 1, survived: past.survived + (live.ended && p.lives > 0 ? 1 : 0),
+      battles: past.battles + 1, survived: past.survived + (won ? 1 : 0),
       volumeMicro: past.volumeMicro + stake, profitMicro: past.profitMicro + value - stake,
-      bestX100: live.ended && p.lives > 0 && value > 0n && (past.bestX100 === null || (value * 100n) / stake > past.bestX100) ? (value * 100n) / stake : past.bestX100,
+      bestX100: better ? x100 : past.bestX100, best: better ? {x100: x100!, stakeMicro: stake, payoutMicro: value, fixture: live.fixture} : past.best,
     };
     return {address: p.address, tickets: p.tickets, lives: p.lives, totals};
   });
