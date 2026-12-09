@@ -3,10 +3,10 @@
 # HEAD at build time, usually a plan-branch commit that is not on main after the squash; dirty when
 # anything the bundle can compile in (apps/web, clients/ts, tools/battle/journals, package-lock.json)
 # was uncommitted.
-commit cae14ab6afb94a870b051cb6dfb8ef5433711b34
-source apps/web/src/battle fa10f2b12830d9f72c69a43c99471f9157e26afc
+commit 796394357ac0fe162faedea789bbd5a3dd8549be
+source apps/web/src/battle 4b1c12537384226e82a83ec9ba1d0979ee69cb27
 source apps/web/src/components 414671b8ae4d791aadf7c67c334a071a06571ad0
-source apps/web/src/styles c6659d3287dc6df54b43e80de2d205bcb1c1d39e
+source apps/web/src/styles bd068e36abcea41c4e5e9d32beb98784307d38c0
 source apps/web/src/display 12611866d6c4b0198c00fdbc6eb72fc7483761f4
 source apps/web/src/copy.ts ad8661f4e5b0b5db95fcb10eafdccdf96690c16e
 source apps/web/battle.html ebb77c77ec967d7c0e14d0bac1800662b9fe683a
@@ -17,9 +17,9 @@ source clients/ts/src/config.ts 07f5df9432093d08dfe178cc1fea872f4c98d6b5
 source clients/ts/src/amounts.ts 445f902346eeb635b076b5e778fe651b222c3be9
 source tools/battle/journals 02b00ea832a36ab2dc4167f1b0241ee09e1f0386
 source package-lock.json 03c5bff2b37ef7de6593d29a7b3a964e53e0a343
-5280022e1ddd6b9f25e6d2db7926d7286041e9f8df1a2dfb928a18dc02bc5855  battle/index.html
-f3de4a6f5b6ac25f17b6fac29cc776d6133b9caafef70bfc7552ac1eacec693f  battle/assets/battle-B-aAeD6T.js
-b71c37b81983e54449524d05467e47b06a0756c4591ef75839037640524aa893  battle/assets/battle-CNeM0t3s.css
+9a5571c046652d1fec597f26c872096146a23574a9b8fd4f003d2a7c04da55d9  battle/index.html
+b956e808f0aad71e7941db637c15be7df95e8067afd89586cc62b9b11c98a59a  battle/assets/battle-CARFGfSo.js
+448d6f295c1ff3d642e3b60e46aa3c7ed929e91b6acbd8d561d15c983c2a842a  battle/assets/battle-HbQW48qi.css
 6ad2da3e9eef7bbd2231766fd57d84ecb3014018eca5703d72c4213fcd3dceec  battle/journals/eng-arg.json
 e9100da1ceb9e439d88041e0fde9913e3a0470943f6fc67bd32835694034456c  battle/journals/fp039.json
 890b7e03c902a5ed5336f28599c963550ced0b9605d016b2bc7f6e1b36d1ecd5  battle/journals/fp065-localhost.json

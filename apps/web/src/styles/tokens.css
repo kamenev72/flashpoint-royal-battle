@@ -64,6 +64,15 @@
   --ds-outcome-d:#8A9497;     /* нейтральный исход (Abandoned, No goal) · маркер ◆ · dash-dot */
   --ds-outcome-tint:12%;      /* доля цвета исхода в фоне selected-кнопки */
 
+  /* ── Color: teams (флаг сборной; арена Battle, FP-066 шаг 19, решение Романа 2026-12-09) ── */
+  --ds-team-red:#FF4757;      /* Англия, Испания, Португалия, Бельгия… */
+  --ds-team-blue:#5B8DFF;     /* Франция, Италия, США, Япония… */
+  --ds-team-sky:#22D3EE;      /* Аргентина, Уругвай (как outcome-b) */
+  --ds-team-white:#EEF1F2;    /* Германия; запасной цвет многих */
+  --ds-team-yellow:#FFD23F;   /* Бразилия, Колумбия, Швеция… */
+  --ds-team-green:#22C55E;    /* Мексика, Нигерия, Сенегал… */
+  --ds-team-orange:#FF8C1A;   /* Нидерланды */
+
   /* ── Color: data-viz roles ── */
   --ds-viz-grid:#2A3438;
   --ds-viz-axis:#AAB1B2;

@@ -6,6 +6,10 @@ import {afterEach, describe, expect, it, vi} from 'vitest';
 import {arenaView, BattleApp} from '../src/battle/battle-app';
 import {arenaTitle, createSession, CROWD, onlyJoins, positionPnl, rankPlayers, revealCount, ticketsFor} from '../src/battle/arena/arena';
 import {crowdTickets} from '../src/battle/source/model-source';
+import {pastBattles, platformHistory, platformRows, roiPercent} from '../src/battle/arena/platform';
+import {teamColors, TONES} from '../src/battle/arena/teams';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
 import {canAfford, dollars, formatX, matchClockAt, minuteText, multiplierX100, pace, PACE, type PaceInput} from '../src/battle/arena/pace';
 import {MODEL_JOURNAL} from '../src/battle/journals';
 import {derive} from '../src/battle/model/screen-state';
@@ -195,6 +199,71 @@ describe('arena session', () => {
   });
 });
 
+describe('platform leaderboard', () => {
+  const crowd = [{address: 'sim-1', tickets: 1, lives: 1}, {address: 'sim-2', tickets: 3000, lives: 0}, {address: 'sim-3', tickets: 40, lives: 1}, {address: 'model-player', tickets: 5, lives: 1}];
+
+  it('a simulated player\'s past battles are the same on every load, and you have none', () => {
+    expect(pastBattles('sim-2', 3000, 39)).toEqual(pastBattles('sim-2', 3000, 39));
+    expect(pastBattles('sim-2', 3000, 39)).not.toEqual(pastBattles('sim-2', 3000, 40));
+    const h = platformHistory(crowd, 'model-player', 39);
+    expect(h.get('model-player')!.allTime.battles).toBe(0);
+    for (const p of crowd.slice(0, 3)) {
+      const past = pastBattles(p.address, p.tickets, 39), all = h.get(p.address)!.allTime;
+      // Profit is what the battles paid minus what they cost; the week is a part of all time.
+      expect(all.battles).toBe(past.length);
+      expect(all.profitMicro).toBe(past.reduce((a, b) => a + b.payoutMicro - b.stakeMicro, 0n));
+      expect(all.volumeMicro).toBe(past.reduce((a, b) => a + b.stakeMicro, 0n));
+      // The week is the battles under 7 days old.
+      const week = past.filter(b => b.ageS < 7 * 86_400), w = h.get(p.address)!.week;
+      expect([w.battles, w.volumeMicro, w.profitMicro]).toEqual([week.length, week.reduce((a, b) => a + b.stakeMicro, 0n), week.reduce((a, b) => a + b.payoutMicro - b.stakeMicro, 0n)]);
+    }
+  });
+
+  it('this battle counts live: its stake at once, its PnL only once the first question is answered', () => {
+    const h = platformHistory(crowd, 'model-player', 39);
+    const stakeOf = (p: {tickets: number}) => 10_000_000n * BigInt(p.tickets);
+    const before = platformRows(crowd, h, 'all', {stakeOf, valueOf: null, ended: false}, 'profit');
+    const you = before.find(r => r.address === 'model-player')!;
+    expect([you.totals.battles, you.totals.volumeMicro, you.totals.profitMicro]).toEqual([1, 50_000_000n, 0n]);
+    const after = platformRows(crowd, h, 'all', {stakeOf, valueOf: p => (p.lives > 0 ? 30_000_000n * BigInt(p.tickets) : 0n), ended: true}, 'profit');
+    const youAfter = after.find(r => r.address === 'model-player')!;
+    expect([youAfter.totals.profitMicro, youAfter.totals.survived, youAfter.totals.bestX100]).toEqual([100_000_000n, 1, 300n]);
+    // Ranked by profit, or by ROI.
+    for (const [rows, key] of [[after, (r: typeof after[number]) => Number(r.totals.profitMicro)], [platformRows(crowd, h, 'all', {stakeOf, valueOf: null, ended: false}, 'roi'), (r: typeof after[number]) => roiPercent(r.totals) ?? 0]] as const) {
+      for (let i = 1; i < rows.length; i += 1) expect(key(rows[i - 1]!)).toBeGreaterThanOrEqual(key(rows[i]!));
+    }
+  });
+});
+
+describe('team colours', () => {
+  it('each team takes its flag colour, the away team its second one on a clash, unknown teams the outcome colours', () => {
+    expect(teamColors(['England', 'Argentina'])).toEqual(['var(--ds-team-red)', 'var(--ds-team-sky)']);
+    expect(teamColors(['England', 'Spain'])).toEqual(['var(--ds-team-red)', 'var(--ds-team-yellow)']);
+    expect(teamColors(['France', 'Italy'])).toEqual(['var(--ds-team-blue)', 'var(--ds-team-green)']);
+    expect(teamColors(['Home', 'Away'])).toEqual(['var(--ds-outcome-a)', 'var(--ds-outcome-b)']);
+    expect(teamColors([' england ', 'Atlantis'])).toEqual(['var(--ds-team-red)', 'var(--ds-outcome-b)']);
+    // The fallbacks never repeat the other side: sky home against an unknown team, an unknown team against green.
+    expect(teamColors(['Argentina', 'Atlantis'])).toEqual(['var(--ds-team-sky)', 'var(--ds-outcome-a)']);
+    expect(teamColors(['Atlantis', 'Mexico'])).toEqual(['var(--ds-outcome-a)', 'var(--ds-team-red)']);
+  });
+
+  it('every team colour is a DS token that reads on the dark panels, as the outcome colours do', () => {
+    const tokens = readFileSync(resolve(__dirname, '../src/styles/tokens.css'), 'utf8');
+    const hex = (name: string) => tokens.match(new RegExp(`${name}:\\s*#([0-9A-Fa-f]{6})`))?.[1];
+    const rgb = (h: string) => h.match(/../g)!.map(x => parseInt(x, 16));
+    const lum = (c: number[]) => c.map(x => { const v = x / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((v, x, i) => v + x * [0.2126, 0.7152, 0.0722][i]!, 0);
+    const contrast = (a: number[], b: number[]) => { const l = [lum(a), lum(b)].sort((x, y) => y - x); return (l[0]! + 0.05) / (l[1]! + 0.05); };
+    const panel = rgb(hex('--ds-panel')!), canvas = rgb(hex('--ds-canvas')!);
+    for (const tone of TONES) {
+      const h = hex(`--ds-team-${tone}`);
+      expect(h, tone).toBeTruthy();
+      const c = rgb(h!), selected = c.map((v, i) => v * 0.12 + panel[i]! * 0.88);
+      expect(contrast(c, selected), `${tone} on its selected tint`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(c, canvas), `${tone} on the canvas`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
+
 describe('arena page', () => {
   it('?model opens the arena, ?model&table the full MODEL screen', () => {
     expect([arenaView('?model'), arenaView('?model&seed=7'), arenaView('?model&table'), arenaView('?battle=x'), arenaView('')]).toEqual([true, true, false, false, false]);
@@ -272,6 +341,16 @@ describe('arena page', () => {
     expect(screen.getByText(/^Rank #1 of /)).toBeTruthy();
     expect(screen.getByRole('heading', {name: 'Calls this match'})).toBeTruthy();
     expect(screen.queryAllByRole('tab')).toHaveLength(0);
+    // The Leaderboard page is the platform's: periods, profit or ROI, search; no "Full table" anywhere.
+    fireEvent.click(screen.getByRole('button', {name: 'Leaderboard'}));
+    expect(screen.getByRole('heading', {level: 1, name: 'Leaderboard'})).toBeTruthy();
+    expect(within(screen.getByRole('tablist', {name: 'Period'})).getAllByRole('tab').map(t => t.textContent)).toEqual(['Last 7 days', 'All time', 'This battle']);
+    expect(screen.getByRole('searchbox', {name: 'Find a player'})).toBeTruthy();
+    expect(screen.queryByText('Full table')).toBeNull();
+    // Labelled a simulation, and before the first counted answer your only battle shows no profit.
+    expect(screen.getByText(/Simulated players · past battles are a simulated history/)).toBeTruthy();
+    expect(document.querySelector('.arena-platform-you em')!.textContent).toBe('—');
+    expect([...document.querySelectorAll('.arena-platform-table tr[data-me="yes"] td[data-sign]')].map(td => td.textContent)).toEqual(['—', '—']);
     // Back on the match: the rules block under the board, as a prediction market writes them.
     fireEvent.click(screen.getByRole('button', {name: 'Match'}));
     const rules = screen.getByRole('region', {name: 'Rules'});

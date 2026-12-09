@@ -16,6 +16,8 @@ import {battleCopy} from '../copy';
 import {kopCard} from '../ui/battle-screen';
 import {canAfford, dollars, formatX, HOLD_MS, matchClockAt, minuteText, multiplierX100, pace, PACE} from './pace';
 import {RulesBlock, RulesTour} from './rules';
+import {teamColors} from './teams';
+import {platformHistory, platformRows, roiPercent, type LiveBattle, type Period, type PlayerHistory, type Totals} from './platform';
 import './arena.css';
 
 /**
@@ -451,6 +453,9 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay, 
   const applied = view ? view.history.filter((h): h is AppliedRow => h.kind === 'round_applied') : [];
   const score = view?.reveal?.score ?? [0, 0];
   const teams = view?.teams ?? ['Home', 'Away'];
+  // Each team in its flag colour (teams.ts): the names, the answer buttons and the goals on the timeline.
+  const [teamA, teamB] = teamColors(teams);
+  const teamStyle = {'--team-a': teamA, '--team-b': teamB} as React.CSSProperties;
   const seen = useRef({applied: 0, goals: 0, out: false, half: false, ended: false, lives: 1, flashId: 0, x: null as bigint | null, scored: false});
   const half = view?.history.some(h => h.kind === 'halftime') ?? false;
   const ended = ui.kind === 'ended' || ui.kind.startsWith('final');
@@ -554,6 +559,14 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay, 
   const x100 = started ? multiplierX100(pot, aliveTickets, ticketMicro) : 100n;
   // Until the first question is answered (a counted round) nobody is up or down: positions only, no PnL, no multiplier.
   const scored = applied.some(r => r.reason === REASON.counted);
+  // The platform leaderboard: a simulated history of past battles per player (platform.ts), plus this battle live.
+  // Drawn only while the Leaderboard or a profile is open, once per crowd size (the crowd is full after the lobby).
+  const historyRef = useRef<{n: number; map: ReadonlyMap<string, PlayerHistory>}>({n: -1, map: new Map()});
+  if (page !== null && historyRef.current.n !== players.length) historyRef.current = {n: players.length, map: platformHistory(players, MODEL_PLAYER, seed)};
+  const history = historyRef.current.map;
+  const live = useMemo<LiveBattle>(() => ({
+    stakeOf: paidOf, valueOf: scored ? p => positionValue(p, pot, aliveTickets, started) : null, ended,
+  }), [scored, pot, aliveTickets, started, ended]);
   // As the leaderboard and the engine split: floor(pot / alive tickets) per ticket.
   // Until the first answer the block shows the position (what was paid), never the $9-a-ticket share at kickoff.
   const shareMicro = me && !scored ? ticketMicro * BigInt(me.tickets) : me && !out && aliveTickets > 0 ? (pot / BigInt(aliveTickets)) * BigInt(me.tickets) : null;
@@ -592,10 +605,9 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay, 
         <button type="button" aria-current={page === 'board' || page === 'feed' ? 'page' : undefined} data-on={page === 'board' || page === 'feed' ? 'yes' : 'no'} onClick={() => showPage('board')}>Leaderboard</button>
         <button type="button" aria-current={page === 'profile' ? 'page' : undefined} data-on={page === 'profile' ? 'yes' : 'no'} onClick={() => { setWho(MODEL_PLAYER); showPage('profile'); }}>Profile</button>
       </nav>
-      <a className="arena-tool arena-tool-link" href={`?model&table&seed=${seed}`}>Full table</a>
       <WalletChip wallet={wallet}/>
     </TopBar>
-    {page !== null ? <main className="arena-page" id="main-content">
+    {page !== null ? <main className="arena-page" id="main-content" style={teamStyle}>
       <div className="arena-live-strip" role="group" aria-label="Match now">
         <span className="arena-strip-score">{teams[0]} <b>{score[0]}–{score[1]}</b> {teams[1]}</span>
         <span>{ui.kind === 'live' || ended ? (ended ? 'FT' : half && clockS <= 2700 ? 'HT' : minuteText(clockS)) : 'Pre-match'}</span>
@@ -604,17 +616,18 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay, 
         {scored && !out ? <span>Your × <b>{formatX(x100)}</b></span> : null}
       </div>
       {page === 'profile'
-        ? <ProfilePage who={who} onOpen={openProfile} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started} scored={scored} x100={x100}
+        ? <ProfilePage who={who} onOpen={openProfile} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started} scored={scored} x100={x100} history={history} live={live}
             applied={applied} titles={titles.current} kop={kop}/>
-        : <Board tab={page} setTab={t => setPage(t)} onOpen={openProfile} rows={25} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started} scored={scored}
-            feed={feed.current}/>}
+        : <PlatformPage players={players} me={MODEL_PLAYER} history={history} live={live} scored={scored} onOpen={openProfile}
+            battle={<Board tab={page} setTab={t => setPage(t)} onOpen={openProfile} rows={25} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started} scored={scored}
+              feed={feed.current}/>}/>}
       {current?.canPick ? <button type="button" className="arena-live-q" onClick={() => showPage(null)}>
         <span>Live question</span><b>{titleOf(current)}</b><em>Answer now ›</em>
       </button> : null}
       {ui.kind !== 'live' && !ended && ready && !armed ? <button type="button" className="arena-live-q" onClick={() => showPage(null)}>
         <span>Lobby full</span><b>Start match replay</b><em>Go ›</em>
       </button> : null}
-    </main> : <main className="arena-stage" id="main-content">
+    </main> : <main className="arena-stage" id="main-content" style={teamStyle}>
       <section className="arena-match" aria-label="Match">
         <div className="arena-score">
           <span className="arena-team arena-team-a">{teams[0]}</span>
@@ -1147,6 +1160,106 @@ function Board({tab, setTab, onOpen, rows: rowCount, players, me, pot, aliveTick
   </section>;
 }
 
+const signed = (v: bigint) => `${v > 0n ? '+' : ''}${dollars(v)}`;
+const signOf = (v: bigint) => (v > 0n ? 'up' : v < 0n ? 'down' : 'flat');
+const roiText = (t: Totals) => { const r = roiPercent(t); return r === null ? '—' : `${r > 0 ? '+' : ''}${r}%`; };
+
+/** A player's record over every battle (simulated past battles and this one), on the profile page. */
+function AllBattles({totals, isMe, hidden}: Readonly<{totals: Totals; isMe: boolean; hidden: boolean}>) {
+  return <section className="arena-prof-all" aria-label="All battles">
+    <h2 className="arena-prof-h">All battles{isMe ? ' · demo wallet' : ' · simulated history'}</h2>
+    <dl className="arena-prof-stats">
+      <div><dt>Profit</dt><dd data-sign={hidden ? 'flat' : signOf(totals.profitMicro)}>{hidden ? '—' : signed(totals.profitMicro)}<small>{hidden ? 'after the first question' : `ROI ${roiText(totals)}`}</small></dd></div>
+      <div><dt>Battles</dt><dd>{totals.battles.toLocaleString('en-US')}<small>{totals.survived.toLocaleString('en-US')} survived</small></dd></div>
+      <div><dt>Volume</dt><dd>{dollars(totals.volumeMicro)}<small>staked</small></dd></div>
+      <div><dt>Best multiple</dt><dd>{totals.bestX100 === null ? '—' : formatX(totals.bestX100)}<small>payout ÷ entry</small></dd></div>
+    </dl>
+  </section>;
+}
+
+type PlatformProps = Readonly<{
+  players: readonly RingPlayer[]; me: string; history: ReadonlyMap<string, PlayerHistory>; live: LiveBattle;
+  /** This battle has a counted answer: your own profit shows from then on (you have no past battles). */
+  scored: boolean;
+  onOpen: (address: string) => void;
+  /** This battle's own leaderboard and activity, for the "This battle" period. */
+  battle: React.ReactNode;
+}>;
+
+const PERIODS = [['week', 'Last 7 days'], ['all', 'All time'], ['battle', 'This battle']] as const;
+const PLATFORM_ROWS = 50;
+
+/**
+ * The Leaderboard page: the platform's leaderboard, as on the earlier demo (periods, profit or ROI, search, biggest
+ * multiples), over the simulated players' simulated past battles and this battle live; "This battle" shows the
+ * battle on screen alone. A row opens the player's profile.
+ */
+function PlatformPage({players, me, history, live, scored, onOpen, battle}: PlatformProps) {
+  const [period, setPeriod] = useState<Period | 'battle'>('all');
+  const [metric, setMetric] = useState<'profit' | 'roi'>('profit');
+  const [query, setQuery] = useState('');
+  const ranked = useMemo(() => (period === 'battle' ? [] : platformRows(players, history, period, live, metric)), [players, history, period, live, metric]);
+  const needle = query.trim().toLowerCase();
+  const found = needle ? ranked.filter(r => handle(r.address, r.tickets).toLowerCase().includes(needle)) : ranked;
+  const top = found.slice(0, PLATFORM_ROWS);
+  const mine = ranked.find(r => r.address === me) ?? null;
+  const rows = mine && !needle && !top.includes(mine) ? [...top, mine] : top;
+  // The biggest single-battle multiples of the period, this battle's included at full time.
+  const multiples = useMemo(() => ranked
+    .flatMap(r => (r.totals.bestX100 === null ? [] : [{address: r.address, tickets: r.tickets, x: r.totals.bestX100}]))
+    .sort((a, b) => (b.x > a.x ? 1 : b.x < a.x ? -1 : 0)).slice(0, 8), [ranked]);
+  const rankOf = useMemo(() => new Map(ranked.map((r, i) => [r.address, i + 1])), [ranked]);
+  // Before your first counted answer your only battle has no profit to show yet.
+  const money = (r: (typeof ranked)[number], text: string) => (!scored && r.address === me ? '—' : text);
+  return <section className="arena-platform" aria-label="Leaderboard">
+    <header className="arena-platform-head">
+      <h1>Leaderboard</h1>
+      <div className="arena-tabs" role="tablist" aria-label="Period">
+        {PERIODS.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={period === id} data-on={period === id ? 'yes' : 'no'} onClick={() => setPeriod(id)}>{label}</button>)}
+      </div>
+      {period !== 'battle' ? <div className="arena-platform-tools">
+        <div className="arena-seg" role="group" aria-label="Rank by">
+          {(['profit', 'roi'] as const).map(m => <button key={m} type="button" aria-pressed={metric === m} data-on={metric === m ? 'yes' : 'no'} onClick={() => setMetric(m)}>{m === 'profit' ? 'Profit' : 'ROI'}</button>)}
+        </div>
+        <input type="search" className="arena-platform-find" placeholder="Find a player" aria-label="Find a player" value={query} onChange={e => setQuery(e.target.value)}/>
+      </div> : null}
+    </header>
+    <p className="arena-platform-note">Simulated players · past battles are a simulated history · this battle counts live</p>
+    {period === 'battle' ? battle : <div className="arena-platform-grid">
+      <div className="arena-board">
+        {mine ? <button type="button" className="arena-prof-you arena-platform-you" onClick={() => onOpen(me)}>
+          <span>Your rank</span><b>#{(rankOf.get(me) ?? 0).toLocaleString('en-US')}</b><em data-sign={scored ? signOf(mine.totals.profitMicro) : 'flat'}>{money(mine, signed(mine.totals.profitMicro))}</em>
+        </button> : null}
+        <table className="arena-platform-table">
+          <thead><tr><th scope="col">#</th><th scope="col">Player</th>
+            <th scope="col" aria-sort={metric === 'profit' ? 'descending' : undefined}>Profit</th>
+            <th scope="col" aria-sort={metric === 'roi' ? 'descending' : undefined}>ROI</th>
+            <th scope="col" className="arena-platform-hide">Battles</th><th scope="col" className="arena-platform-hide">Survived</th><th scope="col" className="arena-platform-hide">Volume</th></tr></thead>
+          <tbody>
+            {rows.map(r => <tr key={r.address} data-me={r.address === me ? 'yes' : 'no'}>
+              <td className="arena-lb-rank">{rankOf.get(r.address)}</td>
+              <th scope="row"><button type="button" className="arena-platform-who" onClick={() => onOpen(r.address)}>{handle(r.address, r.tickets)}</button></th>
+              <td data-sign={money(r, signOf(r.totals.profitMicro))}>{money(r, signed(r.totals.profitMicro))}</td>
+              <td data-sign={money(r, signOf(r.totals.profitMicro))}>{money(r, roiText(r.totals))}</td>
+              <td className="arena-platform-hide">{r.totals.battles.toLocaleString('en-US')}</td>
+              <td className="arena-platform-hide">{r.totals.survived.toLocaleString('en-US')}</td>
+              <td className="arena-platform-hide">{dollars(r.totals.volumeMicro)}</td>
+            </tr>)}
+          </tbody>
+        </table>
+        {rows.length === 0 ? <p className="arena-idle">No player matches “{query.trim()}”</p> : null}
+      </div>
+      <aside className="arena-platform-side" aria-label="Biggest multiples">
+        <h2 className="arena-prof-h">Biggest multiples</h2>
+        <p className="arena-platform-note">Payout ÷ entry, one battle</p>
+        <ol>{multiples.map(m => <li key={m.address}><button type="button" onClick={() => onOpen(m.address)}>
+          <span className="arena-lb-name">{handle(m.address, m.tickets)}</span><b>{formatX(m.x)}</b>
+        </button></li>)}</ol>
+      </aside>
+    </div>}
+  </section>;
+}
+
 type ProfileProps = Readonly<{
   /** The player shown; you when unknown. */
   who: string; onOpen: (address: string) => void;
@@ -1155,6 +1268,8 @@ type ProfileProps = Readonly<{
   scored: boolean;
   /** The multiplier of every alive ticket now. */
   x100: bigint | null;
+  /** The platform history (simulated past battles) and this battle live: the player's all-battles record. */
+  history: ReadonlyMap<string, PlayerHistory>; live: LiveBattle;
   applied: readonly AppliedRow[]; titles: ReadonlyMap<number, string>; kop: KopState | null;
 }>;
 
@@ -1164,7 +1279,7 @@ const RAIL_ROWS = 12;
  * A player's page, as the profile of the earlier demo: who, the rank in this battle, the position, what it is worth
  * now and the PnL, every answered call; the leaderboard beside it, where a row opens that player.
  */
-function ProfilePage({who, onOpen, players, me, pot, aliveTickets, started, scored, x100, applied, titles, kop}: ProfileProps) {
+function ProfilePage({who, onOpen, players, me, pot, aliveTickets, started, scored, x100, applied, titles, kop, history, live}: ProfileProps) {
   const ranked = useMemo(() => rankPlayers(players, pot, aliveTickets, started), [players, pot, aliveTickets, started]);
   const shown = players.find(p => p.address === who) ?? players.find(p => p.address === me) ?? null;
   // Opening a player (the row that was clicked is gone with the page it was on): focus moves to the name.
@@ -1205,6 +1320,7 @@ function ProfilePage({who, onOpen, players, me, pot, aliveTickets, started, scor
         <div><dt>Calls</dt><dd>{right} / {decided}<small>right of picked</small></dd></div>
         {isMe && kop?.me ? <div><dt>Boost</dt><dd>+{dollars(kop.me.boostMicro)}<small>pays only through a win</small></dd></div> : null}
       </dl>
+      <AllBattles totals={platformRows([shown], history, 'all', live, 'profit')[0]!.totals} isMe={isMe} hidden={isMe && !scored}/>
       <h2 className="arena-prof-h">Calls this match</h2>
       <ol className="arena-prof-calls">
         {calls.length > 0 ? <li className="arena-prof-calls-head" aria-hidden="true"><span>Question</span><b>Call</b><i>Answer</i><em>Result</em></li> : null}

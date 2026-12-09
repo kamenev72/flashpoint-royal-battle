@@ -19,7 +19,6 @@
 .arena-top-tools {margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;align-items:center;min-width:0;}
 .arena-tool {background:none;border:1px solid var(--ds-control-border);padding:7px 12px;font:600 12px/1 var(--ds-font-mono)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--ds-text-2)!important;text-decoration:none;}
 .arena-tool:hover {color:var(--ds-text)!important;border-color:var(--ds-text-2);}
-.arena-tool-link {border-color:transparent;}
 .arena-nav {display:flex;gap:2px;margin-right:6px;}
 .arena-nav button {background:none;border:0;border-bottom:2px solid transparent;padding:8px 10px;font:600 .75rem/1 var(--ds-font-mono)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--ds-text-2)!important;}
 .arena-nav button[data-on="yes"] {color:var(--ds-text)!important;border-bottom-color:var(--ds-lava);}
@@ -27,6 +26,38 @@
 .arena-page .arena-board {min-height:60vh;align-content:start;}
 .arena-page .arena-lb, .arena-page .arena-feed {max-height:none;}
 .arena-page .arena-lb li button {padding:12px 18px;font-size:1rem;}
+/* The platform leaderboard page: periods, profit or ROI, search, a table and the biggest multiples beside it. */
+.arena-platform {display:grid;gap:14px;}
+.arena-platform-head {display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;}
+.arena-platform-head h1 {margin:0;font:italic 800 2.5rem/1 var(--ds-font-display);text-transform:uppercase;}
+.arena-platform-head .arena-tabs {border-bottom:0;padding:0;}
+.arena-platform-tools {display:flex;flex-wrap:wrap;gap:10px;margin-left:auto;}
+.arena-seg {display:inline-flex;border:1px solid var(--ds-control-border);}
+.arena-seg button {padding:8px 14px;background:none;border:0;font:600 .75rem/1 var(--ds-font-mono)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-2)!important;}
+.arena-seg button[data-on="yes"] {background:var(--ds-raised);color:var(--ds-text)!important;}
+.arena .arena-platform-find {min-width:0;width:13rem;padding:8px 12px;background:var(--ds-panel);border:1px solid var(--ds-control-border);color:var(--ds-text);font-size:.875rem;}
+.arena-platform-note {margin:0;font:600 .6875rem/1.3 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-warning);}
+.arena-platform-grid {display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start;}
+.arena-platform-you {margin:12px 12px 0;}
+.arena-platform-grid > .arena-board {overflow-x:auto;}
+.arena-platform-table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+.arena-platform-table th, .arena-platform-table td {padding:8px 14px;border-bottom:1px solid var(--ds-divider);text-align:right;font-size:.875rem;white-space:nowrap;}
+.arena-platform-table thead th {font:600 .625rem/1 var(--ds-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-text-2);}
+.arena-platform-table th:nth-child(1), .arena-platform-table td:nth-child(1), .arena-platform-table th:nth-child(2) {text-align:left;}
+.arena-platform-table tbody th {font-weight:600;}
+.arena-platform-table tr[data-me="yes"] {background:color-mix(in srgb,var(--ds-lava) 12%,transparent);}
+.arena-platform-who {padding:0;background:none;border:0;font-weight:600;color:var(--ds-text);text-align:left;}
+.arena-platform-who:hover {text-decoration:underline;}
+.arena-platform-side {display:grid;gap:8px;align-content:start;padding:16px;position:sticky;top:76px;border:1px solid var(--ds-divider);background:color-mix(in srgb,var(--ds-panel) 92%,transparent);}
+/* The global button:hover (app.css) would grey these text buttons. */
+.arena .arena-platform-who:hover:not(:disabled), .arena .arena-platform-side li button:hover:not(:disabled) {background:var(--ds-raised);border-color:var(--ds-divider);}
+.arena .arena-seg button:hover:not(:disabled) {background:var(--ds-raised);}
+.arena .arena-prof-you:hover:not(:disabled) {background:color-mix(in srgb,var(--ds-lava) 18%,transparent);border-color:var(--ds-lava);}
+.arena-platform-side ol {list-style:none;margin:0;padding:0;}
+.arena-platform-side li button {display:flex;justify-content:space-between;gap:10px;width:100%;padding:8px 4px;background:none;border:0;border-bottom:1px solid var(--ds-divider);text-align:left;font-size:.875rem;}
+.arena-platform-side li b {font:italic 800 1.125rem/1 var(--ds-font-display);color:var(--ds-lava);}
+.arena-prof-all {display:grid;gap:12px;}
+
 /* A player's profile page: the player, the PnL, the facts and the calls; the leaderboard beside it. */
 .arena-prof {display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start;}
 .arena-prof-main {display:grid;gap:20px;padding:24px;border:1px solid var(--ds-divider);background:color-mix(in srgb,var(--ds-panel) 92%,transparent);min-width:0;}
@@ -179,8 +210,8 @@
 .arena-match {grid-area:match;display:grid;justify-items:center;gap:2px;}
 .arena-score {display:flex;align-items:center;gap:clamp(14px,2.5vw,32px);}
 .arena-team {font:italic 800 clamp(22px,2.6vw,36px)/1 var(--ds-font-display);text-transform:uppercase;min-width:7ch;}
-.arena-team-a {text-align:right;color:var(--ds-outcome-a);}
-.arena-team-b {color:var(--ds-outcome-b);}
+.arena-team-a {text-align:right;color:var(--team-a,var(--ds-outcome-a));}
+.arena-team-b {color:var(--team-b,var(--ds-outcome-b));}
 .arena-goals {font:italic 800 clamp(48px,6vw,84px)/.9 var(--ds-font-display);color:var(--ds-lava);text-shadow:0 0 32px color-mix(in srgb,var(--ds-lava) 45%,transparent);animation:arena-pop .5s ease-out;font-variant-numeric:tabular-nums;}
 .arena-goals i {font-style:normal;margin:0 .12em;color:var(--ds-text-3);}
 .arena-minute {margin:0;font:600 14px/1 var(--ds-font-mono);letter-spacing:.14em;color:var(--ds-text-2);text-transform:uppercase;}
@@ -195,8 +226,8 @@
 .arena-tl-head[data-live="yes"] {animation:arena-glow 1.2s ease-in-out infinite;}
 @keyframes arena-glow {50% {opacity:.65}}
 .arena-tl-goal circle {fill:var(--ds-text);stroke:var(--ds-canvas);stroke-width:2;}
-.arena-tl-goal[data-team="1"] circle {fill:var(--ds-outcome-a);}
-.arena-tl-goal[data-team="2"] circle {fill:var(--ds-outcome-b);}
+.arena-tl-goal[data-team="1"] circle {fill:var(--team-a,var(--ds-outcome-a));}
+.arena-tl-goal[data-team="2"] circle {fill:var(--team-b,var(--ds-outcome-b));}
 .arena-tl-goal text {fill:var(--ds-text-2);font:600 11px var(--ds-font-mono);text-anchor:middle;}
 .arena-tl-thread path {fill:none;stroke-width:3;stroke:var(--ds-text-3);vector-effect:non-scaling-stroke;}
 .arena-tl-thread[data-verdict="live"] path {stroke:var(--ds-lava);stroke-dasharray:6 4;}
@@ -296,15 +327,15 @@
 .arena-q[data-locked="yes"] .arena-q-timer i {background:var(--ds-control-border);}
 .arena-q-opts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
 .arena-q-opts[data-n="2"] {grid-template-columns:repeat(2,minmax(0,1fr));}
-.arena-q-opts button {--c:var(--ds-text-2);position:relative;display:grid;gap:2px;justify-items:center;padding:14px 8px;background:var(--ds-raised);border:2px solid color-mix(in srgb,var(--c) 55%,transparent);
+.arena-q-opts button {--c:var(--ds-text-2);position:relative;display:grid;gap:2px;justify-items:center;padding:14px 8px;background:var(--ds-raised);border:2px solid color-mix(in srgb,var(--c) 75%,transparent);
   font:italic 800 22px/1 var(--ds-font-display)!important;text-transform:uppercase;color:var(--ds-text)!important;transition:transform .12s, background .2s, border-color .2s;}
 .arena-q-opts button:not(:disabled):hover {transform:translateY(-2px);background:color-mix(in srgb,var(--c) 18%,var(--ds-raised));border-color:var(--c);}
 .arena-q-opts button:not(:disabled):active {transform:scale(.97);}
 .arena-q-opts button[data-mine="yes"] {background:color-mix(in srgb,var(--c) 30%,var(--ds-raised));border-color:var(--c);box-shadow:0 0 24px color-mix(in srgb,var(--c) 40%,transparent);}
 .arena-q-opts button:disabled[data-mine="no"] {opacity:.45;}
 .arena-q-opts button[data-hint="yes"]::after {content:"";position:absolute;top:6px;right:7px;width:5px;height:5px;border-radius:50%;background:var(--c);opacity:.75;box-shadow:0 0 6px var(--c);}
-.arena-q-opts button small {font:600 10px/1 var(--ds-font-mono);letter-spacing:.14em;color:var(--c);}
-.arena [data-tone="a"] {--c:var(--ds-outcome-a);} .arena [data-tone="b"] {--c:var(--ds-outcome-b);} .arena [data-tone="c"] {--c:var(--ds-outcome-c);}
+.arena-q-opts button small {font:600 10px/1 var(--ds-font-mono);letter-spacing:.14em;color:var(--ds-text);}
+.arena [data-tone="a"] {--c:var(--team-a,var(--ds-outcome-a));} .arena [data-tone="b"] {--c:var(--team-b,var(--ds-outcome-b));} .arena [data-tone="c"] {--c:var(--ds-outcome-c);}
 .arena [data-tone="d"] {--c:var(--ds-outcome-d);} .arena [data-tone="yes"] {--c:var(--ds-outcome-yes);} .arena [data-tone="no"] {--c:var(--ds-outcome-no);}
 .arena-link {background:none;border:0;padding:0;color:var(--ds-lava)!important;font-family:inherit;font-size:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
 .arena-q-next {justify-self:end;font:600 12px/1 var(--ds-font-mono)!important;letter-spacing:.08em;text-transform:uppercase;}
@@ -428,6 +459,8 @@
   .arena-steps {grid-template-columns:repeat(2,minmax(0,1fr));}
   .arena-brand b {display:none;}
   .arena-prof {grid-template-columns:minmax(0,1fr);}
+  .arena-platform-grid {grid-template-columns:minmax(0,1fr);}
+  .arena-platform-side {position:static;}
   .arena-prof-rail {position:static;}
 }
 @media (max-width:480px) {
@@ -442,6 +475,13 @@
   .arena-q-opts button {font-size:1.125rem!important;padding:14px 4px;}
   .arena-team {min-width:0;}
   .arena-prof-main {padding:16px;}
+  .arena-platform-hide {display:none;}
+  .arena-live-q {left:16px;right:16px;transform:none;max-width:none;flex-wrap:wrap;gap:4px 12px;padding:10px 14px;animation:none;}
+  .arena-live-q b {flex-basis:100%;order:2;font-size:1rem;}
+  .arena-platform-head h1 {font-size:1.75rem;}
+  .arena-platform-tools {margin-left:0;width:100%;}
+  .arena .arena-platform-find {flex:1;width:auto;}
+  .arena-platform-table th, .arena-platform-table td {padding:9px 8px;}
   .arena-rules-meta {grid-template-columns:minmax(0,1fr);}
   .arena-tour-copy h2 {font-size:1.5rem;}
   .arena-prof-who h1 {font-size:1.75rem;}
