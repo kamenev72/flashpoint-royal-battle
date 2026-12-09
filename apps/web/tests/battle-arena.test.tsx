@@ -6,7 +6,7 @@ import {afterEach, describe, expect, it, vi} from 'vitest';
 import {arenaView, BattleApp} from '../src/battle/battle-app';
 import {arenaTitle, createSession, CROWD, onlyJoins, positionPnl, rankPlayers, revealCount, ticketsFor} from '../src/battle/arena/arena';
 import {crowdTickets} from '../src/battle/source/model-source';
-import {pastBattles, platformHistory, platformRows, roiPercent} from '../src/battle/arena/platform';
+import {pastBattles, platformHistory, platformRows, roiPercent, roiText} from '../src/battle/arena/platform';
 import {teamColors, TONES} from '../src/battle/arena/teams';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -219,6 +219,13 @@ describe('platform leaderboard', () => {
     }
   });
 
+  it('ROI reads as on the earlier demo: a percent up to +100% and for losses, the multiple above', () => {
+    const t = (profit: bigint, volume: bigint) => ({battles: 1, survived: 0, volumeMicro: volume, profitMicro: profit, bestX100: null, best: null});
+    expect([roiText(t(96n, 100n)), roiText(t(-12n, 100n)), roiText(t(512n, 100n)), roiText(t(1150n, 100n)), roiText(t(0n, 100n)), roiText(t(0n, 0n))])
+      .toEqual(['+96%', '\u221212%', '×6.12', '×12.5', '0%', '—']);
+    expect(roiText(t(100n, 100n))).toBe('+100%');
+  });
+
   it('this battle counts live: its stake at once, its PnL only once the first question is answered', () => {
     const h = platformHistory(crowd, 'model-player', 39);
     const stakeOf = (p: {tickets: number}) => 10_000_000n * BigInt(p.tickets);
@@ -365,6 +372,7 @@ describe('arena page', () => {
     fireEvent.click(document.querySelector('.arena-lbx-table tbody th button') as HTMLButtonElement);
     fireEvent.click(screen.getByRole('button', {name: '← Leaderboard'}));
     expect(periods().getByRole('tab', {name: '7 days'}).getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(screen.getByRole('heading', {level: 1, name: 'Leaderboard'}));
     // The Profile page is you.
     fireEvent.click(within(nav).getByRole('button', {name: 'Profile'}));
     expect(screen.getByRole('heading', {level: 1}).textContent).toContain('You');

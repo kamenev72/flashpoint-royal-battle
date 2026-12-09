@@ -135,6 +135,31 @@ export function platformRows(players: readonly Readonly<{address: string; ticket
   return rows;
 }
 
+/**
+ * ROI as the earlier demo's leaderboard writes it (social/leaderboard-view.tsx modelRoi, operator 2026-10-14): up to
+ * +100 % and for every loss a percent ("+96%", "−12%"), above +100 % the multiple of what was staked ("×6.12" below
+ * ×10, "×12.5" from ×10). Exact bigint, half-up; "—" without volume.
+ */
+export function roiText(t: Totals): string {
+  const num = t.profitMicro, den = t.volumeMicro;
+  if (den <= 0n) return '—';
+  const round = (value: bigint, scale: bigint) => {
+    const n = value * scale, q = n / den, r = n % den;
+    return (r < 0n ? -r : r) * 2n >= den ? q + (n < 0n ? -1n : 1n) : q;
+  };
+  const dec = (value: bigint, places: number) => {
+    const s = (value < 0n ? -value : value).toString().padStart(places + 1, '0');
+    return places ? `${s.slice(0, -places)}.${s.slice(-places)}` : s;
+  };
+  if (num > den) {
+    const two = round(num + den, 100n);
+    return two < 1000n ? `×${dec(two, 2)}` : `×${dec(round(num + den, 10n), 1)}`;
+  }
+  const tenths = round(num, 1000n);
+  if (tenths === 0n) return '0%';
+  return `${tenths < 0n ? '\u2212' : '+'}${dec(tenths, 1).replace(/\.0$/, '')}%`;
+}
+
 /** ROI in whole percent, rounded toward zero; null without volume. */
 export function roiPercent(t: Totals): number | null {
   return t.volumeMicro > 0n ? Number((t.profitMicro * 100n) / t.volumeMicro) : null;
