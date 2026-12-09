@@ -16,9 +16,15 @@ function collectErrors(page: Page): string[] {
   return errors;
 }
 
-/** Play → demo wallet popup (Next, Connect) → 1 ticket → Confirm → Start match replay, on Playwright's clock. */
-async function enter(page: Page): Promise<void> {
+/** Play → the rules (four steps) → demo wallet popup (Next, Connect) → 1 ticket → Confirm → Start match replay, on Playwright's clock. */
+async function enter(page: Page, onTour?: () => Promise<void>): Promise<void> {
   await page.getByRole('button', {name: /Play/}).click();
+  const tour = page.getByRole('dialog', {name: 'How Royal Battle works'});
+  await expect(tour).toBeVisible();
+  await onTour?.();
+  for (let i = 0; i < 3; i += 1) await tour.getByRole('button', {name: 'Next'}).click();
+  await tour.getByRole('button', {name: 'Play', exact: true}).click();
+  await expect(tour).toHaveCount(0);
   await expect(page.getByRole('dialog', {name: 'Connect a wallet'})).toBeVisible();
   await page.getByRole('button', {name: 'Next'}).click();
   await page.getByRole('button', {name: 'Connect'}).click();
@@ -52,6 +58,11 @@ test('Play, wallet, tickets, approve and Start match replay run the scripted mat
   for (let i = 0; i < 40 && !(await question.isVisible()); i += 1) await page.clock.runFor(500);
   await expect(question).toBeVisible();
   await expect(question.getByRole('button')).toHaveCount(3);
+  // Kickoff, nothing answered yet: positions only, on what was paid ($10 for the one ticket); no multiplier, no PnL.
+  await expect(page.locator('.arena-you')).toContainText('$10.00');
+  await expect(page.locator('.arena-you')).toContainText('your position · 1 ticket × $10');
+  expect(await page.locator('.arena-core').textContent()).not.toContain('×');
+  expect(new Set(await page.locator('.arena-lb-pnl').allTextContents())).toEqual(new Set(['—']));
   // Pick, then let the match run to full time.
   await question.getByRole('button').first().click();
   // Answered: the slot shows the call locked in, not the card again.
@@ -98,7 +109,8 @@ test('the arena fits a 320 px phone without horizontal scroll', async ({page}) =
   await page.goto('/battle.html?model');
   await expect(page.getByRole('button', {name: /Play/})).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
-  await enter(page);
+  // The rules walkthrough fits the phone too.
+  await enter(page, async () => expect(await noSideScroll(page)).toBe(true));
   await page.clock.runFor(8_000);
   expect(await noSideScroll(page)).toBe(true);
   // The top bar wraps instead of clipping: the wallet chip stays on screen.

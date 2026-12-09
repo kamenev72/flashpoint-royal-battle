@@ -110,6 +110,10 @@ try {
   check(await page.getByText('SIMULATION', {exact: true}).isVisible(), 'SIMULATION label on /battle/?model');
   if (shots) await page.screenshot({path: join(shots, 'battle-arena-start.png')});
   await play.click();
+  const tour = page.getByRole('dialog', {name: 'How Royal Battle works'});
+  await tour.waitFor({timeout: 10_000});
+  check(true, 'the first Play opens the rules walkthrough');
+  await tour.getByRole('button', {name: 'Skip'}).click();
   await page.getByRole('button', {name: 'Next'}).click();
   await page.getByRole('button', {name: 'Connect'}).click();
   await page.getByRole('button', {name: /Join the battle/}).click({timeout: 10_000});

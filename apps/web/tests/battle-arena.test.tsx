@@ -1,10 +1,10 @@
 // FP-066 step 8: the MODEL arena (src/battle/arena): its pace, its numbers, and one whole scripted
 // match driven the way the arena drives it (virtual clock, pace() per frame) from Play to full time.
 import {createHash, webcrypto} from 'node:crypto';
-import {cleanup, fireEvent, render, screen} from '@testing-library/react';
+import {cleanup, fireEvent, render, screen, within} from '@testing-library/react';
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {arenaView, BattleApp} from '../src/battle/battle-app';
-import {arenaTitle, createSession, CROWD, onlyJoins, rankPlayers, revealCount, ticketsFor} from '../src/battle/arena/arena';
+import {arenaTitle, createSession, CROWD, onlyJoins, positionPnl, rankPlayers, revealCount, ticketsFor} from '../src/battle/arena/arena';
 import {crowdTickets} from '../src/battle/source/model-source';
 import {canAfford, dollars, formatX, matchClockAt, minuteText, multiplierX100, pace, PACE, type PaceInput} from '../src/battle/arena/pace';
 import {MODEL_JOURNAL} from '../src/battle/journals';
@@ -44,7 +44,7 @@ describe('arena numbers', () => {
     expect(multiplierX100(315_000_000n, 35, 9_000_000n)).toBe(100n);
     expect(multiplierX100(308_700_000n, 7, 9_000_000n)).toBe(490n);
     expect(multiplierX100(290_545_971n, 2, 9_000_000n)).toBe(1614n);
-    // After kickoff the multiplier is on the $10 ticket: the $9 seats over $10 tickets start at x0.9.
+    // On the $10 ticket the $9 seats start at x0.9: the arena shows no multiplier until the first answer.
     expect(multiplierX100(35n * 9_000_000n, 35, 10_000_000n)).toBe(90n);
     expect([multiplierX100(0n, 3, 9_000_000n), multiplierX100(100n, 0, 9_000_000n), multiplierX100(100n, 1, 0n)]).toEqual([null, null, null]);
     expect([formatX(100n), formatX(490n), formatX(1614n), formatX(null)]).toEqual(['×1.0', '×4.9', '×16', '×—']);
@@ -161,15 +161,27 @@ describe('arena session', () => {
     expect(onlyJoins(painted, later.map((p, i) => (i === later.length - 1 ? {...p, lives: 0} : p)))).toBe(false);
   });
 
-  it('the leaderboard keeps the biggest positions on top from kickoff, while every alive ticket is still worth less than it cost', () => {
+  it('PnL counts what the player paid, $10 a ticket; the page shows it only after the first answer', () => {
+    const p = (tickets: number, lives = 1) => ({tickets, lives});
+    // Before kickoff a position is worth its full refund.
+    expect(positionPnl(p(3), 9_000_000n * 10n, 10, false)).toBe(0n);
+    // Kickoff: the pot holds the $9 seats, the boost-fund dollar is not in it (hidden until the first answer).
+    expect(positionPnl(p(2), 9_000_000n * 5101n, 5101, true)).toBe(-2_000_000n);
+    // An out position loses all it paid; after knock-outs the survivors are up on what they paid.
+    expect(positionPnl(p(3, 0), 9_000_000n * 5101n, 5100, true)).toBe(-30_000_000n);
+    expect(positionPnl(p(100), 9_000_000n * 8103n, 5101, true)).toBe((9_000_000n * 8103n / 5101n) * 100n - 1_000_000_000n);
+  });
+
+  it('the leaderboard keeps the biggest positions on top from kickoff', () => {
     const p = (address: string, tickets: number, lives = 1) => ({address, tickets, lives, picks: []});
     const players = [p('small', 1), p('whale', 5000), p('mid', 100), p('out-small', 2, 0), p('out-whale', 3000, 0)];
     const names = (pot: bigint, aliveTickets: number, started: boolean) => rankPlayers(players, pot, aliveTickets, started).map(x => x.address);
     // Before kickoff every position is worth its refund: the biggest first.
     expect(names(9_000_000n * 8103n, 8103, false)).toEqual(['whale', 'mid', 'small', 'out-whale', 'out-small']);
-    // Kickoff: the pot holds the $9 seats only (x0.9), every alive PnL is negative. Still the biggest first,
-    // never the $10 tickets with the smallest loss.
+    // Kickoff: every alive ticket is worth $9 of the $10 it cost, every alive PnL is negative. Still the biggest
+    // first, never the $10 tickets with the smallest loss; a pot below that (fees) keeps the same order.
     expect(names(9_000_000n * 5101n, 5101, true)).toEqual(['whale', 'mid', 'small', 'out-small', 'out-whale']);
+    expect(names(8_800_000n * 5101n, 5101, true)).toEqual(['whale', 'mid', 'small', 'out-small', 'out-whale']);
     // After knock-outs the multiplier is above x1: the biggest plus first; the out by their PnL, the smallest loss first.
     expect(names(9_000_000n * 8103n, 5101, true)).toEqual(['whale', 'mid', 'small', 'out-small', 'out-whale']);
   });
@@ -190,6 +202,27 @@ describe('arena page', () => {
     expect(['kop=0', 'scenario=cancel', 'scenario=watch', 'speed=4', 'latency=6'].map(f => arenaView(`?model&${f}`))).toEqual([false, false, false, false, false]);
   });
 
+  it('the Rules button opens the walkthrough; Escape closes only it and gives focus back; Play then goes straight to the wallet', async () => {
+    vi.stubGlobal('crypto', webcrypto);
+    render(<BattleApp search="?model"/>);
+    const play = await screen.findByRole('button', {name: /Play/});
+    await vi.waitFor(() => expect((play as HTMLButtonElement).disabled).toBe(false));
+    const rules = screen.getByRole('button', {name: 'Rules'});
+    rules.focus();
+    fireEvent.click(rules);
+    expect(screen.getByRole('dialog', {name: 'How Royal Battle works'})).toBeTruthy();
+    for (let i = 0; i < 3; i += 1) fireEvent.click(screen.getByRole('button', {name: 'Next'}));
+    // From the Rules button the last step closes; it never starts the wallet.
+    expect(screen.getByRole('button', {name: 'Close'})).toBeTruthy();
+    fireEvent.keyDown(window, {key: 'Escape'});
+    expect(screen.queryByRole('dialog', {name: 'How Royal Battle works'})).toBeNull();
+    expect(screen.queryByRole('dialog', {name: 'Connect a wallet'})).toBeNull();
+    await vi.waitFor(() => expect(document.activeElement).toBe(rules));
+    // Seen once: Play goes on to the wallet.
+    fireEvent.click(screen.getByRole('button', {name: /Play/}));
+    expect(screen.getByRole('dialog', {name: 'Connect a wallet'})).toBeTruthy();
+  });
+
   it('Play → demo wallet popup (account, permissions) → tickets → confirm, then the lobby; all a simulation', async () => {
     vi.stubGlobal('crypto', webcrypto);
     render(<BattleApp search="?model"/>);
@@ -198,6 +231,15 @@ describe('arena page', () => {
     const play = await screen.findByRole('button', {name: /Play/});
     await vi.waitFor(() => expect((play as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(play);
+    // The first Play walks through the rules: four steps, then Play goes on to the wallet.
+    const tour = screen.getByRole('dialog', {name: 'How Royal Battle works'});
+    expect(tour.textContent).toContain('$9 goes into the jackpot, $1 into the boost fund');
+    for (const title of ['Call every moment', 'Wrong call, you are out', 'Survivors take the jackpot']) {
+      fireEvent.click(screen.getByRole('button', {name: 'Next'}));
+      expect(screen.getByRole('heading', {name: title})).toBeTruthy();
+    }
+    fireEvent.click(screen.getByRole('button', {name: 'Play'}));
+    expect(screen.queryByRole('dialog', {name: 'How Royal Battle works'})).toBeNull();
     expect(screen.getByRole('dialog', {name: 'Connect a wallet'})).toBeTruthy();
     expect(screen.getByText('Solana · simulated')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', {name: 'Next'}));
@@ -206,17 +248,23 @@ describe('arena page', () => {
     expect(screen.getByRole('dialog', {name: 'Approve transaction'})).toBeTruthy();
     expect(screen.getByText('Join Royal Battle')).toBeTruthy();
     expect(screen.getByText('$0.00 · simulation')).toBeTruthy();
+    // The wallet shows where the money goes: $9 a ticket into the jackpot, $1 into the boost fund.
+    expect(screen.getByText('Into the jackpot')).toBeTruthy();
+    expect(screen.getByText('Boost fund')).toBeTruthy();
     expect(screen.getByText('Balance after')).toBeTruthy();
     expect(screen.getByText('$24,990.00')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', {name: 'Confirm'}));
     expect(await screen.findByRole('button', {name: /Pause/}, {timeout: 3000})).toBeTruthy();
     expect(screen.getByText(/Demo wallet · \$24,990\.00/)).toBeTruthy();
     expect(screen.getByText('Kickoff in')).toBeTruthy();
-    // Before kickoff a ticket is worth its refund: x1.0, never a loss.
-    expect(screen.getByText('×1.0')).toBeTruthy();
+    // Until the first answer the page shows positions only: no multiplier, no PnL (operator 2026-12-09).
+    expect(screen.getByText('Your position')).toBeTruthy();
+    expect(document.querySelector('.arena-core')!.textContent).not.toContain('×');
+    expect(document.querySelector('.arena-you')!.textContent).toContain('your position · 1 ticket × $10');
+    expect([...document.querySelectorAll('.arena-lb-pnl')].every(e => e.textContent === '—')).toBe(true);
     // The board under the questions has the leaderboard and the activity, no profile tab; a row opens the
     // player's own Profile page with the rank and the calls.
-    expect(screen.getAllByRole('tab').map(t => t.textContent)).toEqual(['Leaderboard', 'Activity']);
+    expect(within(screen.getByRole('region', {name: 'Leaderboard and activity'})).getAllByRole('tab').map(t => t.textContent)).toEqual(['Leaderboard', 'Activity']);
     const row = document.querySelector('.arena-lb li button') as HTMLButtonElement;
     const name = row.querySelector('.arena-lb-name')!.textContent!;
     fireEvent.click(row);
@@ -224,5 +272,11 @@ describe('arena page', () => {
     expect(screen.getByText(/^Rank #1 of /)).toBeTruthy();
     expect(screen.getByRole('heading', {name: 'Calls this match'})).toBeTruthy();
     expect(screen.queryAllByRole('tab')).toHaveLength(0);
+    // Back on the match: the rules block under the board, as a prediction market writes them.
+    fireEvent.click(screen.getByRole('button', {name: 'Match'}));
+    const rules = screen.getByRole('region', {name: 'Rules'});
+    expect(rules.textContent).toContain('No pick means you go with the majority');
+    expect(rules.textContent).toContain('Resolution source');
+    expect(rules.textContent).toContain('MODEL engine in this browser');
   });
 });

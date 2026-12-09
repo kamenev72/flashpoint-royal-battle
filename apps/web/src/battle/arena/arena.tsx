@@ -10,13 +10,20 @@ import {journalSha256, parseJournal, ROUND_KIND, schedule} from '@flashpoint/cli
 import {MODEL_JOURNAL} from '../journals';
 import {createJournalView, type JournalView} from '../model/journal-view';
 import {derive, eliminationsStore, type AppliedRow, type EliminationsStore, type RoundCard, type UiState} from '../model/screen-state';
+import {REASON} from '../model/rules';
 import {createModelBattle, MODEL_PLAYER, type KopState, type ModelBattle} from '../source/model-source';
 import {battleCopy} from '../copy';
 import {kopCard} from '../ui/battle-screen';
 import {canAfford, dollars, formatX, HOLD_MS, matchClockAt, minuteText, multiplierX100, pace, PACE} from './pace';
+import {RulesBlock, RulesTour} from './rules';
 import './arena.css';
 
-/** The battle seat of the MODEL ticket with the piggy bank (battle-app.tsx KOP_SEAT_MICRO). */
+/**
+ * The battle seat of the MODEL ticket with the piggy bank (battle-app.tsx KOP_SEAT_MICRO): what a $10 ticket puts
+ * into the jackpot; the other $1 goes to the boost fund (the piggy bank, model/kop.ts). Positions, the multiplier
+ * and PnL count what the player paid, the whole ticket (operator 2026-12-09); until the first answer the page
+ * shows positions only, so the boost-fund dollar never reads as a loss at kickoff.
+ */
 const SEAT_MICRO = 9_000_000n;
 const START_UNIX = 1_800_000_000;
 const LOBBY_S = 12;
@@ -110,13 +117,34 @@ export function ArenaApp({seed, autoplay}: Readonly<{seed: number; autoplay: boo
     setStep('ticket');
   }, []);
   const paid = useCallback((prize: bigint) => setWallet(w => (w ? {balanceMicro: w.balanceMicro + prize} : w)), []);
+  /** The rules walkthrough: before the first Play of the page ('entry', ends in the wallet) or from the Rules button. */
+  const [tour, setTour] = useState<'entry' | 'view' | null>(null);
+  const toured = useRef(false);
+  const now = useRef({tour, wallet});
+  now.current = {tour, wallet};
+  const play = () => {
+    if (!toured.current) { setTour('entry'); return; }
+    setStep(wallet ? 'ticket' : 'wallet');
+  };
+  const tourDone = useCallback(() => {
+    if (now.current.tour === 'entry') setStep(now.current.wallet ? 'ticket' : 'wallet');
+    toured.current = true;
+    setTour(null);
+  }, []);
+  const rules = useCallback(() => setTour('view'), []);
+  const tourClose = useCallback(() => {
+    toured.current = true;
+    setTour(null);
+  }, []);
 
   return <div className="arena" data-started={playing ? 'yes' : 'no'}>
     {error ? <p className="arena-error" role="alert">{error}</p> : null}
     {!playing
       ? <EntryScreen ready={sha !== null} step={step} setStep={setStep} tickets={tickets} setTickets={setTickets}
-          wallet={wallet} connect={() => setWallet({balanceMicro: WALLET_START_MICRO})} onApprove={approve}/>
-      : live?.run === run ? <ArenaRun key={run} session={live.session} seed={seed} tickets={runTickets} wallet={wallet} onPaid={paid} onRestart={again} autoplay={autoplay}/> : null}
+          wallet={wallet} connect={() => setWallet({balanceMicro: WALLET_START_MICRO})} onApprove={approve} onPlay={play} onRules={rules}/>
+      : live?.run === run ? <ArenaRun key={run} session={live.session} seed={seed} tickets={runTickets} wallet={wallet} onPaid={paid} onRestart={again} autoplay={autoplay}
+          rulesOpen={tour !== null} onRules={rules}/> : null}
+    {tour ? <RulesTour onDone={tourDone} onClose={tourClose} doneLabel={tour === 'entry' ? 'Play' : 'Close'}/> : null}
   </div>;
 }
 
@@ -148,6 +176,8 @@ function TopBar({children}: Readonly<{children?: React.ReactNode}>) {
 type EntryProps = Readonly<{
   ready: boolean; step: Step; setStep: (s: Step) => void; tickets: number; setTickets: (n: number) => void;
   wallet: Wallet | null; connect: () => void; onApprove: (tickets: number) => void;
+  /** Play: the rules walkthrough first time, then the wallet. */
+  onPlay: () => void; onRules: () => void;
 }>;
 
 
@@ -207,6 +237,8 @@ function WalletPopup({mode, busy, cost, tickets, balance, affordable, onCancel, 
         <p className="arena-popup-amount">{dollars(-cost)} <small>test USDC</small></p>
         <dl className="arena-popup-rows">
           <div><dt>Tickets</dt><dd>{tickets.toLocaleString('en-US')} × $10</dd></div>
+          <div><dt>Into the jackpot</dt><dd>{dollars(SEAT_MICRO * BigInt(tickets))}</dd></div>
+          <div><dt>Boost fund</dt><dd>{dollars((TICKET_MICRO - SEAT_MICRO) * BigInt(tickets))}</dd></div>
           <div><dt>Network fee</dt><dd>$0.00 · simulation</dd></div>
           <div><dt>Balance after</dt><dd>{dollars(balance - cost)}</dd></div>
         </dl>
@@ -257,7 +289,8 @@ function AmountInput({tickets, setTickets, balance}: Readonly<{tickets: number; 
 }
 
 /** Play → connect the simulated wallet → type the amount → approve the join in the wallet. */
-function EntryScreen({ready, step, setStep, tickets, setTickets, wallet, connect, onApprove}: EntryProps) {
+function EntryScreen({ready, step, setStep, tickets, setTickets, wallet, connect, onApprove, onPlay, onRules}: EntryProps) {
+  const rulesButton = <button type="button" className="arena-tool" onClick={onRules}>Rules</button>;
   const [busy, setBusy] = useState(false);
   const cost = TICKET_MICRO * BigInt(tickets);
   const balance = wallet?.balanceMicro ?? 0n;
@@ -268,12 +301,12 @@ function EntryScreen({ready, step, setStep, tickets, setTickets, wallet, connect
   };
   if (step === 'ticket' || step === 'confirm') {
     return <>
-      <TopBar><WalletChip wallet={wallet}/></TopBar>
+      <TopBar>{rulesButton}<WalletChip wallet={wallet}/></TopBar>
       <main className="arena-start arena-entry" id="main-content">
         <p className="arena-entry-k">England v Argentina · Royal Battle</p>
         <h1 className="arena-entry-title">Your position</h1>
         <AmountInput tickets={tickets} setTickets={setTickets} balance={balance}/>
-        <p className="arena-entry-note">{balance < TICKET_MICRO ? 'Not enough test USDC.' : tickets < 1 ? 'Enter at least $10: every $10 is a ticket.' : affordable ? 'Every $10 is a ticket. More tickets, a bigger share if you survive; one life for the whole position.' : 'Not enough test USDC.'}
+        <p className="arena-entry-note">{balance < TICKET_MICRO ? 'Not enough test USDC.' : tickets < 1 ? 'Enter at least $10: every $10 is a ticket.' : affordable ? 'Every $10 is a ticket: $9 into the jackpot, $1 into the boost fund. More tickets, a bigger share if you survive; one life for the whole position.' : 'Not enough test USDC.'}
           {balance >= WALLET_START_MICRO ? null : <> <button type="button" className="arena-link" onClick={connect}>Top up the demo wallet to {dollars(WALLET_START_MICRO)}</button></>}</p>
         <button type="button" className="arena-play" onClick={() => setStep('confirm')} disabled={!affordable} data-action-key="join">
           <span>Join the battle · {dollars(cost)}</span><small>{tickets.toLocaleString('en-US')} {tickets === 1 ? 'ticket' : 'tickets'} × $10 · test USDC</small>
@@ -284,7 +317,7 @@ function EntryScreen({ready, step, setStep, tickets, setTickets, wallet, connect
     </>;
   }
   return <>
-    <TopBar/>
+    <TopBar>{rulesButton}</TopBar>
     <main className="arena-start" id="main-content">
       <div className="arena-start-ring" aria-hidden="true">
         {Array.from({length: 24}, (_, i) => <i key={i} style={{'--i': i} as React.CSSProperties}/>)}
@@ -296,7 +329,7 @@ function EntryScreen({ready, step, setStep, tickets, setTickets, wallet, connect
         <li><b>Jackpot</b><span>to the last ones standing</span></li>
         <li><b>Out?</b><span>keep calling for a boost</span></li>
       </ol>
-      <button type="button" className="arena-play" onClick={() => setStep(wallet ? 'ticket' : 'wallet')} disabled={!ready} data-action-key="play">
+      <button type="button" className="arena-play" onClick={onPlay} disabled={!ready} data-action-key="play">
         <span><Icon d={PLAY}/>Play</span><small>$10 ticket · England v Argentina</small>
       </button>
       <p className="arena-fine">Simulation · scripted match · {(CROWD - 1).toLocaleString('en-US')} simulated players and you · test USDC</p>
@@ -313,9 +346,13 @@ const useKop = (m: ModelBattle): KopState | null => {
 const NOOP_SUB = () => () => undefined;
 const NULL_GET = () => null;
 
-type RunProps = Readonly<{session: Session; seed: number; tickets: number; wallet: Wallet | null; onPaid: (prize: bigint) => void; onRestart: () => void; autoplay: boolean}>;
+type RunProps = Readonly<{
+  session: Session; seed: number; tickets: number; wallet: Wallet | null; onPaid: (prize: bigint) => void; onRestart: () => void; autoplay: boolean;
+  /** The rules walkthrough is open: the match waits. */
+  rulesOpen: boolean; onRules: () => void;
+}>;
 
-function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}: RunProps) {
+function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay, rulesOpen, onRules}: RunProps) {
   const {m, journal, eliminations, clock} = session;
   const state = useSyncExternalStore(m.source.subscribe, m.source.getState);
   const ops = useSyncExternalStore(m.actions.subscribe, m.actions.operations);
@@ -377,7 +414,7 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
   const ready = lobby && view !== null && view.joinRemainingMs <= 1500;
   const waiting = ready && !armed;
 
-  paceInput.current = () => pace({kind: ui.kind, focus, boostAnswerable, pickable, waiting, autoplay, holding: performance.now() < holdUntil.current, paused, speed});
+  paceInput.current = () => pace({kind: ui.kind, focus, boostAnswerable, pickable, waiting, autoplay, holding: performance.now() < holdUntil.current, paused: paused || rulesOpen, speed});
 
   // Autoplay in a frame (the landing's demo): the match stands still while the frame is out of view.
   const onScreen = useRef(true);
@@ -414,7 +451,7 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
   const applied = view ? view.history.filter((h): h is AppliedRow => h.kind === 'round_applied') : [];
   const score = view?.reveal?.score ?? [0, 0];
   const teams = view?.teams ?? ['Home', 'Away'];
-  const seen = useRef({applied: 0, goals: 0, out: false, half: false, ended: false, lives: 1, flashId: 0, x: null as bigint | null});
+  const seen = useRef({applied: 0, goals: 0, out: false, half: false, ended: false, lives: 1, flashId: 0, x: null as bigint | null, scored: false});
   const half = view?.history.some(h => h.kind === 'halftime') ?? false;
   const ended = ui.kind === 'ended' || ui.kind.startsWith('final');
   const lives = me?.lives ?? 1;
@@ -428,7 +465,8 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
     };
     const goals = score[0] + score[1];
     if (applied.length > s.applied) {
-      reveal.current = {rows: applied.slice(s.applied), until: t + HOLD_MS.answer + 600, from: s.x};
+      // The first answer has no multiplier before it (the page shows none until then).
+      reveal.current = {rows: applied.slice(s.applied), until: t + HOLD_MS.answer + 600, from: s.scored ? s.x : null};
       hold(HOLD_MS.answer);
     }
     if (goals > s.goals) {
@@ -449,7 +487,7 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
       show({tone: 'whistle', title: 'Full time', sub: `${teams[0]} ${score[0]}–${score[1]} ${teams[1]}`});
       hold(HOLD_MS.whistle);
     }
-    Object.assign(s, {applied: applied.length, goals, out, half, ended, lives, x: x100});
+    Object.assign(s, {applied: applied.length, goals, out, half, ended, lives, x: x100, scored});
   });
   // Activity: kickoff, the crowd's split and the biggest calls once a window closes, who each answer knocked out.
   const feed = useRef<FeedItem[]>([]);
@@ -509,14 +547,16 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
 
   const pot = view?.pot ?? 0n;
   const aliveTickets = view?.aliveTickets ?? 0;
-  // On what the player paid: the ticket (seat + piggy-bank share), not the seat alone.
-  const ticketMicro = kop ? BigInt(kop.ticketMicro) : view?.entryAmount ?? SEAT_MICRO;
-  // Before kickoff nothing is at stake yet: a battle that never starts refunds every ticket in full (seat and
-  // piggy-bank share), so the position is worth what it cost: x1.0, PnL zero.
+  // On what the player paid: the whole ticket (seat + boost-fund share).
+  const ticketMicro = kop ? BigInt(kop.ticketMicro) : TICKET_MICRO;
+  // Before kickoff nothing is at stake yet (a battle that never starts refunds every ticket in full): x1.0, PnL zero.
   const started = view?.started ?? false;
   const x100 = started ? multiplierX100(pot, aliveTickets, ticketMicro) : 100n;
+  // Until the first question is answered (a counted round) nobody is up or down: positions only, no PnL, no multiplier.
+  const scored = applied.some(r => r.reason === REASON.counted);
   // As the leaderboard and the engine split: floor(pot / alive tickets) per ticket.
-  const shareMicro = me && !started ? TICKET_MICRO * BigInt(me.tickets) : me && !out && aliveTickets > 0 ? (pot / BigInt(aliveTickets)) * BigInt(me.tickets) : null;
+  // Until the first answer the block shows the position (what was paid), never the $9-a-ticket share at kickoff.
+  const shareMicro = me && !scored ? ticketMicro * BigInt(me.tickets) : me && !out && aliveTickets > 0 ? (pot / BigInt(aliveTickets)) * BigInt(me.tickets) : null;
   const revealing = performance.now() < reveal.current.until ? reveal.current.rows : [];
   const pick = (k: number, o: number) => {
     if (boostCards) m.kop?.linePick(k, o);
@@ -546,6 +586,7 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
       <button type="button" className="arena-tool" onClick={() => setPaused(p => !p)}>{paused ? <><Icon d={PLAY}/>Resume</> : <><Icon d={PAUSE}/>Pause</>}</button>
       <button type="button" className="arena-tool" onClick={() => setSpeed(s => (s === 1 ? 2 : 1))} aria-label={`Speed ${speed}x`}>{speed}x</button>
       <button type="button" className="arena-tool" onClick={onRestart}><Icon d={RESTART}/>Restart</button>
+      <button type="button" className="arena-tool" onClick={onRules}>Rules</button>
       <nav className="arena-nav" aria-label="Views">
         <button type="button" aria-current={page === null ? 'page' : undefined} data-on={page === null ? 'yes' : 'no'} onClick={() => showPage(null)}>Match</button>
         <button type="button" aria-current={page === 'board' || page === 'feed' ? 'page' : undefined} data-on={page === 'board' || page === 'feed' ? 'yes' : 'no'} onClick={() => showPage('board')}>Leaderboard</button>
@@ -560,12 +601,12 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
         <span>{ui.kind === 'live' || ended ? (ended ? 'FT' : half && clockS <= 2700 ? 'HT' : minuteText(clockS)) : 'Pre-match'}</span>
         <span>Jackpot <b>{dollars(pot)}</b></span>
         <span><b>{(view?.alive ?? 0).toLocaleString('en-US')}</b> / {(view?.players ?? 0).toLocaleString('en-US')} alive</span>
-        <span>Your × <b>{formatX(x100)}</b></span>
+        {scored && !out ? <span>Your × <b>{formatX(x100)}</b></span> : null}
       </div>
       {page === 'profile'
-        ? <ProfilePage who={who} onOpen={openProfile} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started} x100={x100}
+        ? <ProfilePage who={who} onOpen={openProfile} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started} scored={scored} x100={x100}
             applied={applied} titles={titles.current} kop={kop}/>
-        : <Board tab={page} setTab={t => setPage(t)} onOpen={openProfile} rows={25} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started}
+        : <Board tab={page} setTab={t => setPage(t)} onOpen={openProfile} rows={25} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started} scored={scored}
             feed={feed.current}/>}
       {current?.canPick ? <button type="button" className="arena-live-q" onClick={() => showPage(null)}>
         <span>Live question</span><b>{titleOf(current)}</b><em>Answer now ›</em>
@@ -588,8 +629,11 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
         <Ring players={players} me={MODEL_PLAYER} grow={lobby && !ringShown.current} outAt={ringOut.current}/>
         {revealing.length > 0 ? <Verdict rows={revealing} titleOf={k => titles.current.get(k)} kop={kop} jump={reveal.current.from !== x100 ? [reveal.current.from, x100] : null}/> : null}
         <div className="arena-core">
-          <span className="arena-core-label">{me && !out ? 'Your multiplier' : 'Multiplier'}</span>
-          <span className="arena-x" key={String(x100)}>{formatX(x100)}</span>
+          {scored || !me
+            ? <><span className="arena-core-label">{me && !out ? 'Your multiplier' : 'Multiplier'}</span>
+              <span className="arena-x" key={String(x100)}>{scored ? formatX(x100) : '×—'}</span></>
+            : <><span className="arena-core-label">Your position</span>
+              <span className="arena-x arena-x-pos">{dollars(ticketMicro * BigInt(me.tickets))}</span></>}
           <span className="arena-core-label">Jackpot</span>
           <span className="arena-pot">{dollars(pot)}</span>
           <span className="arena-alive"><b>{view?.alive ?? 0}</b> / {view?.players ?? 0} alive</span>
@@ -597,7 +641,7 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
       </section>
 
       <section className="arena-side" aria-label="Your game">
-        <You me={me} lives={lives} shareMicro={shareMicro} kop={kop} out={out} x100={x100}/>
+        <You me={me} lives={lives} shareMicro={shareMicro} kop={kop} out={out} x100={x100} scored={scored}/>
         {/* One slot of a fixed height: the question to answer, or your locked calls, or the wait. */}
         <div className="arena-slot">
           {ui.kind !== 'live' && !ended ? <Lobby ui={ui} speed={speed} tickets={tickets} ready={ready} armed={armed} onStart={() => setArmed(true)}/>
@@ -609,8 +653,9 @@ function ArenaRun({session, seed, tickets, wallet, onPaid, onRestart, autoplay}:
             : ui.kind === 'live' ? <p className="arena-idle">{ui.focus === 'halftime' ? 'Half time' : 'Next question at the next goal…'}</p>
             : null}
         </div>
-        <Board tab={sideTab} setTab={setSideTab} onOpen={openProfile} rows={8} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started}
+        <Board tab={sideTab} setTab={setSideTab} onOpen={openProfile} rows={8} players={players} me={MODEL_PLAYER} pot={pot} aliveTickets={aliveTickets} started={started} scored={scored}
           feed={feed.current}/>
+        <RulesBlock journalSha256={journal.sha256}/>
       </section>
 
     </main>}
@@ -645,7 +690,7 @@ function Lobby({ui, speed, tickets, ready, armed, onStart}: LobbyProps) {
   </div>;
 }
 
-function You({me, lives, shareMicro, kop, out, x100}: Readonly<{me: {tickets: number; maxLives: 1 | 2} | null; lives: number; shareMicro: bigint | null; kop: KopState | null; out: boolean; x100: bigint | null}>) {
+function You({me, lives, shareMicro, kop, out, x100, scored}: Readonly<{me: {tickets: number; maxLives: 1 | 2} | null; lives: number; shareMicro: bigint | null; kop: KopState | null; out: boolean; x100: bigint | null; scored: boolean}>) {
   if (!me) return null;
   if (out) {
     return <div className="arena-you" data-out="yes">
@@ -657,7 +702,7 @@ function You({me, lives, shareMicro, kop, out, x100}: Readonly<{me: {tickets: nu
   return <div className="arena-you">
     <span className="arena-you-k">You · {Array.from({length: me.maxLives}, (_, i) => <i key={i} className="arena-heart" data-on={i < lives ? 'yes' : 'no'}>♥</i>)}</span>
     <span className="arena-you-v">{shareMicro === null ? '—' : dollars(shareMicro)}</span>
-    <span className="arena-you-s">your share if it ended now · {formatX(x100)}</span>
+    <span className="arena-you-s">{scored ? `your share if it ended now · ${formatX(x100)}` : `your position · ${me.tickets.toLocaleString('en-US')} ${me.tickets === 1 ? 'ticket' : 'tickets'} × $10`}</span>
   </div>;
 }
 
@@ -721,10 +766,13 @@ function Verdict({rows, titleOf, kop, jump}: Readonly<{rows: readonly AppliedRow
   });
   const tone = verdicts.some(x => x.v === 'wrong') ? 'wrong' : verdicts.some(x => x.v === 'right') ? 'right' : verdicts.every(x => x.v === 'void') ? 'void' : 'watch';
   const known = rows.every(r => r.knockedOut !== null), out = rows.reduce((a, r) => a + (r.knockedOut ?? 0), 0);
+  // No pick plays the majority's answer: say so, or "Right call" reads as if you had answered.
+  const skipped = verdicts.filter(({row}) => row.myPick === 0 && !row.wasOut && row.myEffective !== null && row.winner > 0);
   return <div className="arena-verdict" data-tone={tone} role="status">
     <b>{tone === 'right' ? 'Right call' : tone === 'wrong' ? 'Wrong call' : tone === 'void' ? 'Round void' : 'Answered'}</b>
     {verdicts.map(({row, v}) => <span key={row.k} data-v={v}>{titleOf(row.k) ?? row.title} <em>{row.winner > 0 ? row.labels[row.winner - 1] ?? '' : 'void'}</em></span>)}
-    <span className="arena-verdict-meta">{!known ? 'knock-outs unknown' : out > 0 ? `−${out.toLocaleString('en-US')} out` : 'no one out'}{jump && tone !== 'wrong' ? ` · ${formatX(jump[0])} → ${formatX(jump[1])}` : ''}</span>
+    {skipped.map(({row, v}) => <span key={`skip${row.k}`} className="arena-verdict-skip">No pick: you went with the majority, {row.labels[row.myEffective! - 1]} · {v === 'right' ? 'it was right, you stay in' : 'it was wrong'}</span>)}
+    <span className="arena-verdict-meta">{!known ? 'knock-outs unknown' : out > 0 ? `−${out.toLocaleString('en-US')} out` : 'no one out'}{jump && tone !== 'wrong' ? (jump[0] === null ? ` · your ${formatX(jump[1])}` : ` · ${formatX(jump[0])} → ${formatX(jump[1])}`) : ''}</span>
   </div>;
 }
 
@@ -1014,13 +1062,21 @@ export function handle(address: string, tickets: number): string {
   return tickets >= 1000 ? `whale.${base}` + (n % 89) : `${base}${n}`;
 }
 
+/** What a position cost: $10 a ticket ($9 into the jackpot, $1 into the boost fund). */
+const paidOf = (p: Pick<RingPlayer, 'tickets'>): bigint => TICKET_MICRO * BigInt(p.tickets);
+
 /**
  * What a position is worth if the match ended now, as the engine splits: floor(pot / alive tickets) per surviving
- * ticket. Before kickoff nothing is at stake: an unstarted battle refunds the ticket in full.
+ * ticket. Before kickoff nothing is at stake yet: an unstarted battle refunds every ticket in full.
  */
 function positionValue(p: Pick<RingPlayer, 'tickets' | 'lives'>, pot: bigint, aliveTickets: number, started: boolean): bigint {
-  if (!started) return TICKET_MICRO * BigInt(p.tickets);
+  if (!started) return paidOf(p);
   return p.lives > 0 && aliveTickets > 0 ? (pot / BigInt(aliveTickets)) * BigInt(p.tickets) : 0n;
+}
+
+/** PnL if the match ended now, on what the player paid ($10 a ticket); an out position loses all of it. */
+export function positionPnl(p: Pick<RingPlayer, 'tickets' | 'lives'>, pot: bigint, aliveTickets: number, started: boolean): bigint {
+  return positionValue(p, pot, aliveTickets, started) - paidOf(p);
 }
 
 /**
@@ -1031,7 +1087,7 @@ function positionValue(p: Pick<RingPlayer, 'tickets' | 'lives'>, pot: bigint, al
 export function rankPlayers<P extends Pick<RingPlayer, 'tickets' | 'lives'>>(players: readonly P[], pot: bigint, aliveTickets: number, started: boolean): P[] {
   const keyed = players.map(p => {
     const value = positionValue(p, pot, aliveTickets, started);
-    return {p, alive: p.lives > 0, key: p.lives > 0 ? value : value - TICKET_MICRO * BigInt(p.tickets)};
+    return {p, alive: p.lives > 0, key: p.lives > 0 ? value : value - paidOf(p)};
   });
   keyed.sort((a, b) => {
     if (a.alive !== b.alive) return a.alive ? -1 : 1;
@@ -1050,15 +1106,17 @@ type BoardProps = Readonly<{
   /** Rows of the leaderboard: a few under the questions, more on its own page. */
   rows: number;
   players: readonly RingPlayer[]; me: string; pot: bigint; aliveTickets: number;
-  /** Before kickoff a position is worth its refund, the ticket price. */
+  /** Before kickoff a position is worth its stake. */
   started: boolean;
+  /** A question has been answered: PnL shows from then on. */
+  scored: boolean;
   feed: readonly FeedItem[];
 }>;
 
 /** Leaderboard of this battle by position and the activity feed; a row opens the player's profile page. */
-function Board({tab, setTab, onOpen, rows: rowCount, players, me, pot, aliveTickets, started, feed}: BoardProps) {
+function Board({tab, setTab, onOpen, rows: rowCount, players, me, pot, aliveTickets, started, scored, feed}: BoardProps) {
   const valueOf = (p: RingPlayer) => positionValue(p, pot, aliveTickets, started);
-  const cost = (p: RingPlayer) => TICKET_MICRO * BigInt(p.tickets);
+  const cost = paidOf;
   const sorted = useMemo(() => rankPlayers(players, pot, aliveTickets, started), [players, pot, aliveTickets, started]);
   const mine = players.find(p => p.address === me) ?? null;
   const top = sorted.slice(0, rowCount);
@@ -1078,7 +1136,7 @@ function Board({tab, setTab, onOpen, rows: rowCount, players, me, pot, aliveTick
             <span className="arena-lb-name">{handle(p.address, p.tickets)}</span>
             <span className="arena-lb-pos">{dollars(cost(p))}</span>
             <span className="arena-lb-state">{p.lives > 0 ? 'alive' : 'out'}</span>
-            <span className="arena-lb-pnl" data-sign={pnl > 0n ? 'up' : pnl < 0n ? 'down' : 'flat'}>{pnl > 0n ? '+' : ''}{dollars(pnl)}</span>
+            <span className="arena-lb-pnl" data-sign={!scored ? 'flat' : pnl > 0n ? 'up' : pnl < 0n ? 'down' : 'flat'}>{!scored ? '—' : `${pnl > 0n ? '+' : ''}${dollars(pnl)}`}</span>
           </button>
         </li>;
       })}
@@ -1093,7 +1151,9 @@ type ProfileProps = Readonly<{
   /** The player shown; you when unknown. */
   who: string; onOpen: (address: string) => void;
   players: readonly RingPlayer[]; me: string; pot: bigint; aliveTickets: number; started: boolean;
-  /** The multiplier of every alive ticket now (x1.0 before kickoff). */
+  /** A question has been answered: PnL, value and the multiplier show from then on. */
+  scored: boolean;
+  /** The multiplier of every alive ticket now. */
   x100: bigint | null;
   applied: readonly AppliedRow[]; titles: ReadonlyMap<number, string>; kop: KopState | null;
 }>;
@@ -1104,15 +1164,15 @@ const RAIL_ROWS = 12;
  * A player's page, as the profile of the earlier demo: who, the rank in this battle, the position, what it is worth
  * now and the PnL, every answered call; the leaderboard beside it, where a row opens that player.
  */
-function ProfilePage({who, onOpen, players, me, pot, aliveTickets, started, x100, applied, titles, kop}: ProfileProps) {
+function ProfilePage({who, onOpen, players, me, pot, aliveTickets, started, scored, x100, applied, titles, kop}: ProfileProps) {
   const ranked = useMemo(() => rankPlayers(players, pot, aliveTickets, started), [players, pot, aliveTickets, started]);
   const shown = players.find(p => p.address === who) ?? players.find(p => p.address === me) ?? null;
   // Opening a player (the row that was clicked is gone with the page it was on): focus moves to the name.
   const title = useRef<HTMLHeadingElement | null>(null);
   useEffect(() => title.current?.focus({preventScroll: true}), [shown?.address]);
   if (!shown) return <p className="arena-idle">The profile shows once you join</p>;
-  const pnlOf = (p: RingPlayer) => positionValue(p, pot, aliveTickets, started) - TICKET_MICRO * BigInt(p.tickets);
-  const value = positionValue(shown, pot, aliveTickets, started), cost = TICKET_MICRO * BigInt(shown.tickets), pnl = value - cost;
+  const pnlOf = (p: RingPlayer) => positionPnl(p, pot, aliveTickets, started);
+  const value = positionValue(shown, pot, aliveTickets, started), cost = paidOf(shown), pnl = value - cost;
   const sign = (v: bigint) => (v > 0n ? 'up' : v < 0n ? 'down' : 'flat');
   const isMe = shown.address === me;
   // No pick follows the majority while the player is in. Once out, a pick is refused: your own rows say so
@@ -1135,13 +1195,13 @@ function ProfilePage({who, onOpen, players, me, pot, aliveTickets, started, x100
         </div>
         {!isMe ? <button type="button" className="arena-again" onClick={() => onOpen(me)}>Your profile</button> : null}
       </header>
-      <div className="arena-prof-pnl" data-sign={sign(pnl)}>
-        <span>PnL if the match ended now</span>
-        <b>{pnl > 0n ? '+' : ''}{dollars(pnl)}</b>
+      <div className="arena-prof-pnl" data-sign={scored ? sign(pnl) : 'flat'}>
+        <span>{scored ? 'PnL if the match ended now' : 'PnL shows after the first question'}</span>
+        <b>{scored ? `${pnl > 0n ? '+' : ''}${dollars(pnl)}` : '—'}</b>
       </div>
       <dl className="arena-prof-stats">
         <div><dt>Position</dt><dd>{dollars(cost)}<small>{shown.tickets.toLocaleString('en-US')} {shown.tickets === 1 ? 'ticket' : 'tickets'}</small></dd></div>
-        <div><dt>Value now</dt><dd>{dollars(value)}<small>{shown.lives > 0 ? formatX(x100) : 'knocked out'}</small></dd></div>
+        {scored ? <div><dt>Value now</dt><dd>{dollars(value)}<small>{shown.lives > 0 ? formatX(x100) : 'knocked out'}</small></dd></div> : null}
         <div><dt>Calls</dt><dd>{right} / {decided}<small>right of picked</small></dd></div>
         {isMe && kop?.me ? <div><dt>Boost</dt><dd>+{dollars(kop.me.boostMicro)}<small>pays only through a win</small></dd></div> : null}
       </dl>
@@ -1160,14 +1220,14 @@ function ProfilePage({who, onOpen, players, me, pot, aliveTickets, started, x100
     <aside className="arena-prof-rail" aria-label="Leaderboard">
       <h2 className="arena-prof-h">Leaderboard · this battle</h2>
       {meRow ? <button type="button" className="arena-prof-you" data-on={shown === meRow ? 'yes' : 'no'} aria-current={shown === meRow ? 'true' : undefined} onClick={() => onOpen(me)}>
-        <span>Your rank</span><b>#{(ranked.indexOf(meRow) + 1).toLocaleString('en-US')}</b><em data-sign={sign(pnlOf(meRow))}>{pnlOf(meRow) > 0n ? '+' : ''}{dollars(pnlOf(meRow))}</em>
+        <span>Your rank</span><b>#{(ranked.indexOf(meRow) + 1).toLocaleString('en-US')}</b><em data-sign={scored ? sign(pnlOf(meRow)) : 'flat'}>{scored ? `${pnlOf(meRow) > 0n ? '+' : ''}${dollars(pnlOf(meRow))}` : dollars(paidOf(meRow))}</em>
       </button> : null}
       <ol>
         {ranked.slice(0, RAIL_ROWS).map((p, i) => <li key={p.address}>
           <button type="button" data-on={p === shown ? 'yes' : 'no'} aria-current={p === shown ? 'true' : undefined} data-alive={p.lives > 0 ? 'yes' : 'no'} onClick={() => onOpen(p.address)}>
             <span className="arena-lb-rank">{i + 1}</span>
             <span className="arena-lb-name">{handle(p.address, p.tickets)}</span>
-            <em data-sign={sign(pnlOf(p))}>{pnlOf(p) > 0n ? '+' : ''}{dollars(pnlOf(p))}</em>
+            <em data-sign={scored ? sign(pnlOf(p)) : 'flat'}>{scored ? `${pnlOf(p) > 0n ? '+' : ''}${dollars(pnlOf(p))}` : dollars(paidOf(p))}</em>
           </button>
         </li>)}
       </ol>

@@ -101,7 +101,7 @@
 .arena-play > * {transform:skewX(12deg);}
 .arena-play span {font:italic 800 clamp(30px,4vw,44px)/1 var(--ds-font-display);text-transform:uppercase;}
 .arena-play small {font:600 12px/1 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;opacity:.8;}
-.arena-play:hover {background:var(--ds-lava-hover);}
+.arena .arena-play:hover:not(:disabled) {background:var(--ds-lava-hover);}
 .arena-play:disabled {opacity:.5;}
 .arena-play:disabled::before {animation:none;}
 @keyframes arena-pulse {0% {opacity:1;transform:scale(1)} 100% {opacity:0;transform:scale(1.14,1.53)}}
@@ -167,7 +167,7 @@
 .arena-popup-actions button {padding:12px;border-radius:999px;font-weight:700!important;font-size:.9375rem!important;}
 .arena-popup-ghost {background:none;border:1px solid var(--ds-control-border);}
 .arena-popup-primary {display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--ds-lava);color:var(--ds-text)!important;}
-.arena-popup-primary:hover {background:var(--ds-lava-hover);}
+.arena .arena-popup-primary:hover:not(:disabled) {background:var(--ds-lava-hover);}
 .arena-popup-primary:disabled {opacity:.8;}
 .arena-spin {width:14px;height:14px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ds-text) 35%,transparent);border-top-color:var(--ds-text);animation:arena-spin .8s linear infinite;}
 @keyframes arena-spin {to {transform:rotate(360deg)}}
@@ -225,6 +225,7 @@
 .arena-core {position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2px;pointer-events:none;text-align:center;}
 .arena-core-label {font:600 12px/1.2 var(--ds-font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ds-text-2);}
 .arena-x {font:italic 800 clamp(3.5rem,7vw,7.5rem)/.9 var(--ds-font-display);color:var(--ds-lava);text-shadow:0 0 48px color-mix(in srgb,var(--ds-lava) 50%,transparent);animation:arena-pop .6s cubic-bezier(.2,1.6,.4,1);margin-bottom:10px;font-variant-numeric:tabular-nums;}
+.arena-x.arena-x-pos {max-width:15ch;font-size:clamp(1.625rem,3vw,3rem);margin-bottom:14px;overflow-wrap:anywhere;}
 .arena-pot {font:italic 800 clamp(1.375rem,2.2vw,2.125rem)/1 var(--ds-font-display);color:var(--ds-text);font-variant-numeric:tabular-nums;}
 .arena-alive {margin-top:8px;font:600 13px/1 var(--ds-font-mono);letter-spacing:.1em;color:var(--ds-text-2);text-transform:uppercase;}
 .arena-alive b {color:var(--ds-text);font-size:1rem;}
@@ -280,6 +281,7 @@
 .arena-verdict span {font-size:.8125rem;color:var(--ds-text-2);}
 .arena-verdict span em {font-style:normal;font-weight:700;color:var(--ds-text);}
 .arena-verdict span[data-v="right"] em {color:var(--ds-positive);} .arena-verdict span[data-v="wrong"] em {color:var(--ds-negative);}
+.arena-verdict-skip {color:var(--ds-warning)!important;font-weight:600;}
 .arena-verdict-meta {font:700 .75rem/1.2 var(--ds-font-mono)!important;letter-spacing:.06em;color:var(--ds-text)!important;}
 .arena-q {position:relative;display:grid;gap:10px;padding:16px 18px 18px;background:var(--ds-panel);border:1px solid var(--ds-divider);animation:arena-in .35s cubic-bezier(.2,.9,.3,1.2) both;}
 .arena-q[data-state="round_open"] {border-color:var(--ds-lava);box-shadow:0 0 0 1px var(--ds-lava), 0 12px 48px color-mix(in srgb,var(--ds-lava) 18%,transparent);}
@@ -359,6 +361,66 @@
 .arena-confetti i:nth-child(3n) {background:var(--ds-positive);} .arena-confetti i:nth-child(3n+1) {background:var(--ds-text);}
 @keyframes arena-fall {to {transform:translateY(110vh) rotate(720deg)}}
 
+/* Rules walkthrough (rules.tsx): four steps, each with a small picture moved by transform and opacity only. */
+.arena-tour-wrap {display:grid;place-items:center;padding:16px;}
+.arena-tour {position:relative;display:grid;gap:12px;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:0 0 14px;background:var(--ds-raised);border:1px solid var(--ds-control-border);border-radius:14px;box-shadow:0 30px 90px color-mix(in srgb,var(--ds-canvas) 85%,transparent);animation:arena-popup-in .28s cubic-bezier(.2,.9,.3,1.1) both;}
+.arena-tour-art {position:relative;height:160px;overflow:hidden;border-bottom:1px solid var(--ds-divider);background:radial-gradient(18rem 9rem at 50% 50%,color-mix(in srgb,var(--ds-lava) 14%,transparent),transparent 70%),var(--ds-panel);border-radius:14px 14px 0 0;}
+.arena-tour-copy {display:grid;gap:6px;padding:0 20px;}
+.arena-tour-copy h2 {margin:0;font:italic 800 1.875rem/1 var(--ds-font-display);text-transform:uppercase;}
+.arena-tour-copy p {margin:0;color:var(--ds-text-strong-2);line-height:1.45;}
+.arena-tour-copy .arena-tour-n {font:600 .6875rem/1 var(--ds-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-lava);}
+.arena-tour-dots {display:flex;gap:6px;padding:0 20px;}
+.arena-tour-dots i {width:22px;height:4px;border-radius:2px;background:var(--ds-divider);}
+.arena-tour-dots i[data-on="yes"] {background:var(--ds-lava);}
+.arena-tour .arena-popup-actions {padding:0 20px;}
+.arena-tour-fine {margin:0;padding:0 20px;font:500 .6875rem/1.3 var(--ds-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-3);}
+/* 1. Tickets slide into the jackpot; the boost fund takes its dollar. */
+.arena-tour-tickets {position:absolute;inset:0;}
+.arena-tour-ticket {position:absolute;left:9%;top:50%;margin-top:-1rem;padding:.5rem .75rem;border:1px dashed var(--ds-lava);background:var(--ds-raised);font:italic 800 1.125rem/1 var(--ds-font-display);color:var(--ds-text);animation:arena-tour-ticket 2.7s ease-in-out infinite backwards;animation-delay:var(--d);}
+@keyframes arena-tour-ticket {0% {transform:translateX(0);opacity:0} 15% {opacity:1} 65% {transform:translateX(9.5rem) scale(.6);opacity:1} 80%,100% {transform:translateX(9.5rem) scale(.4);opacity:0}}
+.arena-tour-pot {position:absolute;right:9%;top:12px;display:grid;place-content:center;justify-items:center;width:6.5rem;height:6.5rem;border:2px solid var(--ds-lava);border-radius:50%;background:color-mix(in srgb,var(--ds-lava) 14%,transparent);animation:arena-tour-beat .9s ease-out infinite;}
+.arena-tour-pot b, .arena-tour-fund b {font:italic 800 1rem/1 var(--ds-font-display);text-transform:uppercase;}
+.arena-tour-pot small, .arena-tour-fund small {font:600 .6875rem/1.2 var(--ds-font-mono);color:var(--ds-text-2);}
+.arena-tour-fund {position:absolute;right:6%;bottom:10px;display:flex;gap:6px;align-items:baseline;padding:4px 8px;border:1px solid var(--ds-positive);color:var(--ds-positive);}
+@keyframes arena-tour-beat {0% {transform:scale(1)} 30% {transform:scale(1.05)} 100% {transform:scale(1)}}
+/* 2. A question, its draining timer and a pick. */
+.arena-tour-q {display:grid;gap:7px;width:min(90%,330px);margin:16px auto 0;padding:12px 14px;border:1px solid var(--ds-lava);background:var(--ds-raised);}
+.arena-tour-q small {font:600 .625rem/1 var(--ds-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-lava);}
+.arena-tour-q b {font:italic 800 1.25rem/1 var(--ds-font-display);text-transform:uppercase;}
+.arena-tour-timer {display:block;height:4px;background:linear-gradient(90deg,var(--ds-lava),var(--ds-lava-soft));transform-origin:left;animation:arena-tour-drain 3.2s linear infinite;}
+@keyframes arena-tour-drain {from {transform:scaleX(1)} to {transform:scaleX(0)}}
+.arena-tour-opts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.arena-tour-opts span {position:relative;padding:7px 2px;border:1px solid var(--ds-control-border);text-align:center;font:italic 800 .8125rem/1 var(--ds-font-display);text-transform:uppercase;}
+.arena-tour-opts span[data-pick="yes"]::after {content:"";position:absolute;inset:-1px;border:2px solid var(--ds-outcome-b);background:color-mix(in srgb,var(--ds-outcome-b) 22%,transparent);animation:arena-tour-pick 3.2s ease-out infinite;}
+@keyframes arena-tour-pick {0%,30% {opacity:0} 40%,100% {opacity:1}}
+.arena-tour-q em {font:600 .625rem/1.2 var(--ds-font-mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--ds-warning);}
+/* 3. The ring loses the wrong callers: a red flash, then dark. */
+.arena-tour-ring {position:absolute;inset:0;}
+.arena-tour-ring i {position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--ds-text);transform:rotate(var(--a)) translate(3.9rem);}
+.arena-tour-ring i[data-out="yes"] {opacity:.3;animation:arena-tour-fade 3s ease-out infinite backwards;animation-delay:var(--d);}
+.arena-tour-ring i[data-out="yes"]::after {content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--ds-negative);opacity:0;animation:arena-tour-flash 3s ease-out infinite backwards;animation-delay:var(--d);}
+@keyframes arena-tour-fade {0%,25% {opacity:1} 45%,100% {opacity:.3}}
+@keyframes arena-tour-flash {0%,24% {opacity:0} 30% {opacity:1} 50%,100% {opacity:0}}
+.arena-tour-you {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:4px 8px;border:1px solid var(--ds-lava);font:700 .75rem/1 var(--ds-font-mono);letter-spacing:.14em;color:var(--ds-lava);}
+/* 4. The multiplier grows as the crowd thins. */
+.arena-tour-split {position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;}
+.arena-tour-x {display:grid;}
+.arena-tour-x b {grid-area:1/1;justify-self:center;font:italic 800 4rem/1 var(--ds-font-display);color:var(--ds-lava);opacity:0;animation:arena-tour-x 3.6s infinite backwards;}
+.arena-tour-x b:nth-child(2) {animation-delay:1.2s;}
+.arena-tour-x b:nth-child(3) {opacity:1;animation-delay:2.4s;}
+@keyframes arena-tour-x {0% {opacity:0;transform:scale(.7)} 8%,30% {opacity:1;transform:scale(1)} 36%,100% {opacity:0;transform:scale(1)}}
+.arena-tour-split small {font:600 .6875rem/1 var(--ds-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-text-2);}
+
+/* Rules under the board, as a prediction market writes them. */
+.arena-rules {margin-top:16px;}
+.arena-rules-text {display:grid;gap:10px;padding:14px 16px;}
+.arena-rules-text p {margin:0;font-size:.875rem;line-height:1.5;color:var(--ds-text-strong-2);}
+.arena-rules-meta {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 16px 16px;}
+.arena-rules-meta div {display:grid;gap:4px;min-width:0;padding:12px 14px;border:1px solid var(--ds-divider);background:var(--ds-raised);}
+.arena-rules-meta span {font:600 .625rem/1 var(--ds-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-text-2);}
+.arena-rules-meta b {font-size:.875rem;}
+.arena-rules-meta small {overflow-wrap:anywhere;font:500 .6875rem/1.3 var(--ds-font-mono);color:var(--ds-text-3);}
+
 @media (max-width:900px) {
   .arena-stage {grid-template-columns:minmax(0,1fr);grid-template-areas:"match" "side" "ring";}
   .arena-ring-wrap {position:relative;top:auto;}
@@ -380,6 +442,8 @@
   .arena-q-opts button {font-size:1.125rem!important;padding:14px 4px;}
   .arena-team {min-width:0;}
   .arena-prof-main {padding:16px;}
+  .arena-rules-meta {grid-template-columns:minmax(0,1fr);}
+  .arena-tour-copy h2 {font-size:1.5rem;}
   .arena-prof-who h1 {font-size:1.75rem;}
   .arena-prof-calls li {grid-template-columns:minmax(0,1fr) auto;}
   .arena-prof-calls i, .arena-prof-calls-head {display:none!important;}
